@@ -111,7 +111,7 @@
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
         "nif_iva": "DE111111117",
-        "base": "",
+        "base": "1800.00",
         "clave_operacion": "S",
         "periodo_devengo": {
           "ejercicio": 2025,
@@ -131,7 +131,7 @@
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
         "nif_iva": "DE111111117",
-        "base": "",
+        "base": "1800.00",
         "clave_operacion": "S",
         "periodo_devengo": {
           "ejercicio": 2025,
@@ -151,16 +151,16 @@
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
         "nif_iva": "DE111111117",
-        "base": "",
+        "base": "1800.00",
         "clave_operacion": "S",
         "periodo_devengo": {
           "ejercicio": 2026,
-          "codigo": "09",
+          "codigo": "10",
           "trimestral_acreditado": false,
           "bimestre_truncado": false,
           "declaracion_no_presentada": false
         },
-        "fuente_devengo": "Servicios terminados el 30/09/2026 según el acta inventada; la factura 019 se emitió el 10/10"
+        "fuente_devengo": "Factura 019 y contrato de servicios inventados"
       }
     ],
     "posibles": [],
@@ -196,12 +196,12 @@
       "nif_iva": "DE111111117",
       "periodo_devengo": {
         "ejercicio": 2026,
-        "codigo": "09",
+        "codigo": "10",
         "trimestral_acreditado": false,
         "bimestre_truncado": false,
         "declaracion_no_presentada": false
       },
-      "fuente_devengo": "Servicios terminados el 30/09/2026 según el acta inventada; la factura 019 se emitió el 10/10",
+      "fuente_devengo": "Factura 019 y contrato de servicios inventados",
       "periodo_rectificado": null
     },
     "src-f5ba8da27a170815-21": {
@@ -242,6 +242,6 @@
     "contacto": "ANE ETXEBARRIA"
   },
   "huella_libro": "a34487fccc3b3a4a554966d2cf1d07fce25b48f159f16494b298eb2e9289fbb5",
-  "huella_revision": "d1accb7232dd49c10c6d1d1d626267c5fa6ffdab07fbeff1a896d3eec08f582c",
+  "huella_revision": "12bda8d5cc715c4536c9a259cb0606b2146c2a6ec494e1ad96d1e4add13b5d60",
   "clasificaciones_desfasadas": []
 }
