@@ -1,0 +1,232 @@
+{
+  "version_manifiesto": 1,
+  "fecha_captura": "2026-10-25",
+  "artefactos": [
+    {
+      "archivo": "InstalacionModelos.sqlite",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/InstalacionModelos.sqlite",
+      "sha256": "2f98f6cc3eb054c586be424e3286e54f67fd7e2ade2384f05a12730dd9fe5868",
+      "tamano": 491520
+    },
+    {
+      "archivo": "YB20349D.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/MOD_349/YB20349D.jar",
+      "sha256": "65af392c91c62b7ee7f3c6bfe8a625e5cc4cd85ca9580f23440901015a7d2572",
+      "tamano": 474466,
+      "md5": "a2c7414955f42c4b521fc89cee01e13b"
+    },
+    {
+      "archivo": "YB25BEZD.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/MOD_BEZ/YB25BEZD.jar",
+      "sha256": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+      "tamano": 4236352,
+      "md5": "e61f18b9ae6ad71bb2618de8a70f89d6"
+    },
+    {
+      "archivo": "YT19110D.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/MOD_110/YT19110D.jar",
+      "sha256": "8b3dda7e0c9c4efb1e626612e9b69926116d7470ac7de626a9d46927c28cee66",
+      "tamano": 233762,
+      "md5": "3b36728d54fbe6b73acf10bf934ebfb3"
+    },
+    {
+      "archivo": "YW25190D.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/MOD_190/YW25190D.jar",
+      "sha256": "e74cbda39b964aad123dfa0040812113c3ccfae7754df50bef331fd035b7d899",
+      "tamano": 564002,
+      "md5": "d71c4b4e09f80f9cdd6c454f02d0b1fc"
+    }
+  ],
+  "ausencias_catalogo": [
+    {
+      "modelo": "190",
+      "ejercicio": "2026"
+    },
+    {
+      "modelo": "390",
+      "ejercicio": "2026"
+    }
+  ],
+  "contrastados": [
+    {
+      "modelo": "110",
+      "ejercicio": "2026",
+      "paquete": "YT19110D",
+      "version": "1.1.3"
+    },
+    {
+      "modelo": "190",
+      "ejercicio": "2025",
+      "paquete": "YW25190D",
+      "version": "1.0.1"
+    },
+    {
+      "modelo": "303",
+      "ejercicio": "2026",
+      "paquete": "YB25BEZD",
+      "version": "1.1.1"
+    },
+    {
+      "modelo": "349",
+      "ejercicio": "2026",
+      "paquete": "YB20349D",
+      "version": "1.1.5"
+    },
+    {
+      "modelo": "390",
+      "ejercicio": "2025",
+      "paquete": "YB25BEZD",
+      "version": "1.1.1"
+    }
+  ],
+  "catalogo": {
+    "modelos": [
+      {
+        "modelo": "110",
+        "ejercicio": "2025",
+        "paquete": "YT19110D",
+        "paquete_fuente": "YT19110D",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": false
+        }
+      },
+      {
+        "modelo": "110",
+        "ejercicio": "2026",
+        "paquete": "YT19110D",
+        "paquete_fuente": "YT19110D",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": false
+        }
+      },
+      {
+        "modelo": "190",
+        "ejercicio": "2025",
+        "paquete": "YW25190D",
+        "paquete_fuente": "YW25190D",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": true
+        }
+      },
+      {
+        "modelo": "303",
+        "ejercicio": "2025",
+        "paquete": "YB25BEZD",
+        "paquete_fuente": "YB25BEZD",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": false
+        }
+      },
+      {
+        "modelo": "303",
+        "ejercicio": "2026",
+        "paquete": "YB25BEZD",
+        "paquete_fuente": "YB25BEZD",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": false
+        }
+      },
+      {
+        "modelo": "349",
+        "ejercicio": "2025",
+        "paquete": "YB20349D",
+        "paquete_fuente": "YB20349D",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": true
+        }
+      },
+      {
+        "modelo": "349",
+        "ejercicio": "2026",
+        "paquete": "YB20349D",
+        "paquete_fuente": "YB20349D",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": true
+        }
+      },
+      {
+        "modelo": "390",
+        "ejercicio": "2025",
+        "paquete": "YB25BEZD",
+        "paquete_fuente": "YB25BEZD",
+        "indicadores_catalogo": {
+          "permite_nueva": true,
+          "permite_borrador": true,
+          "permite_telematica": true,
+          "permite_impresos": true,
+          "permite_envio_directo": true,
+          "importable_formato_oficial": false
+        }
+      }
+    ],
+    "paquetes": [
+      {
+        "nombre": "YB20349D",
+        "version": "1.1.5",
+        "md5_catalogo": "a2c7414955f42c4b521fc89cee01e13b",
+        "ruta_catalogo": "/MOD_349",
+        "tamano_catalogo": "473384",
+        "fecha_publicacion": "03/06/2026"
+      },
+      {
+        "nombre": "YB25BEZD",
+        "version": "1.1.1",
+        "md5_catalogo": "e61f18b9ae6ad71bb2618de8a70f89d6",
+        "ruta_catalogo": "/MOD_BEZ",
+        "tamano_catalogo": "3891098",
+        "fecha_publicacion": "26/02/2026"
+      },
+      {
+        "nombre": "YT19110D",
+        "version": "1.1.3",
+        "md5_catalogo": "3b36728d54fbe6b73acf10bf934ebfb3",
+        "ruta_catalogo": "/MOD_110",
+        "tamano_catalogo": "233762",
+        "fecha_publicacion": "17/12/2024"
+      },
+      {
+        "nombre": "YW25190D",
+        "version": "1.0.1",
+        "md5_catalogo": "d71c4b4e09f80f9cdd6c454f02d0b1fc",
+        "ruta_catalogo": "/MOD_190",
+        "tamano_catalogo": "518715",
+        "fecha_publicacion": "16/12/2025"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+ERROR_RETEN_MAYOR_CANT_ABONADA	[impActArtisticasRetenciones]	La retención introducida debe ser inferior a la cantidad abonada: Rendimentos de actividades profesionales

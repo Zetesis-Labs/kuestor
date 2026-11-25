@@ -1,0 +1,13 @@
+.git
+.worktrees
+.pnpm-store
+.trabajo
+.devcontainer
+tmp
+panel/node_modules
+panel/dist
+panel/playwright-report
+panel/test-results
+docs
+SESSION.md
+**/*_test.go

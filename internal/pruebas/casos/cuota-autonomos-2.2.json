@@ -1,0 +1,32 @@
+{
+  "id": "cuota-autonomos-2.2",
+  "subcapitulo": "2.2",
+  "fuente": {
+    "entidad": "Diputación Foral de Bizkaia",
+    "titulo": "Manual LROE 140, caso 9: cuota de autónomos sin factura",
+    "url": "https://www.batuz.eus/fitxategiak/batuz/lroe/lroe_140_v_1_0.pdf",
+    "referencia": "Caso 9",
+    "consultado": "2026-10-24"
+  },
+  "publicado": {
+    "tipo": "cuota de autónomos sin factura",
+    "actividad": "164500 Menor Vino y Bebi.Toda Cla.",
+    "importe": "371.51"
+  },
+  "sintetico": {
+    "motivo": "Se adapta la operación al ejercicio 2026 y al obligado ficticio de la vertical; la fecha y el epígrafe no se atribuyen al caso publicado.",
+    "fecha_operacion": "31-08-2026",
+    "epigrafe": "276300",
+    "concepto": "64201",
+    "linea": 1,
+    "obligado_nif": "00000000T",
+    "obligado_nombre": "PERSONA DE PRUEBA"
+  },
+  "expectativa": {
+    "peticion": "cuota-autonomos-2.2-peticion.xml",
+    "consulta_posterior": {
+      "estado": "Correcto",
+      "importe_gasto_irpf": "371.51"
+    }
+  }
+}

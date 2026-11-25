@@ -1,0 +1,10 @@
+importe
+sin_cambios,ERROR_ERROR_SIN_CAMBIOS
+otros_solo_importe,ERROR_ERROR_SIN_CAMBIOS
+otros_nombre
+otros_base_cero,ERROR_ERROR_BASE_IMPONIBLE_RECT
+cuatro_anos_fuera,ERROR_ERROR_CLAVE_REPETIDA
+cuatro_anos_dentro
+mismo_periodo,ERROR_ERROR_CLAVE_REPETIDA
+sin_flags,ERROR_CAMPO_OBLIGATORIO
+ambos_flags,ERROR_ERROR_SIN_CAMBIOS

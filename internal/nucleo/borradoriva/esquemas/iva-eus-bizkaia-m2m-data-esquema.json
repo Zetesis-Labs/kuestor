@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "personaInteresada": {
+      "type": "object",
+      "properties": {
+        "nif": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{9}$",
+          "description": "NIF/DNI/CIF"
+        },
+        "nombreRazonSocial": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nombre del obligado tributario / Razón social o denominación social del obligado tributario"
+        },
+        "apellido1": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "apellido2": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "nif",
+        "nombreRazonSocial"
+      ],
+      "additionalProperties": false
+    },
+    "datosRelevantes": {
+      "type": "object",
+      "properties": {
+        "ejercicio": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$",
+          "description": "Año en formato YYYY"
+        },
+        "periodo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ejercicio",
+        "periodo"
+      ],
+      "additionalProperties": false
+    },
+    "tramitacion": {
+      "type": "object",
+      "properties": {
+        "procedimiento": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "formulario": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        }
+      },
+      "required": [
+        "procedimiento",
+        "formulario"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "personaInteresada",
+    "datosRelevantes",
+    "tramitacion"
+  ],
+  "additionalProperties": false
+}

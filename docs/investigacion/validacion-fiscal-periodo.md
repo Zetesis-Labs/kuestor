@@ -1,0 +1,23 @@
+# Validación fiscal de períodos con resultados independientes
+
+Investigación del 24/10/2026. El objetivo es contrastar resultados de Kuestor con ejemplos **resueltos por la Diputación Foral de Bizkaia (DFB)**. Los dos contrastes implementados están en `internal/pruebas/fiscal/periodos_test.go`. No forman una declaración conjunta ni prueban una autoliquidación anual completa.
+
+## IVA: resultado oficial de un 303 del primer trimestre
+
+La [guía DFB sobre alquiler de inmueble distinto de vivienda](https://www.bizkaia.eus/ogasuna/guregida/fitxabisorea.asp?IdPublicoMostrar=1532&IdPublicoMostrarAnterior=607&Idioma=CA&Tem_Codigo=7884&Tem_Plid=7994115&codpath_biz=5%7C3405%7C7884&dpto_biz=5) plantea una persona arrendadora que inicia actividad el 1 de marzo, en **régimen general de IVA**. Para el primer trimestre publica IVA devengado **3.150 €**, IVA deducible **300 €** y resultado a ingresar mediante modelo 303 **2.850 €**. La página consultada el 24/10/2026 no fija ejercicio ni aporta facturas, bases o fechas de operación. También indica que el cuarto trimestre se incluye en el modelo 390, sin resolver numéricamente ese modelo.
+
+El test llama a la interfaz pública `modelos.Simular303` y compara las casillas 23, 30, 36 y 40 con esos importes. Como la fuente no ofrece filas de libro, el test **adapta sintéticamente** una venta y un gasto marcados «Correcto»: fecha de marzo de 2024, base de venta 15.000 €, base de gasto 1.428,57 € y tipo 21 %. Estas bases, fechas, ejercicio y estructura de dos anotaciones son hipótesis instrumentales; no son datos oficiales del caso. Se comprueba la aritmética del período a partir de cuotas oficiales, no la reconstrucción de un LROE publicado ni las restantes casillas del 303. El arrendamiento del ejemplo genera rendimiento de capital inmobiliario, por lo que no sirve como ejemplo de rendimiento de actividad en IRPF.
+
+## IRPF: cuota general previa del ejercicio 2024
+
+El [Manual de Renta y Patrimonio 2024 de la DFB](https://www.bizkaia.eus/documents/d/departamento-hacienda-y-finanzas/manual-renta-y-patrimonio-2024), capítulo X, apartado 7.1, ejemplo de la señora ZZ (página 378 del PDF), fija una **base liquidable general de 40.000 €** y una **cuota íntegra general previa de 10.633,20 €**. El caso también incluye rendimiento neto de actividad de 29.000 €, ganancia de 10.000 € y pérdida de 3.800 € por elementos afectos; la cuota final publicada, tras otros pasos, es 8.642,24 €.
+
+El test llama a `irpf.Quota2024(40000)` y exige literalmente **10.633,20 €**, antes de minoración y del tratamiento de ganancias patrimoniales. Prueba la escala general 2024 en ese punto, **no** el rendimiento de actividad, la cuota final de 8.642,24 € ni el resultado de una declaración individual. No se reutilizan las cifras de esta contribuyente para inventar un caso conjunto con el IVA anterior.
+
+## Cobertura que falta
+
+- No se ha localizado en las fuentes consultadas un único caso oficial con libro de operaciones completo, los tres 303, el 390 con resultado numérico y una renta del mismo obligado y ejercicio. La [ficha DFB del modelo 390](https://www.bizkaia.eus/ogasuna/ereduak/modelos.asp?+textomodelo=190&Tem_Codigo=2093&Tem_Plid=3072937&aceptar=Buscar&codpath_biz=5%7C3587%7C2093&dpto_b+iz=5&idioma=CA) aporta impreso e instrucciones, pero no ese conjunto de datos resuelto.
+- Los [casos prácticos DFB del 390](https://www.bizkaia.eus/fitxategiak/05/Ogasuna/guregida/dokumentuak/artxiboak/Z%20Casos%20practicos%20390.pdf) asignan operaciones a casillas sin dar una liquidación anual completa. La [FAQ DFB sobre criterio de caja](https://www.bizkaia.eus/ogasuna/guregida/noticia.asp?IdRegistro=900005700&idioma=CA) sí da importes de casillas, pero corresponde al régimen especial de criterio de caja, que `declaraciones` declara fuera de su criterio actual. No se convierte en test del régimen general.
+- El [Manual de Renta 2025 DFB](https://www.bizkaia.eus/documents/d/departamento-hacienda-y-finanzas/dfb-renta-2025) y la [FAQ DFB sobre rendimiento neto](https://www.bizkaia.eus/ogasuna/faq/faq_detalle.asp?Idioma=CA&idregistro=900004348) describen la estimación directa simplificada y sus porcentajes. Los cálculos públicos actuales de `irpf` son escenarios 2023–2024 concretos y escala del ahorro 2025; no hay una interfaz general que acepte todos los hechos de una actividad 2025 y produzca su declaración. Por ello no se proclama validado un IRPF anual completo.
+
+Los ejemplos informativos de la DFB no sustituyen las normas vigentes ni una presentación verificada. Para ampliar esta suite hace falta un caso oficial integral trazable o una expectativa emitida por el programa oficial para un conjunto de datos sintéticos declarado expresamente como tal.

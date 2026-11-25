@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "criterio": "Fixture de prueba: se aplica la primera regla cuyo patrón (expresión regular sobre la ruta relativa, en NFC) coincide. Lo excluido no se extrae ni se sirve.",
+  "reglas": [
+    {"patron": "CERTIFICADO DE MOVIMIENTOS", "categoria": "bancario", "excluir": true},
+    {"patron": "CERTIFICADO DE SALDO", "categoria": "bancario", "excluir": true},
+    {"patron": "/Patrimonio/", "categoria": "bancario", "excluir": true},
+    {"patron": "Ficha bancaria", "categoria": "bancario", "excluir": true},
+    {"patron": "certificado-titularidad", "categoria": "bancario", "excluir": true},
+    {"patron": "/Datos anterior dueño/", "categoria": "terceros", "excluir": true},
+    {"patron": "/Finanzas/", "categoria": "finanzas_sin_revisar", "excluir": true},
+    {"patron": "pagos_seguridad_social|Prorroga tarifa plana|/Laboral/|vida_laboral|informePeriodosAlta|ALTA AUTONOMOS", "categoria": "seguridad_social_y_laboral"},
+    {"patron": "/Fiscalidad/|^Negocio/Hacienda/|/Diputacion/|^Negocio/Diputación/(036|G072023)|Diputación De Bizkaia/IRPF", "categoria": "hacienda"},
+    {"patron": "/Facturas/|/Ganancias Autonomo", "categoria": "facturas"},
+    {"patron": "^Negocio/DEMA/|^Negocio/Diputación/|capitalización del Paro", "categoria": "alta_y_ayudas"},
+    {"patron": "/Hipotecas/", "categoria": "vivienda_prestamo"},
+    {"patron": "/Piso/|/Ayuda Izenpe/|Documentos banco/(CEE|padron)", "categoria": "vivienda"},
+    {"patron": "/Coche/", "categoria": "vehiculo"},
+    {"patron": "/Seguros/", "categoria": "seguros"},
+    {"patron": "^Negocio/(Cliente Uno|Cliente Dos)/", "categoria": "clientes"},
+    {"patron": "/Reclamaciones/", "categoria": "reclamaciones"},
+    {"patron": "Documentos banco/dni", "categoria": "identidad"},
+    {"patron": ".", "categoria": "otros"}
+  ]
+}

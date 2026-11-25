@@ -1,0 +1,14 @@
+{
+  "name": "kuestor",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "postCreateCommand": "cd panel && pnpm install --frozen-lockfile",
+  "forwardPorts": [5180],
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go", "biomejs.biome", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version_manifiesto": 1,
+  "fecha_captura": "2026-10-25",
+  "proposito": "Dependencias oficiales para el laboratorio local de BILA",
+  "artefactos": [
+    {
+      "archivo": "N4BILA.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/N4BILA.jar",
+      "version_catalogo": "1.1.62",
+      "sha256": "d7553b4397a99be9874cfb09fe324f70676749b01cfe93289c9cc90334d02539",
+      "md5": "4c3eb5530cbd36f8c5bf63c6209affdc",
+      "tamano": 6521367
+    },
+    {
+      "archivo": "LIBS_1.0.0.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/LIBS_1.0.0.jar",
+      "version_nombre": "1.0.0",
+      "sha256": "cbfb0b1c30039f4230533dc608065a3b7a45b3fea9359cc7ebd6e913b77c0833",
+      "md5": "fb946771075d01ff7f0f43bb2c5ff54a",
+      "tamano": 16056542
+    },
+    {
+      "archivo": "LIBS_1.0.1.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/LIBS_1.0.1.jar",
+      "version_catalogo": "1.0.1",
+      "sha256": "0dc111d3baba791f2bce6eb57b8b9b32917193d215a753069ca7551474fa274f",
+      "md5": "8bc65ef26154c20fee40502c20ae4953",
+      "tamano": 11987287
+    },
+    {
+      "archivo": "ENT_EJEC_1.8.25_LINUX64.jar",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/ENT_EJEC_1.8.25_LINUX64.jar",
+      "version_catalogo": "1.8.25",
+      "sha256": "dfe0648e84db8ba6b602db5d71744efafea9450165da3e0b114bc3ed60919cd4",
+      "md5": "414d9737d151d26c0457457244453a9b",
+      "tamano": 71394739
+    },
+    {
+      "archivo": "BILA.zip",
+      "url": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/Instalador/BILA.zip",
+      "sha256": "2bec3b73f126048d78105097bd84eb84d321d5df1eed860506c268a111bc3d85",
+      "tamano": 81025388,
+      "uso": "Solo commons-net-3.3.jar, log4j-1.2.17.jar y sqlite-jdbc-3.8.6.jar; no ejecuta el instalador histórico"
+    }
+  ]
+}

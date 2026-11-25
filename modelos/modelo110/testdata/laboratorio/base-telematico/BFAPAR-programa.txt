@@ -1,0 +1,18 @@
+[PARAMETROS]
+	ficherodatos=/resultados/base-telematico/BFADAT.txt
+	ficheroerrores=/resultados/base-telematico/BFAERR.txt
+	bfa=S
+	idioma=C
+	ficheropdf=/resultados/base-telematico/bila-110.pdf
+	ficherointernet=/resultados/base-telematico/bila-110.110
+	formatodatos=
+	modelo=110
+	ejercicio=2026
+	periodo=1T
+	mostrarpantallaprogreso=S
+	imprimirborrador=N
+	parametroopcional=
+	identificadoresdeclaracion=
+	imprimirhojasinternas=
+	ficherounidad=
+	administracion=

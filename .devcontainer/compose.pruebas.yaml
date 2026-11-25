@@ -1,0 +1,38 @@
+name: kuestor_pruebas
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    environment:
+      KUESTOR_TEST_BD_URL: postgres://kuestor:kuestor@postgres:5432/kuestor_test?sslmode=disable
+      KUESTOR_TEST_S3_ENDPOINT: http://rustfs:9000
+      KUESTOR_TEST_S3_CLAVE: kuestor
+      KUESTOR_TEST_S3_SECRETO: kuestor-secreto
+      TZ: Europe/Madrid
+    volumes:
+      - ..:/workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: kuestor
+      POSTGRES_PASSWORD: kuestor
+      POSTGRES_DB: kuestor_test
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U kuestor -d kuestor_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  rustfs:
+    image: rustfs/rustfs:1.0.3
+    environment:
+      RUSTFS_ACCESS_KEY: kuestor
+      RUSTFS_SECRET_KEY: kuestor-secreto
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000

@@ -1,0 +1,146 @@
+name: Imagen de Kuestor
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta existente que publicar (vX.Y.Z); vacío construye la referencia seleccionada
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+    secrets:
+      HARBOR_USERNAME:
+        required: false
+      HARBOR_PASSWORD:
+        required: false
+concurrency:
+  group: imagen-${{ inputs.version || github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  IMAGEN_PUBLICA: ghcr.io/zetesis-labs/kuestor
+  IMAGEN_PRIVADA: ${{ vars.HARBOR_IMAGEN }}
+jobs:
+  imagen:
+    runs-on: herschel-runners
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.version && format('refs/tags/{0}', inputs.version) || github.ref }}
+      - name: Destinos
+        id: destinos
+        env:
+          USUARIO: ${{ secrets.HARBOR_USERNAME }}
+          CONTRASENA: ${{ secrets.HARBOR_PASSWORD }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          obligado=1
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -z "$VERSION" ] && [[ "$GITHUB_REF" != refs/tags/v* ]]; then
+            obligado=0
+          fi
+          publico=0
+          if [ "$GITHUB_REPOSITORY" = "Zetesis-Labs/kuestor" ]; then
+            publico=1
+          fi
+          privado=0
+          if [ -n "$IMAGEN_PRIVADA" ]; then
+            if [ -n "$USUARIO" ] && [ -n "$CONTRASENA" ]; then
+              privado=1
+            elif [ "$obligado" = 1 ]; then
+              echo "::error::La variable HARBOR_IMAGEN pide publicar en $IMAGEN_PRIVADA y faltan los secretos HARBOR_USERNAME y HARBOR_PASSWORD"
+              exit 1
+            else
+              echo "Sin HARBOR_USERNAME y HARBOR_PASSWORD: no se publica en $IMAGEN_PRIVADA"
+            fi
+          fi
+          if [ "$publico" = 0 ] && [ "$privado" = 0 ]; then
+            if [ "$obligado" = 1 ]; then
+              echo "::error::No hay registro donde publicar: un push a main o una etiqueta tienen que publicar la imagen. Fuera de Zetesis-Labs/kuestor hace falta la variable HARBOR_IMAGEN con sus secretos"
+              exit 1
+            fi
+            echo "Se construye la imagen pero no se publica"
+          fi
+          echo "publico=$publico" >> "$GITHUB_OUTPUT"
+          echo "privado=$privado" >> "$GITHUB_OUTPUT"
+      - name: Etiquetas
+        id: etiquetas
+        env:
+          VERSION: ${{ inputs.version }}
+          PUBLICO: ${{ steps.destinos.outputs.publico }}
+          PRIVADO: ${{ steps.destinos.outputs.privado }}
+        run: |
+          set -euo pipefail
+          corto="$(git rev-parse --short=7 HEAD)"
+          version="$VERSION"
+          if [[ -z "$version" && "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="$GITHUB_REF_NAME"
+          fi
+          if [[ -n "$version" ]]; then
+            [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Versión inválida: se exige vX.Y.Z' >&2; exit 1; }
+            [[ "$(cat VERSION.txt)" == "${version#v}" ]] || { echo 'La etiqueta y VERSION.txt no coinciden' >&2; exit 1; }
+            sufijos="$version latest"
+          else
+            sufijos="main-${corto} main"
+          fi
+          publica=""
+          privada=""
+          for sufijo in $sufijos; do
+            if [ "$PUBLICO" = 1 ]; then publica="$publica ${IMAGEN_PUBLICA}:${sufijo}"; fi
+            if [ "$PRIVADO" = 1 ]; then privada="$privada ${IMAGEN_PRIVADA}:${sufijo}"; fi
+          done
+          echo "publica=${publica# }" >> "$GITHUB_OUTPUT"
+          echo "privada=${privada# }" >> "$GITHUB_OUTPUT"
+          echo "local=kuestor:comprobacion-${corto}" >> "$GITHUB_OUTPUT"
+      - name: Construir
+        env:
+          LOCAL: ${{ steps.etiquetas.outputs.local }}
+          ETIQUETAS: ${{ steps.etiquetas.outputs.publica }} ${{ steps.etiquetas.outputs.privada }}
+        run: |
+          args=(-t "$LOCAL")
+          for etiqueta in $ETIQUETAS; do args+=(-t "$etiqueta"); done
+          docker build "${args[@]}" .
+      - name: Comprobar la imagen
+        shell: bash
+        env:
+          LOCAL: ${{ steps.etiquetas.outputs.local }}
+        run: |
+          set -euo pipefail
+          docker run --rm --entrypoint sh "$LOCAL" -c 'test -s /app/panel/index.html && [ "$(id -u)" = 1000 ]'
+          salida=$(docker run --rm "$LOCAL" 2>&1) && { echo "kuestor servir arrancó sin configuración: $salida"; exit 1; }
+          echo "$salida" | grep -q "faltan variables de entorno"
+          echo "La imagen lleva el panel, corre sin privilegios y el binario exige su configuración; las herramientas las comprueba el Dockerfile"
+      - name: Entrar en ghcr.io
+        if: steps.destinos.outputs.publico == '1'
+        env:
+          USUARIO: ${{ github.actor }}
+          CONTRASENA: ${{ github.token }}
+        run: echo "$CONTRASENA" | docker login ghcr.io -u "$USUARIO" --password-stdin
+      - name: Publicar en ghcr.io
+        if: steps.destinos.outputs.publico == '1'
+        env:
+          ETIQUETAS: ${{ steps.etiquetas.outputs.publica }}
+        run: for etiqueta in $ETIQUETAS; do docker push "$etiqueta"; done
+      - name: Entrar en el registro privado
+        if: steps.destinos.outputs.privado == '1'
+        env:
+          USUARIO: ${{ secrets.HARBOR_USERNAME }}
+          CONTRASENA: ${{ secrets.HARBOR_PASSWORD }}
+        run: echo "$CONTRASENA" | docker login "${IMAGEN_PRIVADA%%/*}" -u "$USUARIO" --password-stdin
+      - name: Publicar en el registro privado
+        if: steps.destinos.outputs.privado == '1'
+        env:
+          ETIQUETAS: ${{ steps.etiquetas.outputs.privada }}
+        run: for etiqueta in $ETIQUETAS; do docker push "$etiqueta"; done

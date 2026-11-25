@@ -1,0 +1,97 @@
+{
+  "origen": "modelos/modelo303/testdata/sede/modelo303-oficial-2022.txt",
+  "sha256": "cd74ae4aab735453a5725fb05fbd6e3bebd5b101eedc576d0caa063602ab47d3",
+  "ejercicio_origen": "2022",
+  "ejercicio_destino": 2026,
+  "cambios": [
+    "Ejercicio sustituido por el del módulo fijado",
+    "Identidad sustituida por ANA PRUEBA GOMEZ / 00000000T",
+    "Ausencia de marca sin actividad trasladada como false",
+    "Marcas S/X y N trasladadas a booleanos públicos"
+  ],
+  "cifras": "Cifras originales conservadas; preparación añade los 19 totales derivados listados",
+  "facturas": {
+    "E": 0,
+    "R": 0
+  },
+  "prorratas": 0,
+  "preparacion": "Se calculan totales derivados mediante clases públicas originales; cuotas individuales fuente conservadas",
+  "partidas_modificadas": {
+    "0023": {
+      "antes": null,
+      "despues": "+000000004212400"
+    },
+    "0030": {
+      "antes": null,
+      "despues": "+000000001014526"
+    },
+    "0031": {
+      "antes": null,
+      "despues": "+000000003197874"
+    },
+    "0033": {
+      "antes": null,
+      "despues": "+000000003197874"
+    },
+    "0036": {
+      "antes": null,
+      "despues": "+000000003197874"
+    },
+    "0040": {
+      "antes": null,
+      "despues": "+000000003197874"
+    },
+    "0043": {
+      "antes": null,
+      "despues": "+000000003197874"
+    },
+    "0065": {
+      "antes": null,
+      "despues": "+000000004662300"
+    },
+    "0066": {
+      "antes": null,
+      "despues": "+000000000807826"
+    },
+    "0067": {
+      "antes": null,
+      "despues": "+000000000807826"
+    },
+    "0080": {
+      "antes": null,
+      "despues": "+000000001010000"
+    },
+    "0081": {
+      "antes": null,
+      "despues": "+000000000212100"
+    },
+    "0082": {
+      "antes": null,
+      "despues": "+000000000212100"
+    },
+    "0095": {
+      "antes": null,
+      "despues": "+000000000010000"
+    },
+    "0096": {
+      "antes": null,
+      "despues": "+000000000002100"
+    },
+    "0097": {
+      "antes": null,
+      "despues": "+000000000002100"
+    },
+    "0098": {
+      "antes": null,
+      "despues": "+000000005682300"
+    },
+    "0099": {
+      "antes": null,
+      "despues": "+000000001022026"
+    },
+    "0100": {
+      "antes": null,
+      "despues": "+000000001022026"
+    }
+  }
+}

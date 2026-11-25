@@ -1,0 +1,1 @@
+ERROR_INFORMAR_NUM_CONTRIB_CANT_ABONADA	[impActArtisticasContribuyentes, impActArtisticasCantAbonadas]	Si introduce el importe de las retenciones, debe indicar el número de contribuyentes y las cantidades abonadas: Rendimentos de actividades profesionales

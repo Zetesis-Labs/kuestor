@@ -1,0 +1,50 @@
+{
+  "schema": "https://api.bizkaia.eus/IVA/v1/resumenAnual/borradores/esquemas/respuestaRecogida",
+  "datosEspecificosBorrador": {
+    "idSolicitudBorrador": 313,
+    "anotacionesFacturasEmitidasLROE": 0,
+    "anotacionesFacturasRecibidasLROE": 0,
+    "anotacionesBienesLROE": 0,
+    "anotacionesCobrosLROE": 0,
+    "anotacionesPagosLROE": 0,
+    "fechaSolicitud": "2026-01-15T10:00:00",
+    "fechaCreacion": "2026-01-15T11:00:00",
+    "fechaLROE": "2026-01-15T09:00:00"
+  },
+  "identificacion": {
+    "modelo": "390",
+    "ejercicio": 2025,
+    "periodo": "AN",
+    "nif": "12345678Z",
+    "nombreRazonSocial": "ANA"
+  },
+  "situacionTributaria": {
+    "fraccionamiento": false,
+    "complementaria": false,
+    "fechaInicioSujecion": "2025-01-01",
+    "fechaFinSujecion": "2025-01-01",
+    "preconcursal": false,
+    "posconcursal": false,
+    "sujetoCC": false,
+    "destinatarioCC": false,
+    "opcionProrrata": false,
+    "revocacionProrrata": false,
+    "actividad": "SERVICIOS",
+    "epigrafe": "0000",
+    "regimenEspecialArt163": false
+  },
+  "liquidacion": {
+    "rdmGrupo": false,
+    "porcentajeBizkaia": 0,
+    "ivaDevengado": {
+      "regimenGeneral": {
+        "base2100": 100.11,
+        "cuota2100": 21.02
+      }
+    }
+  },
+  "resultado": {
+    "resultado": 21.02,
+    "sinActividad": false
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "modelo": "303",
+  "fuente_jar": "https://baliabideak.bizkaia.eus/Ogasuna_eta_Finantzak/bila/MOD_BEZ/YB25BEZD.jar",
+  "jar_sha256": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+  "casos": [
+    {
+      "id": "compensacion-previa",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "34": 2000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 19000,
+        "36": 19000,
+        "43": 19000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:04:53",
+        "sello_electronico": "BFA I73KE3GA2",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:04:52",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:04:52"
+      },
+      "zip_sha256": "63007c8132e8fbb4551f429f94f7e38451d521ce0e643e870e48e989deac0b66",
+      "xml_sha256": "cde031f5b4dc5ce13984ca2b02a9f8a26b5948d747dba86c11a5063dddc40e06",
+      "entrada_sha256": "7430ff22e5819f33b861140b43d2a5bd9aa8933293ade06ad63b4871a83f874d"
+    },
+    {
+      "id": "deducible",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 16000,
+        "31": 16000,
+        "24": 5000,
+        "30": 5000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "56": 50000,
+        "65": 50000,
+        "58": 5000,
+        "67": 5000,
+        "57": 10500,
+        "66": 10500,
+        "98": 50000,
+        "100": 5000,
+        "99": 10500,
+        "40": 16000,
+        "36": 16000,
+        "43": 16000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:06:04",
+        "sello_electronico": "BFA D73K3CU53",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:06:03",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:06:04"
+      },
+      "zip_sha256": "ac252935a06d1585c1794436506235b55efc0a93d1b0f10c9f0ca7e88f5c2371",
+      "xml_sha256": "db99225a5e4c7e772f321b3643651f8f733e727851ac38169d9f0c1bab207b36",
+      "entrada_sha256": "05f0f86e206fe21288db9357a6b111350693a6dcb86ce5d427b919a61e2e0f25"
+    },
+    {
+      "id": "interior",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:04:12",
+        "sello_electronico": "BFA L7EK5C77N",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:04:11",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:04:12"
+      },
+      "zip_sha256": "13a65eab6be856315dd4e8dfea26c292ea0572b92ac4a052a0a9dc86ffaad8a2",
+      "xml_sha256": "a5c12b6a0fcee6a3f0f1652ba5165d2bccb42ba83379e5dc4c3ab7882953a11d",
+      "entrada_sha256": "f49b01fee7cf68f7fc6b6c71a5d33bc43aad4267a28f4346845b3feb77694f01"
+    },
+    {
+      "id": "interior-euskera",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "E",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:10:08",
+        "sello_electronico": "BFA 1C3KKCK02",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:10:08",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:10:08"
+      },
+      "zip_sha256": "02ca036c68587b64421304c0d349b468428d36bd88b6ff01d5dc94335652e219",
+      "xml_sha256": "671ca0fa840bd140025be13dc364d5b588b91ddb82abbf47bf6d66d873b3ecf7",
+      "entrada_sha256": "f49b01fee7cf68f7fc6b6c71a5d33bc43aad4267a28f4346845b3feb77694f01"
+    },
+    {
+      "id": "mensual-enero",
+      "ejercicio": 2026,
+      "periodo": "1M",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:04:32",
+        "sello_electronico": "BFA JC39EC7B4",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:04:31",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:04:32"
+      },
+      "zip_sha256": "bb28674459dbd785b734947a6eabfd827300fba2c55d574c79818ea66d376f47",
+      "xml_sha256": "15526ce60f6fe5937405712ad6617437c17ba27bd6b8d0d66328c6d0c6079873",
+      "entrada_sha256": "5243ee1704a8a20f95a9700855243fca84afa7743411b4483369ae720ca43d1a"
+    },
+    {
+      "id": "mensual-febrero-44",
+      "ejercicio": 2026,
+      "periodo": "2M",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 20500,
+        "44": 500,
+        "36": 20500,
+        "43": 20500
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:04:32",
+        "sello_electronico": "BFA 87EK5C939",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:04:31",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:04:32"
+      },
+      "zip_sha256": "67fdb53b232e4ff598769a51f666557cd75175a93fe39908aef83162d1d409a1",
+      "xml_sha256": "22b535a20814763df657a80a23303c4c095c5ca44821b22d475e4a7ba2f4c98d",
+      "entrada_sha256": "40d9910e15fa8698fcd8bc07c9e2b1bbc81515753a35701048a222dd4a0ebbd1"
+    },
+    {
+      "id": "resultado-cero",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "34": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 0,
+        "36": 0,
+        "43": 0
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:08:51",
+        "sello_electronico": "BFA H73913739",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:08:51",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:08:50"
+      },
+      "zip_sha256": "42a9d7a62c6b0bad10ac1ea2bdacdbfd21a9373a426aaf44a177ec6f31260da3",
+      "xml_sha256": "4270a834a47e1ade79ad13b4b02a16f0d92c591de9ee08dac0300c379503f688",
+      "entrada_sha256": "c3219ea5b0bf5ba72a1dea85e9c5772d20e76d407b40f9cb35e7015d826b3180"
+    },
+    {
+      "id": "resultado-negativo",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "34": 50000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "38": 29000,
+        "40": 0,
+        "36": -29000,
+        "43": 0
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:07:50",
+        "sello_electronico": "BFA FCEKH3U99",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:07:49",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:07:50"
+      },
+      "zip_sha256": "ece8b07a943030285100bf93b566797e9c54c6e03cd360b5c73ab81b0d709686",
+      "xml_sha256": "ff7b4c01b87c35d7ce478e6215c3ac6f7094c4eed1badfdd469c4e492d512726",
+      "entrada_sha256": "7da8c503b78ab06faf3db306244a28e4813e5bd93e8504f6e1e86145c5e9ae2c"
+    },
+    {
+      "id": "sin-actividad",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {},
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": true,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:05:13",
+        "sello_electronico": "BFA M7E9F326T",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:05:12",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:05:12"
+      },
+      "zip_sha256": "df04254b0789bb9eaa87b55334c047802ee919103293582050da00ab54c6d9cc",
+      "xml_sha256": "3d464ef5c937fc2ae29f9c5636c1aa8e18d132b8ac52f0f7228d7c8dcf523959",
+      "entrada_sha256": "79bc90f7fe047b8f2e81aef18050bfae694660f68a40c6e2017a9cd83fdac2e8"
+    },
+    {
+      "id": "oficial-2022-preparado",
+      "ejercicio": 2026,
+      "periodo": "1M",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "18": 3100,
+        "26": 160288,
+        "25": 119238,
+        "24": 735000,
+        "20": 3100,
+        "47": 3100,
+        "22": 3100,
+        "07": 20000000,
+        "08": 4200000,
+        "104": 3500000,
+        "62": 10000,
+        "53": 1548700,
+        "56": 3093600,
+        "59": 10000,
+        "64": 2100,
+        "55": 154870,
+        "58": 649656,
+        "61": 1200,
+        "63": 2100,
+        "54": 154870,
+        "57": 649656,
+        "60": 1200,
+        "92": 10000,
+        "94": 2100,
+        "93": 2100,
+        "77": 10000,
+        "74": 1000000,
+        "79": 2100,
+        "76": 210000,
+        "78": 2100,
+        "75": 210000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {
+        "102": true,
+        "101": true,
+        "37": false,
+        "2": true
+      },
+      "textos": {},
+      "sin_actividad": false,
+      "actividad": {
+        "tipo": "1",
+        "epigrafe": "161410",
+        "descripcion": "COMERCIO AL POR MAYOR DE"
+      },
+      "preparar": true,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:30:31",
+        "sello_electronico": "BFA 97EKIC579",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:30:30",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:30:30"
+      },
+      "zip_sha256": "ed56401ba55a2d08344667e20c012cd313bdd2cec01518ba2e807d484d41156c",
+      "xml_sha256": "93fd8af464c675639a66cce7d1586c9649676b57dfa7569a32830843c64a4789",
+      "entrada_sha256": "5965f4410a734bc1b22198f1ede353156ed62cd21ffb7c0fc70351b8076584df",
+      "rim_sha256": "2438d32942c14836034d4c4f44b7a93a0243ebeea3e9ca4dc885fc7e1b1de610"
+    },
+    {
+      "id": "contacto-actividad",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:36:10",
+        "sello_electronico": "BFA 073KO309I",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:36:09",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:36:10"
+      },
+      "zip_sha256": "c8121819e618b2109124d36da8bdaed922f33f2b6a574f5dfc65fde4ae52a088",
+      "xml_sha256": "69b6ed5e1900e587289e43273d9591d7e701dd0ea7250a80e0d7a4704c3cf3e1",
+      "entrada_sha256": "5e79e0722b60d3670df795689bbcc66c461244335837f2f5c0ae232fdde03652",
+      "telefono": "944000000",
+      "correo": "ana@example.invalid",
+      "actividad": {
+        "tipo": "1",
+        "epigrafe": "161410",
+        "descripcion": "ACTIVIDAD SINTETICA"
+      },
+      "rim_sha256": "8557b447c3b1f18aff1b06bdecff61ce78aa1f99d8dabf5c73483673db0466bd"
+    },
+    {
+      "id": "prorrata-reconstruida",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000,
+        "103": 34567
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:47:25",
+        "sello_electronico": "BFA CCEKDCM32",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:47:24",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:47:24"
+      },
+      "zip_sha256": "cc326ac2eb4033435a25c873af9df92f51c91386a39c62cbc523ad779e367d63",
+      "xml_sha256": "f876fc33ddc6a3d8ff4022ef9e3c00c83e4db47d83b0c936a47fa1048316aaa7",
+      "entrada_sha256": "b5fc9a68c72c238e0c7d1537882474759b8f32f41c7c0474d7dc98b7fb4d77d8",
+      "porcentaje_prorrata_impresion": 34,
+      "rim_sha256": "aa18fa256091e85184f3a810c36dd8b8124df42ea03805798fecf58db8c0fa6f"
+    }
+  ]
+}

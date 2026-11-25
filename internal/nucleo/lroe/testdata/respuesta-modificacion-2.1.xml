@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:LROEPF140GastosConFacturaAltaModifRespuesta xmlns:ns2="https://www.batuz.eus/fitxategiak/batuz/LROE/esquemas/LROE_PF_140_2_1_Gastos_Confactura_AltaModifRespuesta_V1_0_1.xsd">
+    <Cabecera>
+        <Modelo>140</Modelo>
+        <Capitulo>2</Capitulo>
+        <Subcapitulo>2.1</Subcapitulo>
+        <Operacion>M00</Operacion>
+        <Version>1.0</Version>
+        <Ejercicio>2024</Ejercicio>
+        <ObligadoTributario>
+            <NIF>12345678Z</NIF>
+            <ApellidosNombreRazonSocial>PRUEBA GOMEZ ANA</ApellidosNombreRazonSocial>
+        </ObligadoTributario>
+    </Cabecera>
+    <DatosPresentacion>
+        <FechaPresentacion>21-10-2026 22:40:44</FechaPresentacion>
+        <NIFPresentador>12345678Z</NIFPresentador>
+    </DatosPresentacion>
+    <Registros>
+        <Registro>
+            <IDGasto>
+                <SerieFactura>2024</SerieFactura>
+                <NumFactura>4729</NumFactura>
+                <FechaExpedicionFactura>20-10-2024</FechaExpedicionFactura>
+                <EmisorFacturaRecibida>
+                    <NIF>B00000002</NIF>
+                </EmisorFacturaRecibida>
+            </IDGasto>
+            <SituacionRegistro>
+                <EstadoRegistro>Correcto</EstadoRegistro>
+            </SituacionRegistro>
+        </Registro>
+        <Registro>
+            <IDGasto>
+                <SerieFactura>2024</SerieFactura>
+                <NumFactura>UA1</NumFactura>
+                <FechaExpedicionFactura>03-11-2024</FechaExpedicionFactura>
+                <EmisorFacturaRecibida>
+                    <IDOtro>
+                        <CodigoPais>IE</CodigoPais>
+                        <IDType>06</IDType>
+                        <ID>IE0000001X</ID>
+                    </IDOtro>
+                </EmisorFacturaRecibida>
+            </IDGasto>
+            <SituacionRegistro>
+                <EstadoRegistro>AceptadoConErrores</EstadoRegistro>
+                <CodigoErrorRegistro>B4_2000116</CodigoErrorRegistro>
+                <DescripcionErrorRegistroES>Falta la referencia del bien</DescripcionErrorRegistroES>
+            </SituacionRegistro>
+        </Registro>
+        <Registro>
+            <IDGasto>
+                <SerieFactura>2024</SerieFactura>
+                <NumFactura>T2-1</NumFactura>
+                <FechaExpedicionFactura>25-12-2024</FechaExpedicionFactura>
+                <EmisorFacturaRecibida>
+                    <NIF>B00000003</NIF>
+                </EmisorFacturaRecibida>
+            </IDGasto>
+            <SituacionRegistro>
+                <EstadoRegistro>Incorrecto</EstadoRegistro>
+                <CodigoErrorRegistro>B4_2000004</CodigoErrorRegistro>
+                <DescripcionErrorRegistroES>El registro debe existir en el sistema.</DescripcionErrorRegistroES>
+            </SituacionRegistro>
+        </Registro>
+    </Registros>
+</ns2:LROEPF140GastosConFacturaAltaModifRespuesta>

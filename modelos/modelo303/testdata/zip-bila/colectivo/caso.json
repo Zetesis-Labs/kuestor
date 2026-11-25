@@ -1,0 +1,76 @@
+{
+  "modelo": "303",
+  "jar_sha256": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+  "zip_sha256": "77918d85c4f8a90591c9404880f196695929dbd3290271a050d803bb5807ae2b",
+  "xml_sha256": "f556329d1812f82a1514ab660c233a13665c53bc489b101e7b34b40423d0328b",
+  "entrada_sha256": [
+    "f49b01fee7cf68f7fc6b6c71a5d33bc43aad4267a28f4346845b3feb77694f01",
+    "c606b416168faa817206c415c6b4962a17cb5ae75ffc5599badc28487fd11f1b"
+  ],
+  "declaraciones": [
+    {
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "id": "declarante-1",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:09:48",
+        "sello_electronico": "BFA D7E90313A",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:09:48",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:09:48"
+      }
+    },
+    {
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "idioma": "C",
+      "casillas": {
+        "33": 21000,
+        "31": 21000,
+        "07": 100000,
+        "08": 21000,
+        "23": 21000,
+        "40": 21000,
+        "36": 21000,
+        "43": 21000
+      },
+      "porcentajes": {
+        "32": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "id": "declarante-2",
+      "nif": "12345678Z",
+      "nombre": "PRUEBA GOMEZ BEATRIZ",
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:09:48",
+        "sello_electronico": "BFA 17EK0327S",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:09:48",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:09:48"
+      }
+    }
+  ]
+}

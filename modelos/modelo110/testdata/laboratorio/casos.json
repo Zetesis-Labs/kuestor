@@ -1,0 +1,254 @@
+[
+  {
+    "nombre": "base-telematico",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "base-borrador",
+    "marcas": [
+      "interesado"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "base-papel",
+    "marcas": [
+      "sin-borrador",
+      "interesado"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "base-euskera",
+    "marcas": [
+      "telematico",
+      "sin-borrador",
+      "euskera"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "ret-igual-cant",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "1000.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": [
+      "errores-pantalla-esperados.txt"
+    ]
+  },
+  {
+    "nombre": "ret-sin-contribuyentes",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "0",
+      "declaracion.impActArtisticasCantAbonadas": "0.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": [
+      "errores-esperados.txt",
+      "errores-pantalla-esperados.txt"
+    ]
+  },
+  {
+    "nombre": "con-cuenta",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "presentacion.ibanPais": "ES",
+      "presentacion.ibanDC": "91",
+      "presentacion.entidad": "2100",
+      "presentacion.sucursal": "0418",
+      "presentacion.dc": "45",
+      "presentacion.numCuenta": "0200051332",
+      "presentacion.nomEntidad": "ENTIDAD SINTETICA"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "mensual-2m",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "cabecera.idPeriodo": "2M"
+    },
+    "esperados": [
+      "aviso-accion-esperado.txt"
+    ]
+  },
+  {
+    "nombre": "mensual-2m-gran-empresa",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "cabecera.idPeriodo": "2M",
+      "yt.granEmpresa": "true",
+      "yt.noGranEmpresa": "false"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "mensual-2m-papel",
+    "marcas": [
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "cabecera.idPeriodo": "2M",
+      "yt.granEmpresa": "true",
+      "yt.noGranEmpresa": "false"
+    },
+    "esperados": [
+      "errores-esperados.txt"
+    ]
+  },
+  {
+    "nombre": "complementaria",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "cabecera.complementaria": "S"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "nombre-acentos",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "declarante.nombre": "JOSÉ",
+      "declarante.apellido1": "PEÑA",
+      "declarante.apellido2": "GÓMEZ"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "papel-administracion",
+    "marcas": [
+      "sin-borrador",
+      "interesado",
+      "administracion"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00"
+    },
+    "esperados": []
+  },
+  {
+    "nombre": "fecha-incorrecta",
+    "marcas": [
+      "telematico",
+      "sin-borrador"
+    ],
+    "entrada": {
+      "declaracion.impActArtisticasContribuyentes": "2",
+      "declaracion.impActArtisticasCantAbonadas": "1000.00",
+      "declaracion.impActArtisticasRetenciones": "150.00",
+      "declaracion.impTrabajoContribuyentes": "1",
+      "declaracion.impTrabajoCantAbonadas": "2000.00",
+      "declaracion.impTrabajoRetenciones": "300.00",
+      "presentacion.mes": "04"
+    },
+    "esperados": []
+  }
+]

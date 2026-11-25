@@ -1,0 +1,48 @@
+{
+  "id": "material-oficina-2.1",
+  "subcapitulo": "2.1",
+  "fuente": {
+    "entidad": "Diputación Foral de Bizkaia",
+    "titulo": "LROE: ALTA GASTO (MATERIAL DE OFICINA)",
+    "codigo": "KA-01716",
+    "url": "https://dfb.microsoftcrmportals.com/es-ES/Articulo/?Code=KA-01716",
+    "consultado": "2026-10-24"
+  },
+  "publicado": {
+    "operacion": "compra de material de oficina",
+    "fecha_expedicion": "28-02",
+    "fecha_recepcion": "28-02",
+    "base_imponible": "1000.00",
+    "cuota_iva_soportada": "210.00",
+    "importe_total_factura": "1210.00"
+  },
+  "sintetico": {
+    "motivo": "La página no publica ejercicio, obligado, serie ni número de factura, epígrafe ni deducción concreta; se añaden valores de prueba y un supuesto explícito de deducibilidad total. El NIF y nombre del proveedor sí aparecen en la fuente.",
+    "ejercicio": "2026",
+    "obligado_nif": "00000000T",
+    "obligado_nombre": "PERSONA DE PRUEBA",
+    "emisor_nif": "A48766695",
+    "emisor_nombre": "LAPIZARROS SL",
+    "serie_factura": "PRUEBA",
+    "numero_factura": "OFICINA-001",
+    "epigrafe": "276300",
+    "tipo_factura": "F1",
+    "clave_regimen_iva": "01",
+    "bien_afecto_irpf_y_o_iva": "N",
+    "concepto": "602",
+    "inversion_sujeto_pasivo": "N",
+    "cuota_iva_deducible": "210.00",
+    "importe_gasto_irpf": "1000.00"
+  },
+  "expectativa": {
+    "peticion": "material-oficina-2.1-peticion.xml",
+    "consulta_posterior": {
+      "estado": "Correcto",
+      "serie_factura": "PRUEBA",
+      "numero_factura": "OFICINA-001",
+      "base_imponible": "1000.00",
+      "cuota_iva_soportada": "210.00",
+      "importe_total_factura": "1210.00"
+    }
+  }
+}
