@@ -1348,8 +1348,8 @@
         "actual_difiere": false,
         "efectiva": false,
         "documento_preparado": {
-          "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07.json",
-          "sha256": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07",
+          "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+          "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
           "clase": "preparado"
         },
         "presentacion": {
@@ -1444,18 +1444,6 @@
           }
         },
         {
-          "id": "760bc530aec549e05a9a5b07bedec3492f4ae350caedb58078b5fff0b4c121e8",
-          "tipo": "documento_preparado",
-          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
-          "momento": "2026-07-20T08:00:01Z",
-          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
-          "documento": {
-            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144.pdf",
-            "sha256": "ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144",
-            "clase": "preparado"
-          }
-        },
-        {
           "id": "7cfbdaf116585e6a8d27a2b58772cb37962c4c9f5cd202bf067ef93ea9df09d8",
           "tipo": "documento_preparado",
           "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
@@ -1464,6 +1452,18 @@
           "documento": {
             "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07.json",
             "sha256": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "9a9ac70c528fc4dee48b822c8444c816ff5dbab1e6ed04259308c691503c5524",
+          "tipo": "documento_preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:01Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+            "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
             "clase": "preparado"
           }
         },
@@ -1579,6 +1579,17 @@
           }
         },
         {
+          "id": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e-preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "nombre": "modelo-303.pdf",
+          "url": "/archivo/expedientes/documento?ejercicio=2026&id=61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e-preparado&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+            "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
+            "clase": "preparado"
+          }
+        },
+        {
           "id": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07-preparado",
           "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
           "nombre": "modelo-303.json",
@@ -1586,17 +1597,6 @@
           "documento": {
             "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07.json",
             "sha256": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07",
-            "clase": "preparado"
-          }
-        },
-        {
-          "id": "ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144-preparado",
-          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
-          "nombre": "modelo-303.pdf",
-          "url": "/archivo/expedientes/documento?ejercicio=2026&id=ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144-preparado&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
-          "documento": {
-            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144.pdf",
-            "sha256": "ae951907ca06c6488ce5e6cf8864f2faa5a26872ee25267d2778746f3dabf144",
             "clase": "preparado"
           }
         }
