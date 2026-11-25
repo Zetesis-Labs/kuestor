@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "base_rutas": "raiz_del_repositorio",
+  "fuentes": {
+    "src-bf550af49b6f02b1": {
+      "ruta": "inventarios/importaciones.json",
+      "tipo": "inventario_importaciones",
+      "sha256": "f5bbfb8e2a168b87feccfdeb01c9accba62896b807349bc461645765c3aff91c"
+    },
+    "src-6107686f355fdae3": {
+      "ruta": "originales/lroe/2026 11 25 Bienes 2025.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "2b4c385f8fa08b0658c3a751ecd70c34ca66e0d1708b708dbe4dba379db0e89e",
+      "columnas": [
+        "Referencia bien",
+        "Referencia bien original",
+        "Fecha operación",
+        "Tipo operación",
+        "Tipo bien",
+        "Subtipo bien",
+        "Descripción",
+        "Titularidad",
+        "Estado"
+      ]
+    },
+    "src-81271b4c8db933ee": {
+      "ruta": "originales/lroe/2026 11 25 Bienes 2026.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "16f8747ba9148a95b5ebd6ecc89e0e9fbfc7c139a2f19b9e65fda0340ca87ce8",
+      "columnas": [
+        "Referencia bien",
+        "Referencia bien original",
+        "Fecha operación",
+        "Tipo operación",
+        "Tipo bien",
+        "Subtipo bien",
+        "Descripción",
+        "Titularidad",
+        "Estado"
+      ]
+    },
+    "src-2394195fc23210ef": {
+      "ruta": "originales/lroe/2026 11 25 Gastos y facturas recibidas 2025.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "e34bcfe77e73d2846bf1c2e4fc8ce6a4c391f3ef94501d03f746473fef1cc360",
+      "columnas": [
+        "Fecha expedición",
+        "Estado",
+        "Tipo ID Emisor",
+        "ID Emisor",
+        "Cod. país Emisor",
+        "Apellidos y Nombre o Razón Social Emisor",
+        "Serie factura",
+        "Número factura",
+        "Importe total",
+        "Fecha operación",
+        "Fecha recepción",
+        "Tipo factura",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Adquisición o mejora de un bien de inversión IVA y/o bien afecto IRPF 1",
+        "Concepto 1",
+        "Referencia del bien/agrupación 1",
+        "Inversión sujeto pasivo 1",
+        "Recargo de equivalencia o Régimen simplificado 1",
+        "Base imponible 1",
+        "Tipo impositivo 1",
+        "Cuota IVA soportada 1",
+        "Cuota IVA deducible 1",
+        "Importe gasto IRPF 1",
+        "Línea 1",
+        "Subcapítulo"
+      ]
+    },
+    "src-fe855657b7b487fe": {
+      "ruta": "originales/lroe/2026 11 25 Gastos y facturas recibidas 2026.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "df8147e8cc44b59a6b87743537d241766afae15b65354ec7e85b4718e4c8d07d",
+      "columnas": [
+        "Fecha expedición",
+        "Estado",
+        "Tipo ID Emisor",
+        "ID Emisor",
+        "Cod. país Emisor",
+        "Apellidos y Nombre o Razón Social Emisor",
+        "Serie factura",
+        "Número factura",
+        "Importe total",
+        "Fecha operación",
+        "Fecha recepción",
+        "Tipo factura",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Adquisición o mejora de un bien de inversión IVA y/o bien afecto IRPF 1",
+        "Concepto 1",
+        "Referencia del bien/agrupación 1",
+        "Inversión sujeto pasivo 1",
+        "Recargo de equivalencia o Régimen simplificado 1",
+        "Base imponible 1",
+        "Tipo impositivo 1",
+        "Cuota IVA soportada 1",
+        "Cuota IVA deducible 1",
+        "Importe gasto IRPF 1",
+        "Línea 1",
+        "Subcapítulo"
+      ]
+    },
+    "src-23f4366cb157021c": {
+      "ruta": "originales/lroe/2026 11 25 Ingresos y facturas emitidas 2025.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "cf5c53a151deecf085199e7ffaac1d4c64d58423a8303eb3ac446798e6338e8f",
+      "columnas": [
+        "Fecha expedición",
+        "Estado",
+        "Tipo ID Destinatario",
+        "ID Destinatario",
+        "Cod. país Destinatario",
+        "Apellidos y Nombre o Razón Social Destinatario",
+        "Serie factura",
+        "Número factura",
+        "Fecha operación",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Importe ingreso IRPF/Ganancia patrimonial 1",
+        "Software garante",
+        "Importe total",
+        "Retención soportada",
+        "D.Fact.: Sujeta no exenta.Tipo no exenta 1",
+        "D.Fact.: Sujeta no exenta.Base imponible 1",
+        "D.Fact.: Sujeta no exenta.Tipo impositivo 1",
+        "D.Fact.: Sujeta no exenta.Cuota impuesto 1",
+        "D.Prest.Servicios: No sujeta.Causa no sujeción 1",
+        "D.Prest.Servicios: No sujeta.Importe 1"
+      ]
+    },
+    "src-747e8b6aadbbd737": {
+      "ruta": "originales/lroe/2026 11 25 Ingresos y facturas emitidas 2026.csv",
+      "tipo": "exportacion_lroe",
+      "sha256": "e1d877996689a443f481ad90289f5aeacca2d261dee751ebbdc81698fbe502c2",
+      "columnas": [
+        "Fecha expedición",
+        "Estado",
+        "Tipo ID Destinatario",
+        "ID Destinatario",
+        "Cod. país Destinatario",
+        "Apellidos y Nombre o Razón Social Destinatario",
+        "Serie factura",
+        "Número factura",
+        "Fecha operación",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Importe ingreso IRPF/Ganancia patrimonial 1",
+        "Software garante",
+        "Importe total",
+        "Retención soportada",
+        "D.Fact.: Sujeta no exenta.Tipo no exenta 1",
+        "D.Fact.: Sujeta no exenta.Base imponible 1",
+        "D.Fact.: Sujeta no exenta.Tipo impositivo 1",
+        "D.Fact.: Sujeta no exenta.Cuota impuesto 1",
+        "D.Prest.Servicios: No sujeta.Causa no sujeción 1",
+        "D.Prest.Servicios: No sujeta.Importe 1"
+      ]
+    },
+    "src-aa089c012267ab95": {
+      "ruta": "asistencia/fuentes.json",
+      "tipo": "indice_fuentes_asistencia",
+      "sha256": "d74e3d21da9c307bfd9759a0015761959ed08909474ce532b394af5fabc6097f"
+    },
+    "src-8f65e270ee1165c8": {
+      "ruta": "originales/configuracion-fiscal/ffa9c30aa007cb00f7996cca66c709361985508898e72eac923be009505ac13a.json",
+      "tipo": "obligaciones",
+      "sha256": "c83e78980aab4b32a06d59e658ea9c4d6e7725900541facb39aa1239538b0a35"
+    }
+  }
+}

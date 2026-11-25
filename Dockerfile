@@ -6,7 +6,7 @@
 FROM node:22-bookworm-slim AS panel
 WORKDIR /src/panel
 RUN npm install -g pnpm@12
-COPY panel/package.json panel/pnpm-lock.yaml ./
+COPY panel/package.json panel/pnpm-lock.yaml panel/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY panel/ ./
 RUN pnpm build

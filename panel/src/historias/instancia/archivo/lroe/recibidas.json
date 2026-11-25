@@ -1,0 +1,51 @@
+{
+  "facturas": [],
+  "opciones": {
+    "BienAfectoIRPFYOIVA": {
+      "I": "Adquisición de un bien de inversión a efectos del IVA y afecto a la actividad en el IRPF",
+      "N": "Adquisición de un bien que no se considera ni bien de inversión a efectos del IVA ni bien afecto a la actividad en el IRPF",
+      "R": "Adquisición de un bien afecto a la actividad en el IRPF, pero que no es bien de inversión a efectos del IVA"
+    },
+    "Concepto": {
+      "65": "Otros gastos de gestión",
+      "66": "Gastos financieros",
+      "67": "Gastos excepcionales",
+      "69": "Pérdidas por deterioro y otras dotaciones",
+      "600": "Compras de mercaderías",
+      "601": "Compras de materias primas",
+      "602": "Compras de otros aprovisionamientos",
+      "606": "Descuentos sobre compras por pronto pago",
+      "607": "Trabajos realizados por otras empresas",
+      "608": "Devoluciones de compras y operaciones similares",
+      "609": "Rappels por compras",
+      "620": "Gastos en investigación y desarrollo del ejercicio",
+      "621": "Arrendamientos y cánones",
+      "622": "Reparaciones y conservación",
+      "623": "Servicios de profesionales independientes",
+      "624": "Transportes",
+      "625": "Primas de seguros",
+      "626": "Servicios bancarios y similares",
+      "627": "Publicidad, propaganda y relaciones públicas",
+      "628": "Suministros",
+      "629": "Otros servicios",
+      "631": "Otros servicios",
+      "634": "Ajustes negativos en la imposición indirecta",
+      "639": "Ajustes positivos en la imposición indirecta",
+      "640": "Sueldos y salarios",
+      "641": "Indemnizaciones",
+      "643": "Retribuciones a largo plazo mediante sistemas de aportación definida",
+      "644": "Retribuciones a largo plazo mediante sistemas de prestación definida",
+      "649": "Otros gastos sociales",
+      "680": "Amortización del inmovilizado intangible",
+      "681": "Amortización del inmovilizado material",
+      "682": "Amortización de las inversiones inmobiliarias",
+      "64201": "Seguridad social a cargo de la empresa: autónomos",
+      "64202": "Seguridad social a cargo de la empresa: empleados"
+    },
+    "OperacionEnRecargoDeEquivalenciaORegimenSimplificado": {
+      "E": "Operación en recargo de equivalencia",
+      "N": "Operación que no está ni en recargo de equivalencia ni en régimen simplificado",
+      "S": "Operación en régimen simplificado"
+    }
+  }
+}

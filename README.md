@@ -6,6 +6,14 @@ Fuente de verdad de las presentaciones fiscales de un obligado tributario: qué 
 
 Para una persona autónoma de Bizkaia que lleva su Libro Registro de Operaciones Económicas (LROE, modelo 140) en Batuz y quiere tener en un sitio propio su libro, sus declaraciones y sus justificantes, sin depender del panel de un programa de facturación. Cada instalación guarda los datos de quien la usa; el repositorio no lleva datos de nadie.
 
+## Cómo se ve
+
+![Inicio: qué toca ahora y el IVA del ejercicio trimestre a trimestre](docs/capturas/inicio.png)
+
+![Revisiones: lo que pide una decisión, con su tratamiento](docs/capturas/revisiones.png)
+
+Las capturas son de una instancia inventada. El panel entero se puede recorrer así, sin instalar nada más que el entorno de desarrollo: [historias del panel](docs/historias.md).
+
 ## Qué hace
 
 - **Agenda:** el calendario de obligaciones y vencimientos de Bizkaia según el perfil del obligado, y qué toca hoy.
@@ -50,6 +58,7 @@ Versión 0.x, con una instancia real en uso desde octubre de 2026. El [roadmap](
 - Intracomunitarias: [preparación y exportación del modelo 349 de Bizkaia](docs/modelo349.md), con diez claves, rectificaciones, sustitutivas y documentos conservados en el expediente para 2026.
 - Agentes: [acceso por MCP](docs/mcp.md).
 - Interfaz: [dónde encontrar cada función y próximos hitos](docs/plan-interfaz.md).
+- Historias del panel: [Storybook con una instancia inventada y cómo se regenera](docs/historias.md).
 
 El producto se desarrolló en un repositorio privado antes de publicarse. Los PR que los documentos citan por número son de ese repositorio y no existen en este.
 

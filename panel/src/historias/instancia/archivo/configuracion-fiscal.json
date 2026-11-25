@@ -1,0 +1,243 @@
+{
+  "huella": "7e13769548951a3b389e1d6c2bbe190806a0413158a2bf40037d52346398164c",
+  "identidad": {
+    "nif": "00000000T",
+    "nombre": "Etxebarria Ejemplo Ane",
+    "territorio": "bizkaia"
+  },
+  "perfil": [
+    {
+      "clave": "actividad",
+      "valores": {},
+      "desde": "",
+      "hasta": "",
+      "fuente": "",
+      "comprobado_el": "",
+      "nota": ""
+    },
+    {
+      "clave": "iva",
+      "valores": {},
+      "desde": "",
+      "hasta": "",
+      "fuente": "",
+      "comprobado_el": "",
+      "nota": ""
+    },
+    {
+      "clave": "irpf",
+      "valores": {},
+      "desde": "",
+      "hasta": "",
+      "fuente": "",
+      "comprobado_el": "",
+      "nota": ""
+    },
+    {
+      "clave": "roi",
+      "valores": {
+        "estado_roi": "desconocido"
+      },
+      "desde": "",
+      "hasta": "",
+      "fuente": "",
+      "comprobado_el": "",
+      "nota": ""
+    }
+  ],
+  "campos": [
+    {
+      "clave": "actividad",
+      "etiqueta": "Actividad",
+      "campos": [
+        {
+          "clave": "forma",
+          "etiqueta": "Forma"
+        },
+        {
+          "clave": "descripcion",
+          "etiqueta": "Descripción"
+        },
+        {
+          "clave": "fecha_inicio_documentada",
+          "etiqueta": "Inicio documentado"
+        },
+        {
+          "clave": "grupo_profesional_iae",
+          "etiqueta": "Grupo profesional IAE"
+        },
+        {
+          "clave": "epigrafe_declaracion",
+          "etiqueta": "Epígrafe de declaración"
+        },
+        {
+          "clave": "identificacion_actividad_declaracion",
+          "etiqueta": "Identificación de actividad"
+        },
+        {
+          "clave": "numero_actividades_para_conciliacion",
+          "etiqueta": "Número de actividades para conciliación"
+        },
+        {
+          "clave": "cnae_documentado",
+          "etiqueta": "CNAE documentado"
+        }
+      ]
+    },
+    {
+      "clave": "iva",
+      "etiqueta": "IVA",
+      "campos": [
+        {
+          "clave": "administracion",
+          "etiqueta": "Administración"
+        },
+        {
+          "clave": "regimen_ultimo_documentado",
+          "etiqueta": "Último régimen documentado"
+        },
+        {
+          "clave": "periodicidad_ultima_documentada",
+          "etiqueta": "Última periodicidad documentada"
+        },
+        {
+          "clave": "modelo_periodico",
+          "etiqueta": "Modelo periódico"
+        },
+        {
+          "clave": "tributacion_bizkaia_ultima_declaracion_porcentaje",
+          "etiqueta": "Tributación en Bizkaia de la última declaración (%)"
+        }
+      ]
+    },
+    {
+      "clave": "irpf",
+      "etiqueta": "IRPF",
+      "campos": [
+        {
+          "clave": "administracion",
+          "etiqueta": "Administración"
+        },
+        {
+          "clave": "metodo",
+          "etiqueta": "Método"
+        },
+        {
+          "clave": "modalidad",
+          "etiqueta": "Modalidad"
+        },
+        {
+          "clave": "criterio_temporal_ultimo_declarado",
+          "etiqueta": "Último criterio temporal declarado"
+        }
+      ]
+    },
+    {
+      "clave": "roi",
+      "etiqueta": "ROI",
+      "campos": [
+        {
+          "clave": "estado_roi",
+          "etiqueta": "Situación ROI",
+          "opciones": [
+            "desconocido",
+            "inscrito",
+            "no_inscrito",
+            "solicitado",
+            "baja"
+          ]
+        }
+      ]
+    }
+  ],
+  "obligaciones": [
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "periodicidad": "trimestral",
+      "primer_periodo": "2025-1T",
+      "ultimo_periodo": "",
+      "fuente": "Instancia de demostración"
+    },
+    {
+      "modelo": "390",
+      "nombre": "Resumen anual de IVA",
+      "periodicidad": "anual",
+      "primer_periodo": "2025",
+      "ultimo_periodo": "",
+      "fuente": "Instancia de demostración"
+    }
+  ],
+  "calendarios": [],
+  "avisos": [
+    "Configurar una obligación organiza la agenda de Kuestor; no modifica el censo. ROI y VIES no determinan por sí solos qué modelos corresponden."
+  ],
+  "historial": [
+    {
+      "id": "ffa9c30aa007cb00f7996cca66c709361985508898e72eac923be009505ac13a",
+      "momento": "2026-11-25T12:57:06.154483644Z",
+      "actor": "01a212c7-f62f-7f0c-bed2-4e7e256777bf",
+      "motivo": "Alta de la instancia de demostración"
+    }
+  ],
+  "modelos": [
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "periodicidades": [
+        "trimestral"
+      ]
+    },
+    {
+      "modelo": "390",
+      "nombre": "IVA anual",
+      "periodicidades": [
+        "anual"
+      ]
+    },
+    {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "periodicidades": [
+        "mensual",
+        "trimestral",
+        "bimestre_truncado"
+      ]
+    },
+    {
+      "modelo": "110",
+      "nombre": "Retenciones del trabajo y actividades",
+      "periodicidades": [
+        "trimestral"
+      ]
+    },
+    {
+      "modelo": "130",
+      "nombre": "Pago fraccionado IRPF",
+      "periodicidades": [
+        "trimestral"
+      ]
+    },
+    {
+      "modelo": "190",
+      "nombre": "Resumen de retenciones",
+      "periodicidades": [
+        "anual"
+      ]
+    },
+    {
+      "modelo": "IRPF",
+      "nombre": "Renta",
+      "periodicidades": [
+        "anual"
+      ]
+    },
+    {
+      "modelo": "140",
+      "nombre": "Libro de operaciones económicas",
+      "periodicidades": [
+        "anual"
+      ]
+    }
+  ]
+}
