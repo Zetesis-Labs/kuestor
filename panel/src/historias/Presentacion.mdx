@@ -13,12 +13,12 @@ Kuestor es la fuente de verdad de las presentaciones fiscales de una persona aut
 
 ## De dónde salen los datos
 
-Todo lo que se ve es inventado. Ane Etxebarria Ejemplo, sus clientes, sus proveedores y sus facturas no existen: los genera `panel/demo/libro.ts`.
+Todo lo que se ve es inventado. Ane Etxebarria Ejemplo, sus clientes, sus proveedores y sus facturas no existen.
 
-Los datos no se escriben a mano. `scripts/instancia-demo.sh` levanta un Kuestor de verdad sobre una base vacía, da de alta a Ane, sube su libro de dos ejercicios, cierra las declaraciones ya vencidas y recorre el panel con un navegador guardando lo que responde el servidor. Esas respuestas, en `panel/src/historias/instancia/`, son las que se sirven aquí. Si el servidor cambia, se vuelve a lanzar el guion.
+Los datos no se escriben a mano. `scripts/instancia-demo.sh` arranca un Kuestor de verdad conectado a una Hacienda simulada: da de alta a Ane, sube su certificado, sincroniza dos ejercicios de libro, prepara y envía anotaciones, presenta declaraciones y recorre el panel con un navegador guardando lo que responde el servidor. Esas respuestas, en `panel/src/historias/instancia/`, son las que se sirven aquí. Si el servidor cambia, se vuelve a lanzar el guion.
 
 ## Qué no hace
 
-No hay servidor detrás: nada se guarda ni se envía. Al pulsar un botón que escribe, el panel contesta que es una demostración. Tampoco están las pantallas que necesitan una consulta al LROE con certificado (corregir facturas, gastos sin factura y bienes).
+No hay servidor detrás: nada se guarda ni se envía. Al pulsar un botón que escribe, el panel contesta que es una demostración, y al ir a un sitio que no se capturó puede salir un error de carga.
 
-Para usarlo con datos propios, la guía de instalación está en `docs/instalacion.md` del repositorio.
+Para usarlo con datos propios, la guía de instalación está en `docs/instalacion.md` del repositorio. Para pulsar de verdad, con envíos a una Hacienda simulada, `docs/historias.md` explica cómo arrancar la demostración.

@@ -1,5 +1,5 @@
 {
-  "huella": "d9fe4320821e7f2eb53d9e934bf9af0a3f33df90f4c1a5d2ea8d13867d9c32f8",
+  "huella": "c0ff49f18d646f261a61eb95a12558b22ebdeec0f0670af9ce16798cbb7a598d",
   "identidad": {
     "nif": "00000000T",
     "nombre": "Etxebarria Ejemplo Ane",
@@ -155,7 +155,7 @@
       "modelo": "303",
       "nombre": "IVA trimestral",
       "periodicidad": "trimestral",
-      "primer_periodo": "2025-1T",
+      "primer_periodo": "2026-1T",
       "ultimo_periodo": "",
       "fuente": "Instancia de demostración"
     },
@@ -163,7 +163,15 @@
       "modelo": "390",
       "nombre": "Resumen anual de IVA",
       "periodicidad": "anual",
-      "primer_periodo": "2025",
+      "primer_periodo": "2026",
+      "ultimo_periodo": "",
+      "fuente": "Instancia de demostración"
+    },
+    {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "periodicidad": "trimestral",
+      "primer_periodo": "2025-1T",
       "ultimo_periodo": "",
       "fuente": "Instancia de demostración"
     }
@@ -174,9 +182,9 @@
   ],
   "historial": [
     {
-      "id": "0f6217b0233fd7297746d384d84d3425618653006bc1bdc000af4ed96ec487b0",
-      "momento": "2026-11-25T13:20:18.998876212Z",
-      "actor": "01a212dd-36e0-794c-8eb2-6b96fb9a60bd",
+      "id": "283256182bf400a1903f66ff299fd0e04380e88ae3af5ccc643cf2f118b1d4f5",
+      "momento": "2026-11-25T09:02:05Z",
+      "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
       "motivo": "Alta de la instancia de demostración"
     }
   ],

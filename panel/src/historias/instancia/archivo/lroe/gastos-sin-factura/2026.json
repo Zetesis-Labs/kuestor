@@ -1,0 +1,138 @@
+{
+  "ejercicio": "2026",
+  "consulta": "originales/lroe/servicio/2026-11-25T100439",
+  "gastos": [
+    {
+      "clave": "2.2|2026-01-31|276300|64201|1",
+      "huella": "448c2bba14abba8d79a70e87d245fae0ceea1ebbecb07f4aa8bd70b148b3f6cc",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-01-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-02-28|276300|64201|1",
+      "huella": "991b12b8a85071ee8a8f2c6d8ffad9bf0f359780824922b3e768a6ca3122f967",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-02-28",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-03-31|276300|64201|1",
+      "huella": "400529bf3425922f3be65f5004cc1eed4e36eb27c0a5c3812d6816957839b2e1",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-03-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-04-30|276300|64201|1",
+      "huella": "3fda37d8252befc97aa365c7598858ea3a179a51fb8f8487190802a66c653358",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-04-30",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-05-31|276300|64201|1",
+      "huella": "67136db3c653bce6650a5899a20da603044869e0ccfdce12ff57f7a84b98078f",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-05-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-06-30|276300|64201|1",
+      "huella": "b4c1ffd05aaa84f9cfd9f57521da857e913280b98eff2ce36b430c53259876e4",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-06-30",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-07-31|276300|64201|1",
+      "huella": "3e7998b05c89c39cc5193da292831e39159755a79ade1c3cee6deb907eea0421",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-07-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-08-31|276300|64201|1",
+      "huella": "9da2d98883da703f596f43520b1ee368734fef2e517076ef4927cb2da8967e9b",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-08-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-09-30|276300|64201|1",
+      "huella": "25cda81695d923549ae104788b9e16fcf11353c530c7ded6c90ba549bb27b3c0",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-09-30",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-10-31|276300|64201|1",
+      "huella": "2ba297c1ad75a8900927b6a56bddaf41484eff09028fd8c6206e3b3a175970ad",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-10-31",
+        "epigrafe": "276300",
+        "concepto": "64201",
+        "linea": 1,
+        "importe": "367.10"
+      }
+    },
+    {
+      "clave": "2.2|2026-11-03|276300|631|1",
+      "huella": "3433a6d5c3cfe9106cee2b257be05c64ec3684d84e358580aeed4e03c3f400d7",
+      "estado": "Correcto",
+      "gasto": {
+        "fecha_operacion": "2026-11-03",
+        "epigrafe": "276300",
+        "concepto": "631",
+        "linea": 1,
+        "importe": "48.00"
+      }
+    }
+  ]
+}

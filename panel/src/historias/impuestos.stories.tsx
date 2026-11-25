@@ -37,6 +37,16 @@ export const IvaBorradorOficial: Historia = {
   args: PANTALLAS.ivaBorradorOficial,
 }
 
+export const IvaBorradorPendiente: Historia = {
+  name: "IVA: borrador oficial pendiente de recogida",
+  args: PANTALLAS.ivaBorradorPendiente,
+}
+
+export const IvaBorradorRecogido: Historia = {
+  name: "IVA: borrador oficial recogido y comparado",
+  args: PANTALLAS.ivaBorradorRecogido,
+}
+
 export const IvaDeUnEjercicioCerrado: Historia = {
   name: "IVA de un ejercicio cerrado",
   args: PANTALLAS.ivaDeUnEjercicioCerrado,
@@ -82,14 +92,29 @@ export const ExpedientesDeUnEjercicioCerrado: Historia = {
   args: PANTALLAS.expedientesDeUnEjercicioCerrado,
 }
 
-export const ExpedienteCerrado: Historia = {
-  name: "Expediente cerrado",
-  args: PANTALLAS.expedienteCerrado,
+export const ExpedienteVerificado: Historia = {
+  name: "Expediente verificado y pagado",
+  args: PANTALLAS.expedienteVerificado,
 }
 
-export const ExpedienteReabrir: Historia = {
-  name: "Expediente: reabrir",
-  args: PANTALLAS.expedienteReabrir,
+export const ExpedienteVerificadoLoPresentado: Historia = {
+  name: "Expediente verificado: lo presentado",
+  args: PANTALLAS.expedienteVerificadoLoPresentado,
+}
+
+export const ExpedienteVerificadoHistorial: Historia = {
+  name: "Expediente verificado: historial",
+  args: PANTALLAS.expedienteVerificadoHistorial,
+}
+
+export const ExpedientePendienteDeContraste: Historia = {
+  name: "Expediente con el contraste pendiente",
+  args: PANTALLAS.expedientePendienteDeContraste,
+}
+
+export const ExpedientePreparado: Historia = {
+  name: "Expediente preparado",
+  args: PANTALLAS.expedientePreparado,
 }
 
 export const ExpedienteCalculo: Historia = {
@@ -112,19 +137,24 @@ export const ExpedienteHistorial: Historia = {
   args: PANTALLAS.expedienteHistorial,
 }
 
+export const ExpedienteCerrar: Historia = {
+  name: "Expediente: cerrar",
+  args: PANTALLAS.expedienteCerrar,
+}
+
 export const ExpedienteEnCurso: Historia = {
   name: "Expediente en curso",
   args: PANTALLAS.expedienteEnCurso,
 }
 
-export const ExpedienteEnCursoCerrar: Historia = {
-  name: "Expediente en curso: cerrar",
-  args: PANTALLAS.expedienteEnCursoCerrar,
+export const ExpedienteCerrado: Historia = {
+  name: "Expediente cerrado",
+  args: PANTALLAS.expedienteCerrado,
 }
 
-export const ExpedienteDelResumenAnual: Historia = {
-  name: "Expediente del resumen anual",
-  args: PANTALLAS.expedienteDelResumenAnual,
+export const ExpedienteReabrir: Historia = {
+  name: "Expediente: reabrir",
+  args: PANTALLAS.expedienteReabrir,
 }
 
 export const ExpedienteFueraDeLaAgenda: Historia = {

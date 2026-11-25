@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "fecha": "2026-11-25",
+  "anterior": "2026-11-25",
+  "criterio": "Una importación toma las exportaciones del LROE de gastos, ingresos y bienes según la fecha de su nombre. Van por ejercicio, así que de cada tipo se toma la más reciente que cubra cada ejercicio y una nueva solo sustituye a las que cubre por completo; de los CSV sin filas se conservan los del día más reciente. Una consulta al servicio del LROE (originales/lroe/servicio/<fecha>T<hora>/) es una sola exportación con todas sus páginas y subcapítulos, cubre el ejercicio consultado y, entre consultas del mismo día, gana la de hora posterior. Los tipos sin exportación nueva se heredan de la anterior. Las anotaciones del LROE se comparan con las de la importación anterior por clave de negocio, no por identificador: tipo, emisor, destinatario, serie, número, referencia del bien y fecha. El LROE es lo que consta en Hacienda.",
+  "archivos": [
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-2.1-p1.xml",
+      "tipo": "lroe_gastos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "f4e74aa39b3258736b6068b2bc8bb515812002ea008bae8a4a2ff00a88f45226",
+      "bytes": 51009,
+      "filas": 42,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-2.2-p1.xml",
+      "tipo": "lroe_gastos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "84f583e5289ea1dec4deda0f015c3772b26d346c3986827b79ef82577941bf5c",
+      "bytes": 4384,
+      "filas": 12,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-2.1-p1.xml",
+      "tipo": "lroe_gastos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "fcb47c5788314dacd0c2df057783eb4b49b80049d0c22537d9ce416c9d55b69f",
+      "bytes": 43844,
+      "filas": 36,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-2.2-p1.xml",
+      "tipo": "lroe_gastos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "c03f18aba2d197c62cf90ea82cb0a24b6638f1f52b977c6ef14606200e2d556d",
+      "bytes": 4091,
+      "filas": 11,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-1.1-p1.xml",
+      "tipo": "lroe_ingresos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "9eb71137068e3b4d75ca0334811d42b86baa2c7d500b838fc307a8af24a4eabb",
+      "bytes": 34259,
+      "filas": 24,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-1.2-p1.xml",
+      "tipo": "lroe_ingresos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "365dc6682e6cf6947f4e47bb076cfc9743be3d9558bc5f4da33210d4d8bf836a",
+      "bytes": 754,
+      "filas": 0,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-1.1-p1.xml",
+      "tipo": "lroe_ingresos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "417b9a6c502e7c38c5a15774ae58673dbeea2891d986f08c7c31ce24cae3c36a",
+      "bytes": 27369,
+      "filas": 19,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-1.2-p1.xml",
+      "tipo": "lroe_ingresos",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "707668f4e0d013a6b97b6d231084ce18d54978378ca77eec8ce8844d3b1da798",
+      "bytes": 754,
+      "filas": 0,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.1-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "2560599f7969237a5b2e55be5c9ce7df59ad6252bdd3122651da1d3d8ae3a937",
+      "bytes": 2012,
+      "filas": 2,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.2-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "5af8bbb69745cca66c8d01a34c3cafd3c1ce2d62b9151c1cb1097a34b64953da",
+      "bytes": 721,
+      "filas": 0,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.3-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "271fbc3bd00985f5c4f56a1d437a8d27a871246c2bf7733aee577e198756f3f3",
+      "bytes": 715,
+      "filas": 0,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.4-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "2a5976252e38c71a69d7023e334ced8057f63518ba0547e7c4e4eb0aa30d4bde",
+      "bytes": 745,
+      "filas": 0,
+      "ejercicios": [
+        "2025"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.1-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "f3c82df7a130f07ad67fd6eb6333f80efb0740189cadee357fff3bc6a23e3a7e",
+      "bytes": 2664,
+      "filas": 3,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.2-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "462eeb89b4be6bca4587ac3c9d1ada5a2d991e1518c3d38bba2aa4555dafda59",
+      "bytes": 721,
+      "filas": 0,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.3-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "b29528206baf6ad2b1a2ac288ba76c016dcb5731230c08a04997d318553a1e78",
+      "bytes": 715,
+      "filas": 0,
+      "ejercicios": [
+        "2026"
+      ]
+    },
+    {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.4-p1.xml",
+      "tipo": "lroe_bienes",
+      "fecha_exportacion": "2026-11-25",
+      "sha256": "b4395fc9e2963004b3973b338a9935a714cebd05d43b2d58cd9350ef5622350d",
+      "bytes": 745,
+      "filas": 0,
+      "ejercicios": [
+        "2026"
+      ]
+    }
+  ],
+  "registros": {
+    "lroe": {
+      "nuevos": [
+        "bien|||||MONITOR-26|2026-10-20"
+      ],
+      "desaparecidos": [],
+      "modificados": []
+    }
+  }
+}

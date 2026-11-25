@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "nombre": "recibida-35d9272bbc3b",
+  "momento": "2026-11-25T10:02:30+01:00",
+  "obligado": {
+    "nif": "00000000T",
+    "nombre": "Ane",
+    "apellido1": "Etxebarria",
+    "apellido2": "Ejemplo"
+  },
+  "subcapitulo": "2.1",
+  "operacion": "A00",
+  "ejercicio": "2026",
+  "esquema": "LROE_PF_140_2_1_Gastos_Confactura_AltaModifPeticion_V1_0_2.xsd",
+  "peticion": "peticion.xml",
+  "peticion_sha256": "6d65a32491a5c585b254a6416cd1db13e5ee40b9611a1bd67855125e8315e94e",
+  "motivo": "",
+  "huella_origen": "",
+  "traslado_origen": "",
+  "traslado_destino": "",
+  "estado": "preparado",
+  "criterio": "Cada escritura en el LROE es un expediente en originales/lroe/envios/<fecha>T<hora>-<nombre>/ con la petición XML validada contra el XSD oficial (peticion.xml) y su ficha (envio.json), que no se modifican. Cada hecho posterior es un fichero nuevo con su momento: el envío al entorno de pruebas o al real (<momento>-pruebas.json o <momento>-real.json, con la respuesta tal cual llega en <momento>-<servicio>-respuesta.xml), su verificación (<momento>-<servicio>-verificacion.json, con las páginas consultadas en pruebas) y la retirada (retirada.json). El envío real se apunta en real-inicio.json antes de llamar al servicio: si no queda su respuesta, el expediente queda sin respuesta y no se repite. Al real solo va una petición ensayada en pruebas con respuesta Correcto (y verificada sin diferencias en el 2.1 y el 3.1) e idéntica, por su huella, a la ensayada. Un ensayo posterior que solo responde «Registro duplicado» confirma que la anotación ya está en pruebas y no le quita validez. El expediente nace preparado; el envío real lo deja enviado si el servicio responde Correcto, parcial si acepta solo parte de los registros y rechazado en otro caso, con el estado de cada registro. Un expediente real no se reenvía: antes de preparar otra actuación se comprueba su resultado y lo anotado en el libro. Tras un envío real aceptado se consulta el LROE y se importa, para que el archivo refleje lo anotado. Un envío sin respuesta puede contrastarse con una consulta nueva: la conciliación y sus páginas se conservan sin sustituir el intento ni inventar un acuse. Si todo coincide queda confirmado por consulta; si hay diferencias sigue sin respuesta. Ningún resultado de consulta habilita repetir el envío.",
+  "registros": [
+    {
+      "clave": "2.1|B00000014||INF-2026-0402|2026-11-10",
+      "titulo": "INFORMÁTICA DE MUESTRA SL · INF-2026-0402",
+      "estado": "",
+      "codigo": "",
+      "descripcion": "",
+      "cambios": [
+        {
+          "campo": "",
+          "antes": "",
+          "despues": ""
+        },
+        {
+          "campo": "NIF",
+          "antes": "",
+          "despues": "B00000014"
+        },
+        {
+          "campo": "ApellidosNombreRazonSocial",
+          "antes": "",
+          "despues": "INFORMÁTICA DE MUESTRA SL"
+        },
+        {
+          "campo": "NumFactura",
+          "antes": "",
+          "despues": "INF-2026-0402"
+        },
+        {
+          "campo": "FechaExpedicionFactura",
+          "antes": "",
+          "despues": "10-11-2026"
+        },
+        {
+          "campo": "FechaOperacion",
+          "antes": "",
+          "despues": "10-11-2026"
+        },
+        {
+          "campo": "FechaRecepcion",
+          "antes": "",
+          "despues": "10-11-2026"
+        },
+        {
+          "campo": "TipoFactura",
+          "antes": "",
+          "despues": "F1"
+        },
+        {
+          "campo": "DescripcionOperacion",
+          "antes": "",
+          "despues": "Servicio facturado por INFORMÁTICA DE MUESTRA SL"
+        },
+        {
+          "campo": "ClaveRegimenIvaOpTrascendencia",
+          "antes": "",
+          "despues": "01"
+        },
+        {
+          "campo": "ImporteTotalFactura",
+          "antes": "",
+          "despues": "114.95"
+        },
+        {
+          "campo": "Línea 1 · Epigrafe",
+          "antes": "",
+          "despues": "276300"
+        },
+        {
+          "campo": "Línea 1 · BienAfectoIRPFYOIVA",
+          "antes": "",
+          "despues": "N"
+        },
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "",
+          "despues": "629"
+        },
+        {
+          "campo": "Línea 1 · InversionSujetoPasivo",
+          "antes": "",
+          "despues": "N"
+        },
+        {
+          "campo": "Línea 1 · BaseImponible",
+          "antes": "",
+          "despues": "95.00"
+        },
+        {
+          "campo": "Línea 1 · TipoImpositivo",
+          "antes": "",
+          "despues": "21.00"
+        },
+        {
+          "campo": "Línea 1 · CuotaIVASoportada",
+          "antes": "",
+          "despues": "19.95"
+        },
+        {
+          "campo": "Línea 1 · CuotaIVADeducible",
+          "antes": "",
+          "despues": "19.95"
+        },
+        {
+          "campo": "Línea 1 · ImporteGastoIRPF",
+          "antes": "",
+          "despues": "95.00"
+        }
+      ]
+    }
+  ],
+  "documento": {
+    "ruta": "originales/facturas-recibidas/mantenimiento-noviembre.pdf",
+    "sha256": "35d9272bbc3b3ec824b3a47da4d269ee9b69fb9ad38797f6217e7795afb17a06"
+  },
+  "justificantes": [],
+  "factura_recibida": {
+    "emisor_nif": "B00000014",
+    "emisor_pais": "",
+    "emisor_tipo_id": "",
+    "emisor_id": "",
+    "emisor_nombre": "INFORMÁTICA DE MUESTRA SL",
+    "serie": "",
+    "numero": "INF-2026-0402",
+    "fecha_expedicion": "2026-11-10",
+    "fecha_operacion": "2026-11-10",
+    "fecha_recepcion": "2026-11-10",
+    "tipo_factura": "F1",
+    "rectificativa": null,
+    "descripcion": "Servicio facturado por INFORMÁTICA DE MUESTRA SL",
+    "clave": "01",
+    "importe_total": "114.95",
+    "lineas": [
+      {
+        "BaseImponible": "95.00",
+        "BienAfectoIRPFYOIVA": "N",
+        "Concepto": "629",
+        "CuotaIVADeducible": "19.95",
+        "CuotaIVASoportada": "19.95",
+        "Epigrafe": "276300",
+        "ImporteGastoIRPF": "95.00",
+        "InversionSujetoPasivo": "N",
+        "TipoImpositivo": "21.00"
+      }
+    ],
+    "nota": ""
+  },
+  "pruebas": {
+    "momento": "2026-11-25T10:02:31+01:00",
+    "servicio": "https://pruesarrerak.bizkaia.eus/N3B4000M/aurkezpena",
+    "tipo": "Correcto",
+    "codigo": "",
+    "mensaje": "",
+    "identificativo": "SIM-P-000147",
+    "peticion_sha256": "6d65a32491a5c585b254a6416cd1db13e5ee40b9611a1bd67855125e8315e94e",
+    "respuesta": "2026-11-25T100231-pruebas-respuesta.xml",
+    "presentacion": {
+      "fecha": "2026-11-25T10:02:32",
+      "nif": "00000000T"
+    },
+    "registros": [
+      {
+        "id": "2.1|B00000014||INF-2026-0402|2026-11-10",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      }
+    ],
+    "verificacion": {
+      "momento": "2026-11-25T10:02:31+01:00",
+      "intento": "2026-11-25T10:02:31+01:00",
+      "consulta": "2026-11-25T100231-pruebas-consulta-p1.xml",
+      "discrepancias": []
+    }
+  },
+  "ensayo_valido": "2026-11-25T10:02:31+01:00",
+  "conciliacion": null,
+  "conciliaciones": [],
+  "reintentables": [],
+  "bloqueo_real": ""
+}

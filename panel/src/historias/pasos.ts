@@ -19,6 +19,15 @@ export async function darPasos(pasos: Paso[] = []) {
       await userEvent.type(campo, paso.escribir)
       continue
     }
+    if ("elegir" in paso) {
+      const [lista] = await pagina.findAllByLabelText(
+        patron(paso.etiqueta),
+        {},
+        ESPERA
+      )
+      await userEvent.selectOptions(lista, paso.elegir)
+      continue
+    }
     const controles =
       "texto" in paso
         ? await pagina.findAllByText(

@@ -54,6 +54,10 @@ Para ejecutar ese recorrido después del build, dentro del devcontainer: `cd /wo
 
 `pnpm historias:build && pnpm test:historias`, dentro del devcontainer y con Chromium instalado, compila el Storybook y abre cada historia: falla si alguna se queda cargando, muestra un error de carga o pide al servidor simulado algo que la instancia de demostración no tiene. El workflow de pruebas lo ejecuta después del recorrido local. No comprueba cifras: las respuestas son las que dio el producto cuando se capturó la instancia ([docs/historias.md](historias.md)).
 
+## Hacienda simulada e instancia de demostración
+
+`internal/pruebas/hacienda` simula en memoria la consulta y la presentación del LROE. Sus pruebas usan el producto como oráculo: siembran un libro, lo sincronizan con `lroeapi.SincronizarEn`, preparan altas, modificaciones y anulaciones con el código real, las envían a pruebas y al real y exigen que la verificación posterior no encuentre diferencias. `internal/pruebas/demo` monta sobre ese simulador una instancia completa y comprueba su estado final (certificado, libro, envíos en cada estado, declaraciones, borrador oficial, 349), que dos arranques dan las mismas respuestas y que nada sale a la red. Necesitan PostgreSQL y RustFS y corren con la suite local. No acreditan nada ante Batuz: para eso sigue estando el contrato con el entorno oficial de pruebas.
+
 ## Contrato y navegador contra el sandbox oficial
 
 La [guía del contrato remoto](testing-remoto.md) describe los requisitos, las operaciones 2.2 y el tratamiento de envíos ambiguos. Tras configurar el `.env` privado y arrancar el devcontainer habitual, ejecutar desde la raíz:
