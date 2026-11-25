@@ -164,7 +164,7 @@ func ingresoNoAdmitido(record *registros.Lroe) bool {
 		if strings.Contains(strings.ToLower(key), "tipo no exenta") && codigo(valor) == "S2" {
 			return true
 		}
-		if (strings.Contains(strings.ToLower(key), "exenta.base") || strings.Contains(strings.ToLower(key), "no sujeta")) && !strings.Contains(strings.ToLower(key), "no exenta") && money(record, key) != 0 {
+		if (strings.Contains(strings.ToLower(key), "exenta.base") || strings.Contains(strings.ToLower(key), "no sujeta.importe")) && !strings.Contains(strings.ToLower(key), "no exenta") && money(record, key) != 0 {
 			return true
 		}
 		if strings.Contains(strings.ToLower(key), "cuota recargo") && money(record, key) != 0 {
