@@ -46,6 +46,8 @@ const (
 	contrasenaCert = "certificado-demostracion"
 )
 
+const esperaDeCierre = 5 * time.Minute
+
 // Obligada es la persona inventada de la demostración.
 var Obligada = lroe.Obligado{NIF: "00000000T", Nombre: "Ane", Apellido1: "Etxebarria", Apellido2: "Ejemplo"}
 
@@ -250,7 +252,7 @@ func (e *Entorno) Hoy() time.Time { return e.hoy }
 func (e *Entorno) Cerrar() error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), esperaDeCierre)
 	defer cancel()
 	var errs []error
 	if e.base != nil {
