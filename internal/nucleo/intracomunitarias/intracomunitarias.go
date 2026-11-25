@@ -342,6 +342,70 @@ func base(fila *registros.Lroe) (importes.Cents, bool) {
 	return suma, encontrada
 }
 
+type lineaVenta struct {
+	causa   string
+	importe importes.Cents
+}
+
+const (
+	lineaExenta   = ": Sujeta exenta.Base imponible exenta "
+	lineaNoSujeta = ": No sujeta.Importe "
+	causaEntrega  = "exenta E5"
+	causaServicio = "no sujeta RL"
+)
+
+// lineasVenta son las bases de una factura emitida que pueden ir al 349: las líneas exentas y las no sujetas de su
+// desglose, cada una con su causa. Una factura emitida no trae «Base imponible N» sin prefijo, que es de los gastos.
+func lineasVenta(fila *registros.Lroe) ([]lineaVenta, bool) {
+	if fila == nil || fila.CamposOrigen == nil {
+		return nil, true
+	}
+	var lineas []lineaVenta
+	for _, clave := range fila.CamposOrigen.Keys() {
+		var clase, causa string
+		switch {
+		case strings.Contains(clave, lineaExenta):
+			prefijo, numero, _ := strings.Cut(clave, lineaExenta)
+			clase, causa = "exenta", campo(fila, prefijo+": Sujeta exenta.Causa "+numero)
+		case strings.Contains(clave, lineaNoSujeta):
+			prefijo, numero, _ := strings.Cut(clave, lineaNoSujeta)
+			clase, causa = "no sujeta", campo(fila, prefijo+": No sujeta.Causa no sujeción "+numero)
+		default:
+			continue
+		}
+		texto := campo(fila, clave)
+		if texto == "" {
+			continue
+		}
+		valor, bien := centimos(texto)
+		if !bien {
+			return nil, false
+		}
+		lineas = append(lineas, lineaVenta{causa: clase + " " + codigo(causa), importe: valor})
+	}
+	return lineas, true
+}
+
+// baseVenta suma las líneas de una venta. Con causa, exige que todas la lleven: es la que corresponde a la clave 349
+// con que se declara la operación.
+func baseVenta(fila *registros.Lroe, causa string) (suma importes.Cents, legible, corresponde bool) {
+	lineas, bien := lineasVenta(fila)
+	if !bien || len(lineas) == 0 {
+		return 0, false, true
+	}
+	for _, linea := range lineas {
+		if causa != "" && linea.causa != causa {
+			return 0, true, false
+		}
+		siguiente, cabe := sumar(suma, linea.importe)
+		if !cabe {
+			return 0, false, true
+		}
+		suma = siguiente
+	}
+	return suma, true, true
+}
+
 func centimos(texto string) (importes.Cents, bool) {
 	if !importe.MatchString(texto) {
 		return 0, false
@@ -471,6 +535,12 @@ func Preparar(filas []*registros.Lroe, periodo Periodo, clasificaciones map[stri
 		if valor, bien := base(fila); bien {
 			c.Base = valor.String()
 		}
+		if fila.Tipo == "ingreso" {
+			c.Base = ""
+			if valor, bien, _ := baseVenta(fila, ""); bien {
+				c.Base = valor.String()
+			}
+		}
 		c.Rectificativa = campo(fila, "Código rectificativa") != "" || campo(fila, "Tipo rectificativa") != ""
 		b.Candidatos = append(b.Candidatos, c)
 		if fila.EstadoLroe == nil || *fila.EstadoLroe != "Correcto" {
@@ -548,6 +618,17 @@ func Preparar(filas []*registros.Lroe, periodo Periodo, clasificaciones map[stri
 			continue
 		}
 		importe, bien := base(fila)
+		if fila.Tipo == "ingreso" {
+			causa, pide := causaEntrega, "Una entrega (claves E, T, M y H) solo lleva al 349 líneas exentas por el artículo 25; revisar la factura o la clave"
+			if clasificacion.ClaveOperacion == "S" {
+				causa, pide = causaServicio, "Una prestación de servicios (clave S) solo lleva al 349 líneas no sujetas por reglas de localización; revisar la factura o la clave"
+			}
+			var corresponde bool
+			if importe, bien, corresponde = baseVenta(fila, causa); !corresponde {
+				b.avisar("causa_no_corresponde", fila.ID, pide)
+				continue
+			}
+		}
 		if !bien {
 			b.avisar("base_invalida", fila.ID, "Falta la base imponible o tiene un formato inválido")
 			continue

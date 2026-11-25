@@ -67,9 +67,6 @@ func (g *guion) modelo349() error {
 			enOctubre++
 		}
 		devengo, fuente := c.Fecha[5:7], "Factura "+c.Numero+" y contrato de servicios inventados"
-		if c.Fecha[:7] == "2026-10" {
-			devengo, fuente = "09", "Servicios terminados el 30/09/2026 según el acta inventada; la factura "+c.Numero+" se emitió el 10/10"
-		}
 		clasificaciones[c.RegistroID] = map[string]any{"clave_operacion": "S", "pais": c.Pais, "nif_iva": c.NIFIVA,
 			"periodo_devengo": map[string]any{"ejercicio": ejercicio, "codigo": devengo}, "fuente_devengo": fuente}
 	}
@@ -78,8 +75,7 @@ func (g *guion) modelo349() error {
 	}
 	if _, err := g.post("guardar 349 de octubre", "/archivo/modelos/349", map[string]any{"periodo": periodo, "huella_libro": v.HuellaLibro, "huella_revision": v.HuellaRevision,
 		"declarante": map[string]string{"telefono": "944000000", "contacto": "ANE ETXEBARRIA"}, "clasificaciones": clasificaciones,
-		"datos_modelo": map[string]any{"sustitutiva": false, "referencia_anterior": "", "motivo": "", "operaciones": []map[string]any{{"id": "servicios-beispiel-octubre", "fuente": "Contrato marco inventado: servicios de octubre, pendientes de facturar en noviembre",
-			"datos": map[string]any{"clave_operacion": "S", "operador": map[string]string{"pais": "DE", "nif_iva": beispiel.id, "nombre": beispiel.nombre}, "base_centimos": 180000}}}, "rectificaciones": []any{}},
+		"datos_modelo": map[string]any{"sustitutiva": false, "referencia_anterior": "", "motivo": "", "operaciones": []any{}, "rectificaciones": []any{}},
 		"revision_roi": map[string]string{"estado": "inscrito", "comprobado_el": g.e.hoy.AddDate(0, 0, -3).Format(time.DateOnly), "fuente": "Consulta censal inventada para la demostración"}}); err != nil {
 		return err
 	}
