@@ -858,6 +858,16 @@ func TestVentasDesglosadasPorTipoDeOperacionSeLiquidan(t *testing.T) {
 	}
 }
 
+func TestVentaNoSujetaConSuCausaQuedaFueraSinRomperElCalculo(t *testing.T) {
+	fila := &registros.Lroe{ID: "localizada", Tipo: "ingreso", Fecha: "2026-06-01", EstadoLroe: s("Correcto"), CamposOrigen: fields(
+		"D.Prest.Servicios: No sujeta.Causa no sujeción 1", "RL - No sujeto por reglas de localización",
+		"D.Prest.Servicios: No sujeta.Importe 1", "1.800,00 €")}
+	calculado := Simular303([]*registros.Lroe{fila}, 0, "")
+	if !calculado.Incompleta || avisoDe(calculado, "operacion_no_recompuesta") == nil {
+		t.Errorf("la venta no sujeta debe quedar fuera y avisarse: %+v", calculado)
+	}
+}
+
 func TestSinCalculoNoSePublicanCerosComoCifrasDelLibro(t *testing.T) {
 	casillas := []Casilla{{Casilla: "23", Importe: "0.00"}, {Casilla: "24", Importe: "10.00"}, {Casilla: "36", Importe: "0.00"}}
 	quedan := sinCasillasCalculadas(casillas, "23", "30", "31", "33", "36")
