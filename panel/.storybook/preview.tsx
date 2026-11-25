@@ -10,7 +10,22 @@ const preview: Preview = {
   parameters: {
     layout: "fullscreen",
     options: {
-      storySort: { order: ["Presentación", "Pantallas", "Piezas"] },
+      storySort: {
+        order: [
+          "Presentación",
+          "Pantallas",
+          [
+            "Inicio",
+            "Facturas y gastos",
+            "Impuestos",
+            "Revisiones",
+            "Documentos",
+            "Configuración",
+            "Acceso y permisos",
+          ],
+          "Piezas",
+        ],
+      },
     },
   },
   decorators: [

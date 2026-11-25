@@ -166,10 +166,10 @@
       "tipo": "indice_fuentes_asistencia",
       "sha256": "d74e3d21da9c307bfd9759a0015761959ed08909474ce532b394af5fabc6097f"
     },
-    "src-8f65e270ee1165c8": {
-      "ruta": "originales/configuracion-fiscal/ffa9c30aa007cb00f7996cca66c709361985508898e72eac923be009505ac13a.json",
+    "src-341dedf845c07289": {
+      "ruta": "originales/configuracion-fiscal/0f6217b0233fd7297746d384d84d3425618653006bc1bdc000af4ed96ec487b0.json",
       "tipo": "obligaciones",
-      "sha256": "c83e78980aab4b32a06d59e658ea9c4d6e7725900541facb39aa1239538b0a35"
+      "sha256": "7c7f209cbb39c3a657e6e5034f240bfc47c490d50971480494ffbaa5fe16c208"
     }
   }
 }

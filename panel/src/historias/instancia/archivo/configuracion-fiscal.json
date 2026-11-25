@@ -1,5 +1,5 @@
 {
-  "huella": "7e13769548951a3b389e1d6c2bbe190806a0413158a2bf40037d52346398164c",
+  "huella": "d9fe4320821e7f2eb53d9e934bf9af0a3f33df90f4c1a5d2ea8d13867d9c32f8",
   "identidad": {
     "nif": "00000000T",
     "nombre": "Etxebarria Ejemplo Ane",
@@ -174,9 +174,9 @@
   ],
   "historial": [
     {
-      "id": "ffa9c30aa007cb00f7996cca66c709361985508898e72eac923be009505ac13a",
-      "momento": "2026-11-25T12:57:06.154483644Z",
-      "actor": "01a212c7-f62f-7f0c-bed2-4e7e256777bf",
+      "id": "0f6217b0233fd7297746d384d84d3425618653006bc1bdc000af4ed96ec487b0",
+      "momento": "2026-11-25T13:20:18.998876212Z",
+      "actor": "01a212dd-36e0-794c-8eb2-6b96fb9a60bd",
       "motivo": "Alta de la instancia de demostración"
     }
   ],

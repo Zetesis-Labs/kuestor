@@ -41,12 +41,19 @@ test("todas las historias se pintan sin servidor y sin errores", async ({
     await page.goto(`/iframe.html?viewMode=story&id=${historia.id}`)
     const raiz = page.locator("#storybook-root")
     await expect(raiz).not.toBeEmpty()
+    if (historia.title.startsWith("Pantallas"))
+      await expect(page.locator("body"), actual).toHaveAttribute(
+        "data-pasos",
+        "dados",
+        { timeout: 30_000 }
+      )
     await page.waitForLoadState("networkidle")
     await expect
       .soft(raiz.locator('[data-slot="skeleton"]'), actual)
       .toHaveCount(0)
-    for (const fallo of FALLOS)
-      await expect.soft(raiz.getByText(fallo), actual).toHaveCount(0)
+    if (!historia.tags?.includes("fallo"))
+      for (const fallo of FALLOS)
+        await expect.soft(raiz.getByText(fallo), actual).toHaveCount(0)
     if (capturas)
       await page.screenshot({
         path: join(capturas, `${historia.id}.png`),
