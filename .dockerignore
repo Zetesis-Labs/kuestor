@@ -11,3 +11,4 @@ panel/test-results
 docs
 SESSION.md
 **/*_test.go
+panel/storybook-static

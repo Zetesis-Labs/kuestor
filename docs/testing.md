@@ -50,6 +50,10 @@ docker compose -f .devcontainer/compose.pruebas.yaml down --volumes
 
 Para ejecutar ese recorrido después del build, dentro del devcontainer: `cd /workspace/panel && pnpm exec playwright install chromium && pnpm test:ui`. `e2e-local/modelo349.spec.ts` usa respuestas fijas de la API del panel para verificar revisión de devengo, guardado y rechazo de una descarga por conflicto. No implementa un servidor fiscal, no calcula expectativas tributarias y no cuenta como aceptación de Hacienda; el núcleo, HTTP y contrato remoto verifican los datos por separado.
 
+## Historias del panel
+
+`pnpm historias:build && pnpm test:historias`, dentro del devcontainer y con Chromium instalado, compila el Storybook y abre cada historia: falla si alguna se queda cargando, muestra un error de carga o pide al servidor simulado algo que la instancia de demostración no tiene. El workflow de pruebas lo ejecuta después del recorrido local. No comprueba cifras: las respuestas son las que dio el producto cuando se capturó la instancia ([docs/historias.md](historias.md)).
+
 ## Contrato y navegador contra el sandbox oficial
 
 La [guía del contrato remoto](testing-remoto.md) describe los requisitos, las operaciones 2.2 y el tratamiento de envíos ambiguos. Tras configurar el `.env` privado y arrancar el devcontainer habitual, ejecutar desde la raíz:

@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "corte_exportaciones": "2026-11-25",
+  "importaciones": {
+    "inventario": "inventarios/importaciones.json",
+    "ultima": "2026-11-25",
+    "anterior": null,
+    "informe": "datos/importaciones/2026-11-25.json",
+    "informes": [
+      "datos/importaciones/2026-11-25.json"
+    ]
+  },
+  "perfil": "asistencia/perfil-fiscal.json",
+  "estado_vigente": "asistencia/estado-fiscal.json",
+  "fuentes": "datos/fuentes.json",
+  "ejercicios": [
+    {
+      "ejercicio": 2025,
+      "lroe": {
+        "bien": 1,
+        "gasto": 54,
+        "ingreso": 24
+      },
+      "documentos_catalogados": 0,
+      "archivos": {
+        "lroe": "datos/ejercicios/2025/lroe.json",
+        "documentos": "datos/ejercicios/2025/documentos.json",
+        "iva": "datos/ejercicios/2025/iva.json"
+      },
+      "cobertura_fiscal_completa": null
+    },
+    {
+      "ejercicio": 2026,
+      "lroe": {
+        "bien": 1,
+        "gasto": 45,
+        "ingreso": 19
+      },
+      "documentos_catalogados": 0,
+      "archivos": {
+        "lroe": "datos/ejercicios/2026/lroe.json",
+        "documentos": "datos/ejercicios/2026/documentos.json",
+        "iva": "datos/ejercicios/2026/iva.json"
+      },
+      "cobertura_fiscal_completa": null
+    }
+  ],
+  "documentos_sin_ejercicio": "datos/documentos-sin-ejercicio.json",
+  "facturas_pdf": {
+    "inventario": "inventarios/facturas-lote-usuario.csv",
+    "archivos": 0,
+    "sin_anotacion_lroe": [],
+    "anotaciones_lroe_sin_pdf": [
+      "src-2394195fc23210ef-2",
+      "src-2394195fc23210ef-3",
+      "src-2394195fc23210ef-4",
+      "src-2394195fc23210ef-6",
+      "src-2394195fc23210ef-7",
+      "src-2394195fc23210ef-8",
+      "src-2394195fc23210ef-10",
+      "src-2394195fc23210ef-11",
+      "src-2394195fc23210ef-12",
+      "src-2394195fc23210ef-14",
+      "src-2394195fc23210ef-15",
+      "src-2394195fc23210ef-16",
+      "src-2394195fc23210ef-17",
+      "src-2394195fc23210ef-19",
+      "src-2394195fc23210ef-20",
+      "src-2394195fc23210ef-21",
+      "src-2394195fc23210ef-23",
+      "src-2394195fc23210ef-24",
+      "src-2394195fc23210ef-25",
+      "src-2394195fc23210ef-27",
+      "src-2394195fc23210ef-28",
+      "src-2394195fc23210ef-29",
+      "src-2394195fc23210ef-30",
+      "src-2394195fc23210ef-32",
+      "src-2394195fc23210ef-33",
+      "src-2394195fc23210ef-34",
+      "src-2394195fc23210ef-36",
+      "src-2394195fc23210ef-37",
+      "src-2394195fc23210ef-38",
+      "src-2394195fc23210ef-40",
+      "src-2394195fc23210ef-41",
+      "src-2394195fc23210ef-42",
+      "src-2394195fc23210ef-43",
+      "src-2394195fc23210ef-45",
+      "src-2394195fc23210ef-46",
+      "src-2394195fc23210ef-47",
+      "src-2394195fc23210ef-49",
+      "src-2394195fc23210ef-50",
+      "src-2394195fc23210ef-51",
+      "src-2394195fc23210ef-53",
+      "src-2394195fc23210ef-54",
+      "src-2394195fc23210ef-55",
+      "src-23f4366cb157021c-2",
+      "src-23f4366cb157021c-3",
+      "src-23f4366cb157021c-4",
+      "src-23f4366cb157021c-5",
+      "src-23f4366cb157021c-6",
+      "src-23f4366cb157021c-7",
+      "src-23f4366cb157021c-8",
+      "src-23f4366cb157021c-9",
+      "src-23f4366cb157021c-10",
+      "src-23f4366cb157021c-11",
+      "src-23f4366cb157021c-12",
+      "src-23f4366cb157021c-13",
+      "src-23f4366cb157021c-14",
+      "src-23f4366cb157021c-15",
+      "src-23f4366cb157021c-16",
+      "src-23f4366cb157021c-17",
+      "src-23f4366cb157021c-18",
+      "src-23f4366cb157021c-19",
+      "src-23f4366cb157021c-20",
+      "src-23f4366cb157021c-21",
+      "src-23f4366cb157021c-22",
+      "src-23f4366cb157021c-23",
+      "src-23f4366cb157021c-24",
+      "src-23f4366cb157021c-25",
+      "src-fe855657b7b487fe-2",
+      "src-fe855657b7b487fe-3",
+      "src-fe855657b7b487fe-4",
+      "src-fe855657b7b487fe-6",
+      "src-fe855657b7b487fe-7",
+      "src-fe855657b7b487fe-8",
+      "src-fe855657b7b487fe-10",
+      "src-fe855657b7b487fe-11",
+      "src-fe855657b7b487fe-12",
+      "src-fe855657b7b487fe-14",
+      "src-fe855657b7b487fe-15",
+      "src-fe855657b7b487fe-16",
+      "src-fe855657b7b487fe-17",
+      "src-fe855657b7b487fe-19",
+      "src-fe855657b7b487fe-20",
+      "src-fe855657b7b487fe-21",
+      "src-fe855657b7b487fe-23",
+      "src-fe855657b7b487fe-24",
+      "src-fe855657b7b487fe-25",
+      "src-fe855657b7b487fe-27",
+      "src-fe855657b7b487fe-28",
+      "src-fe855657b7b487fe-29",
+      "src-fe855657b7b487fe-30",
+      "src-fe855657b7b487fe-32",
+      "src-fe855657b7b487fe-33",
+      "src-fe855657b7b487fe-34",
+      "src-fe855657b7b487fe-36",
+      "src-fe855657b7b487fe-37",
+      "src-fe855657b7b487fe-38",
+      "src-fe855657b7b487fe-40",
+      "src-fe855657b7b487fe-41",
+      "src-fe855657b7b487fe-42",
+      "src-fe855657b7b487fe-43",
+      "src-fe855657b7b487fe-45",
+      "src-fe855657b7b487fe-46",
+      "src-747e8b6aadbbd737-2",
+      "src-747e8b6aadbbd737-3",
+      "src-747e8b6aadbbd737-4",
+      "src-747e8b6aadbbd737-5",
+      "src-747e8b6aadbbd737-6",
+      "src-747e8b6aadbbd737-7",
+      "src-747e8b6aadbbd737-8",
+      "src-747e8b6aadbbd737-9",
+      "src-747e8b6aadbbd737-10",
+      "src-747e8b6aadbbd737-11",
+      "src-747e8b6aadbbd737-12",
+      "src-747e8b6aadbbd737-13",
+      "src-747e8b6aadbbd737-14",
+      "src-747e8b6aadbbd737-15",
+      "src-747e8b6aadbbd737-16",
+      "src-747e8b6aadbbd737-17",
+      "src-747e8b6aadbbd737-18",
+      "src-747e8b6aadbbd737-19",
+      "src-747e8b6aadbbd737-20"
+    ]
+  },
+  "adjuntos_holded": {
+    "inventario": "inventarios/descargas-verificadas.json",
+    "archivos": 0,
+    "sin_copia_en_el_lote": []
+  },
+  "documentos_nas": "datos/documentos-nas.json",
+  "envios_lroe": "datos/lroe-envios.json",
+  "conjuntos": [
+    {
+      "ruta": "asistencia/configuracion-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/estado-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/expedientes.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/fuentes.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/obligaciones.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/perfil-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/recurrentes.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/tratamientos.json",
+      "grupo": "asistencia"
+    }
+  ],
+  "limites": [
+    "Organización por fecha de emisión u operación; la imputación fiscal se decide en cada declaración.",
+    "Se conservan abonos y registros anulados; no todos los registros entran en un cálculo fiscal.",
+    "El ejercicio en curso está abierto. La presencia de datos no acredita cobertura completa ni deducibilidad.",
+    "El catálogo documental no es una lista de liquidaciones vigentes. Consultar estado_fiscal y evidencia.",
+    "Los adjuntos de Holded y las facturas del NAS se enlazan a la anotación de la factura del lote que tiene su mismo SHA-256 («copia_identica»).",
+    "Las facturas PDF anteriores se enlazan a su anotación del LROE por el número que abre el nombre del archivo, o el del documento en Holded, con la serie delante o sin ella; si no coincide entero, por el número sin signos ni espacios («numero_aproximado»); si tampoco, por el número de una anotación sin factura que aparece en su texto («numero_en_el_texto»). «numero_compartido» significa que varias anotaciones llevan ese número.",
+    "Los PDF de facturas recibidas por Kuestor se enlazan solo por la identidad completa de la anotación del 2.1: emisor, serie, número y fecha de expedición. Hasta que aparezca en el libro real, el PDF y su expediente quedan registrados como fuentes sin anotación enlazada.",
+    "El NAS se cataloga según inventarios/smb-clasificacion.json; lo bancario y lo de terceros queda excluido y no se sirve."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "usuario": {
+    "id": "01a212c7-f62f-7f0c-bed2-4e7e256777bf",
+    "correo": "ane@demo.test",
+    "nombre": "Ane"
+  },
+  "obligados": [
+    {
+      "id": "01a212c7-f587-76f8-9eb1-3bf7e7435f30",
+      "nif": "00000000T",
+      "nombre": "Ane Etxebarria Ejemplo",
+      "rol": "titular"
+    }
+  ],
+  "obligado_activo": "01a212c7-f587-76f8-9eb1-3bf7e7435f30"
+}

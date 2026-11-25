@@ -20,6 +20,8 @@ cd panel && pnpm install && pnpm test && pnpm lint && pnpm build
 
 La suite completa, con PostgreSQL, RustFS y navegador, es `bash scripts/probar-local.sh` ([docs/testing.md](docs/testing.md)). No necesita certificado ni llama a ningún servicio fiscal.
 
+Para trabajar en la interfaz sin servidor ni datos, `cd panel && pnpm historias` abre el panel sobre una instancia inventada ([docs/historias.md](docs/historias.md)). Una pantalla nueva lleva su historia.
+
 ## Reglas del código
 
 Las detalla [CLAUDE.md](CLAUDE.md), que sirve igual para personas y para agentes. Las que más se incumplen:

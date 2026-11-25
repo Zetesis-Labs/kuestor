@@ -45,6 +45,13 @@ jobs:
         run: |
           $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T -u root app bash -lc 'cd /workspace/panel && pnpm exec playwright install-deps chromium'
           $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T app bash -lc 'cd /workspace/panel && pnpm exec playwright install chromium && pnpm test:ui'
+      - name: Historias del panel
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T app bash -lc 'cd /workspace/panel && pnpm historias:build && pnpm test:historias'
+      - name: Entregar las historias para publicarlas
+        if: github.event_name == 'push' && vars.HISTORIAS_EN_PAGES == '1'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: panel/storybook-static
       - name: Registros de servicios
         if: failure() && env.COMPOSE != ''
         run: $COMPOSE -f .devcontainer/compose.pruebas.yaml logs --no-color
@@ -71,3 +78,17 @@ jobs:
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/workspace" alpine:3.22 \
             sh -c "chown -R $(id -u):$(id -g) /workspace"
+  historias:
+    needs: local
+    if: github.event_name == 'push' && vars.HISTORIAS_EN_PAGES == '1'
+    runs-on: herschel-runners
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v5

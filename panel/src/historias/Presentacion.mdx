@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Presentación" />
+
+# El panel de Kuestor
+
+Kuestor es la fuente de verdad de las presentaciones fiscales de una persona autónoma de Bizkaia: qué toca, qué está preparado, qué se presentó y con qué justificante. Aquí se puede recorrer su panel sin instalar nada.
+
+## Qué hay
+
+- **Pantallas**: el panel completo, tal como lo sirve el producto, abierto en cada una de sus secciones.
+- **Piezas**: componentes que se pueden ver sueltos.
+
+## De dónde salen los datos
+
+Todo lo que se ve es inventado. Ane Etxebarria Ejemplo, sus clientes, sus proveedores y sus facturas no existen: los genera `panel/demo/libro.ts`.
+
+Los datos no se escriben a mano. `scripts/instancia-demo.sh` levanta un Kuestor de verdad sobre una base vacía, da de alta a Ane, sube su libro de dos ejercicios, cierra las declaraciones ya vencidas y recorre el panel con un navegador guardando lo que responde el servidor. Esas respuestas, en `panel/src/historias/instancia/`, son las que se sirven aquí. Si el servidor cambia, se vuelve a lanzar el guion.
+
+## Qué no hace
+
+No hay servidor detrás: nada se guarda ni se envía. Al pulsar un botón que escribe, el panel contesta que es una demostración. Tampoco están las pantallas que necesitan una consulta al LROE con certificado (corregir facturas, gastos sin factura y bienes).
+
+Para usarlo con datos propios, la guía de instalación está en `docs/instalacion.md` del repositorio.

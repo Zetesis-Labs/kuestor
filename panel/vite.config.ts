@@ -6,7 +6,15 @@ import { configDefaults, defineConfig } from "vitest/config"
 // Solo para desarrollar la interfaz: los datos los sirve `archivo servir` (Go) en 127.0.0.1:5180.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  test: { exclude: [...configDefaults.exclude, "e2e/**", "e2e-local/**"] },
+  test: {
+    exclude: [
+      ...configDefaults.exclude,
+      "e2e/**",
+      "e2e-local/**",
+      "demo/**",
+      "historias/**",
+    ],
+  },
   resolve: {
     alias: {
       "@": resolve(import.meta.dirname, "./src"),
