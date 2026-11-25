@@ -4,7 +4,7 @@ import { dirname, join } from "node:path"
 import { expect, test, type APIRequestContext } from "@playwright/test"
 
 import { ficheroDeRespuesta } from "../src/historias/nombres"
-import { RUTAS } from "../src/historias/rutas"
+import { PANTALLAS, type PantallaDelPanel } from "../src/historias/pantallas"
 import { exportaciones } from "./libro"
 
 const DESTINO = join(import.meta.dirname, "../src/historias/instancia")
@@ -155,17 +155,40 @@ test("captura la instancia de demostración", async ({ page }) => {
   })
 
   if (capturas) mkdirSync(capturas, { recursive: true })
-  for (const [nombre, ruta] of Object.entries(RUTAS)) {
-    await page.goto("about:blank")
-    await page.goto(`/${ruta}`)
-    await expect(page.locator("#root"), nombre).not.toBeEmpty()
+  const fallos: string[] = []
+  const reposar = async () => {
     await page.waitForLoadState("networkidle")
     await page.waitForTimeout(300)
     await page.waitForLoadState("networkidle")
-    await expect(
-      page.locator('[data-slot="skeleton"]'),
-      `${nombre} se queda cargando`
-    ).toHaveCount(0)
+  }
+  const pantallas: [string, PantallaDelPanel][] = Object.entries(PANTALLAS)
+  for (const [nombre, pantalla] of pantallas) {
+    await page.goto("about:blank")
+    await page.goto(`/${pantalla.ruta}`)
+    await expect(page.locator("#root"), nombre).not.toBeEmpty()
+    await reposar()
+    try {
+      for (const paso of pantalla.pasos ?? []) {
+        if ("escribir" in paso) {
+          await page
+            .getByLabel(paso.etiqueta, { exact: true })
+            .or(page.getByPlaceholder(paso.etiqueta, { exact: true }))
+            .first()
+            .fill(paso.escribir, { timeout: 10_000 })
+        } else {
+          const exacto = !paso.parcial
+          const controles =
+            "texto" in paso
+              ? page.getByText(paso.texto, { exact: exacto })
+              : page.getByRole(paso.rol, { name: paso.nombre, exact: exacto })
+          await controles.nth(paso.n ?? 0).click({ timeout: 10_000 })
+        }
+        await reposar()
+      }
+      await expect(page.locator('[data-slot="skeleton"]')).toHaveCount(0)
+    } catch (error) {
+      fallos.push(`${nombre}: ${String(error).split("\n")[0]}`)
+    }
     if (capturas)
       await page.screenshot({
         path: join(capturas, `${nombre}.png`),
@@ -184,4 +207,5 @@ test("captura la instancia de demostración", async ({ page }) => {
     writeFileSync(camino, cuerpo)
   }
   expect(respuestas.size).toBeGreaterThan(10)
+  expect(fallos).toEqual([])
 })

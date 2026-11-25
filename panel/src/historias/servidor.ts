@@ -16,6 +16,13 @@ const TIPOS: Record<string, string> = {
 export type Simulacion = {
   sinSesion?: boolean
   proveedor?: string
+  rol?: "titular" | "colaborador" | "lectura"
+  otroObligado?: boolean
+  fallan?: string[]
+}
+
+type SesionCapturada = {
+  obligados: { id: string; nif: string; nombre: string; rol: string }[]
 }
 
 let simulacion: Simulacion = {}
@@ -38,6 +45,22 @@ function json(cuerpo: unknown) {
   })
 }
 
+function sesion(cuerpo: string) {
+  const capturada = JSON.parse(cuerpo) as SesionCapturada
+  const obligados = capturada.obligados.map((obligado) => ({
+    ...obligado,
+    rol: simulacion.rol ?? obligado.rol,
+  }))
+  if (simulacion.otroObligado)
+    obligados.push({
+      id: "00000000-0000-7000-8000-000000000002",
+      nif: "00000001R",
+      nombre: "Jon Ejemplo Demo",
+      rol: "lectura",
+    })
+  return { ...capturada, obligados }
+}
+
 function atender(url: URL, metodo: string) {
   if (url.pathname === "/acceso/sesion" && simulacion.sinSesion)
     return texto(401, "Sin sesión")
@@ -50,10 +73,13 @@ function atender(url: URL, metodo: string) {
       403,
       "Esto es una demostración con datos inventados: aquí no se guarda ni se envía nada."
     )
+  if (simulacion.fallan?.some((ruta) => url.pathname.startsWith(ruta)))
+    return texto(500, "Fallo simulado del servidor")
   const fichero = ficheroDeRespuesta(url.pathname, url.search.slice(1))
   const cuerpo = capturadas[`./instancia/${fichero}`]
   if (cuerpo === undefined)
     return texto(404, "No está en la instancia de demostración")
+  if (url.pathname === "/acceso/sesion") return json(sesion(cuerpo))
   const extension = fichero.split(".").pop() ?? ""
   return new Response(cuerpo, {
     status: 200,

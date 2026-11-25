@@ -1,0 +1,218 @@
+{
+  "datos_modelo": {
+    "sustitutiva": false,
+    "referencia_anterior": "",
+    "motivo": "",
+    "operaciones": [],
+    "rectificaciones": []
+  },
+  "declaracion": {
+    "Ejercicio": 2026,
+    "Periodo": "10M",
+    "NumeroIdentificativo": "",
+    "Declarante": {
+      "NIF": "00000000T",
+      "Nombre": "",
+      "Apellido1": "",
+      "Apellido2": "",
+      "NombreCompleto": "Etxebarria Ejemplo Ane",
+      "Telefono": "",
+      "Correo": "",
+      "Representante": null,
+      "Contacto": {
+        "NIF": "",
+        "NombreCompleto": "",
+        "Cargo": "",
+        "CargoEmpleo": "",
+        "Telefono": "",
+        "Correo": "",
+        "Via": "",
+        "SiglasVia": "",
+        "Numero": "",
+        "Piso": "",
+        "Letra": "",
+        "Mano": "",
+        "Escalera": "",
+        "Municipio": "",
+        "Provincia": "",
+        "CodigoProvincia": "",
+        "CodigoPostal": "",
+        "Firma": ""
+      }
+    },
+    "Presentador": null,
+    "Modalidad": {
+      "Sustitutiva": false,
+      "NumeroAnterior": ""
+    },
+    "CambioPeriodo": "",
+    "Operaciones": [],
+    "Rectificaciones": [],
+    "Totales": {
+      "NumeroOperaciones": 0,
+      "NumeroRectificaciones": 0,
+      "BaseOperaciones": 0,
+      "BaseRectificaciones": 0
+    },
+    "TotalesPresentes": true,
+    "SoporteOriginal": []
+  },
+  "incidencias_modelo": [
+    {
+      "codigo": "sin_registros",
+      "campo": "operaciones",
+      "mensaje": "Falta al menos una operación o rectificación"
+    }
+  ],
+  "paquete_disponible": true,
+  "pdf_disponible": true,
+  "verificaciones_vies": {},
+  "revision_roi": {
+    "estado": "desconocido",
+    "comprobado_el": "",
+    "fuente": ""
+  },
+  "perfil_roi": null,
+  "borrador": {
+    "rectificaciones_lroe": [],
+    "periodo": {
+      "ejercicio": 2026,
+      "codigo": "10",
+      "trimestral_acreditado": false,
+      "bimestre_truncado": false,
+      "declaracion_no_presentada": false
+    },
+    "candidatos": [
+      {
+        "rectificativa": false,
+        "tipo": "ingreso",
+        "registro_id": "src-23f4366cb157021c-10",
+        "fecha": "2025-05-10",
+        "numero": "009",
+        "nombre": "BEISPIEL GMBH",
+        "pais": "DE",
+        "nif_iva": "DE000000000",
+        "base": "",
+        "clave_operacion": "",
+        "periodo_devengo": {
+          "ejercicio": 0,
+          "codigo": "",
+          "trimestral_acreditado": false,
+          "bimestre_truncado": false,
+          "declaracion_no_presentada": false
+        },
+        "fuente_devengo": ""
+      },
+      {
+        "rectificativa": false,
+        "tipo": "ingreso",
+        "registro_id": "src-23f4366cb157021c-22",
+        "fecha": "2025-11-10",
+        "numero": "021",
+        "nombre": "BEISPIEL GMBH",
+        "pais": "DE",
+        "nif_iva": "DE000000000",
+        "base": "",
+        "clave_operacion": "",
+        "periodo_devengo": {
+          "ejercicio": 0,
+          "codigo": "",
+          "trimestral_acreditado": false,
+          "bimestre_truncado": false,
+          "declaracion_no_presentada": false
+        },
+        "fuente_devengo": ""
+      },
+      {
+        "rectificativa": false,
+        "tipo": "ingreso",
+        "registro_id": "src-747e8b6aadbbd737-20",
+        "fecha": "2026-10-10",
+        "numero": "019",
+        "nombre": "BEISPIEL GMBH",
+        "pais": "DE",
+        "nif_iva": "DE000000000",
+        "base": "",
+        "clave_operacion": "",
+        "periodo_devengo": {
+          "ejercicio": 0,
+          "codigo": "",
+          "trimestral_acreditado": false,
+          "bimestre_truncado": false,
+          "declaracion_no_presentada": false
+        },
+        "fuente_devengo": ""
+      }
+    ],
+    "posibles": [],
+    "operaciones": [],
+    "total_centimos": 0,
+    "avisos": [
+      {
+        "codigo": "declaracion_previa_no_descartada",
+        "registro_id": "",
+        "mensaje": "Confirma que no hay una declaración 349 presentada para este período",
+        "bloquea": true
+      },
+      {
+        "codigo": "falta_clasificacion",
+        "registro_id": "src-23f4366cb157021c-10",
+        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
+        "bloquea": true
+      },
+      {
+        "codigo": "falta_clasificacion",
+        "registro_id": "src-23f4366cb157021c-22",
+        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
+        "bloquea": true
+      },
+      {
+        "codigo": "falta_clasificacion",
+        "registro_id": "src-747e8b6aadbbd737-20",
+        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
+        "bloquea": true
+      },
+      {
+        "codigo": "telefono_contacto_invalido",
+        "registro_id": "",
+        "mensaje": "El teléfono de contacto necesita nueve cifras",
+        "bloquea": true
+      },
+      {
+        "codigo": "contacto_faltante",
+        "registro_id": "",
+        "mensaje": "Falta la persona de contacto",
+        "bloquea": true
+      },
+      {
+        "codigo": "modelo349_sin_registros",
+        "registro_id": "",
+        "mensaje": "operaciones: Falta al menos una operación o rectificación",
+        "bloquea": true
+      },
+      {
+        "codigo": "roi_desconocido",
+        "registro_id": "",
+        "mensaje": "No consta una revisión de la situación ROI para este período. Comprueba el censo y conserva la fuente; una consulta VIES actual no acredita el alta histórica.",
+        "bloquea": false
+      },
+      {
+        "codigo": "vies_sin_consulta",
+        "registro_id": "",
+        "mensaje": "Sin comprobación VIES guardada para ES00000000T. Comprueba su validez actual y revisa por separado la situación en la fecha de la operación.",
+        "bloquea": false
+      }
+    ],
+    "bloqueado": true
+  },
+  "clasificaciones": {},
+  "declarante": {
+    "nif": "00000000T",
+    "nombre": "Etxebarria Ejemplo Ane",
+    "telefono": "",
+    "contacto": ""
+  },
+  "huella_libro": "b63b3904ee9d2e5f6cc285418755f645fe5683db98b67b7d991987af7169356e",
+  "huella_revision": "08b3ec5b9d06f2d32fb0968b709104f7bba8782144f61557543b98a4898c3dcf",
+  "clasificaciones_desfasadas": []
+}

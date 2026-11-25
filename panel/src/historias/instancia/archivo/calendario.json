@@ -1,0 +1,137 @@
+{
+  "criterio": "Cada obligación configurada (modelo, periodicidad y primer periodo) produce un vencimiento por periodo hasta el periodo en curso, con el plazo de presentación del territorio. Un vencimiento está presentado si el archivo tiene una declaración o justificante de ese modelo, ejercicio y periodo; si no, está en curso mientras el periodo no termina, pendiente hasta que abre el plazo, en plazo dentro de él y vencido después. En Bizkaia el cuarto trimestre del IVA se liquida en el 390, así que el 303 solo tiene tres vencimientos al año. Es un calendario de plazos, no una validación de la obligación de presentar. Un plazo que acaba en sábado, domingo o día inhábil acaba el siguiente día hábil (Ley 39/2015, art. 30.5, supletoria por la NF 2/2005, art. 6.4; nota del calendario fiscal de Bizkaia); con los días inhábiles del año sin publicar, o la campaña de la renta sin orden foral, el plazo es provisional. Las periódicas que vencerían en enero acaban el 31 (DF 112/2009, disposición adicional primera). La fecha de presentación sale del justificante; si es posterior al fin de plazo, la presentación fue fuera de plazo.",
+  "hoy": "2026-11-25",
+  "avisos": [],
+  "vencimientos": [
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2025,
+      "periodo": "1T",
+      "plazo_inicio": "2025-04-01",
+      "plazo_fin": "2025-04-25",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -579,
+      "plazo_provisional": true,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ]
+    },
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2025,
+      "periodo": "2T",
+      "plazo_inicio": "2025-07-01",
+      "plazo_fin": "2025-07-25",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -488,
+      "plazo_provisional": true,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ]
+    },
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2025,
+      "periodo": "3T",
+      "plazo_inicio": "2025-10-01",
+      "plazo_fin": "2025-10-27",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -394,
+      "plazo_provisional": true,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ]
+    },
+    {
+      "modelo": "390",
+      "nombre": "Resumen anual de IVA",
+      "ejercicio": 2025,
+      "periodo": "ANUAL",
+      "plazo_inicio": "2026-01-01",
+      "plazo_fin": "2026-02-02",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -296,
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "plazo_inicio": "2026-04-01",
+      "plazo_fin": "2026-04-27",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -212,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ],
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "plazo_inicio": "2026-07-01",
+      "plazo_fin": "2026-07-27",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -121,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ],
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "303",
+      "nombre": "IVA trimestral",
+      "ejercicio": 2026,
+      "periodo": "3T",
+      "plazo_inicio": "2026-10-01",
+      "plazo_fin": "2026-10-26",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -30,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ],
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "390",
+      "nombre": "Resumen anual de IVA",
+      "ejercicio": 2026,
+      "periodo": "ANUAL",
+      "plazo_inicio": "2027-01-01",
+      "plazo_fin": "2027-02-01",
+      "estado": "en_curso",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": 68,
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/10/06/I-1132_cas.pdf"
+    }
+  ]
+}
