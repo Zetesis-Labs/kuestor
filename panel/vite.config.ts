@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { configDefaults, defineConfig } from "vitest/config"
 
-// Solo para desarrollar la interfaz: los datos los sirve `archivo servir` (Go) en 127.0.0.1:5180.
+// Solo para desarrollar la interfaz: los datos los sirve Kuestor (`kuestor servir` o `kuestor-demo`) en 127.0.0.1:5180.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
@@ -25,6 +25,11 @@ export default defineConfig({
     strictPort: true,
     port: 5181,
     fs: { strict: true, allow: [import.meta.dirname] },
-    proxy: { "/archivo": "http://127.0.0.1:5180" },
+    proxy: Object.fromEntries(
+      ["/archivo", "/acceso", "/ficheros"].map((ruta) => [
+        ruta,
+        "http://127.0.0.1:5180",
+      ])
+    ),
   },
 })
