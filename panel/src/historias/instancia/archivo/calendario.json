@@ -4,8 +4,8 @@
   "avisos": [],
   "vencimientos": [
     {
-      "modelo": "303",
-      "nombre": "IVA trimestral",
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
       "ejercicio": 2025,
       "periodo": "1T",
       "plazo_inicio": "2025-04-01",
@@ -16,13 +16,11 @@
       "registro": "",
       "dias": -579,
       "plazo_provisional": true,
-      "notas": [
-        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
-      ]
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado"
     },
     {
-      "modelo": "303",
-      "nombre": "IVA trimestral",
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
       "ejercicio": 2025,
       "periodo": "2T",
       "plazo_inicio": "2025-07-01",
@@ -33,13 +31,11 @@
       "registro": "",
       "dias": -488,
       "plazo_provisional": true,
-      "notas": [
-        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
-      ]
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado"
     },
     {
-      "modelo": "303",
-      "nombre": "IVA trimestral",
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
       "ejercicio": 2025,
       "periodo": "3T",
       "plazo_inicio": "2025-10-01",
@@ -50,15 +46,13 @@
       "registro": "",
       "dias": -394,
       "plazo_provisional": true,
-      "notas": [
-        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
-      ]
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado"
     },
     {
-      "modelo": "390",
-      "nombre": "Resumen anual de IVA",
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
       "ejercicio": 2025,
-      "periodo": "ANUAL",
+      "periodo": "4T",
       "plazo_inicio": "2026-01-01",
       "plazo_fin": "2026-02-02",
       "estado": "vencida",
@@ -66,6 +60,7 @@
       "justificante": "",
       "registro": "",
       "dias": -296,
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado",
       "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
     },
     {
@@ -75,14 +70,30 @@
       "periodo": "1T",
       "plazo_inicio": "2026-04-01",
       "plazo_fin": "2026-04-27",
+      "estado": "presentada",
+      "documento": "originales/declaraciones/303-2026-1T/versiones/98e6463a1ed803384c0920f5cf44605bb1cdc225e1070eb48779e28407d4fb34/documentos/ec6837ffcd05b454806d58a17c0d2456c3ba6f288e7a76932d6d3180914df75c.pdf",
+      "justificante": "originales/declaraciones/303-2026-1T/versiones/98e6463a1ed803384c0920f5cf44605bb1cdc225e1070eb48779e28407d4fb34/documentos/ec6837ffcd05b454806d58a17c0d2456c3ba6f288e7a76932d6d3180914df75c.pdf",
+      "registro": "G2026040001A",
+      "dias": -212,
+      "notas": [
+        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
+      ],
+      "fecha_presentacion": "2026-04-20 10:30:00",
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "plazo_inicio": "2026-04-01",
+      "plazo_fin": "2026-04-27",
       "estado": "vencida",
       "documento": "",
       "justificante": "",
       "registro": "",
       "dias": -212,
-      "notas": [
-        "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
-      ],
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado",
       "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
     },
     {
@@ -103,6 +114,21 @@
       "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
     },
     {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "plazo_inicio": "2026-07-01",
+      "plazo_fin": "2026-07-27",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -121,
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado",
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
       "modelo": "303",
       "nombre": "IVA trimestral",
       "ejercicio": 2026,
@@ -118,6 +144,36 @@
         "Antes de presentarlo, las operaciones del trimestre tienen que estar anotadas en el LROE (DF 205/2008, art. 39 nonies)."
       ],
       "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "ejercicio": 2026,
+      "periodo": "3T",
+      "plazo_inicio": "2026-10-01",
+      "plazo_fin": "2026-10-26",
+      "estado": "vencida",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": -30,
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado",
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/10/14/I-1066_cas.pdf"
+    },
+    {
+      "modelo": "349",
+      "nombre": "Operaciones intracomunitarias",
+      "ejercicio": 2026,
+      "periodo": "4T",
+      "plazo_inicio": "2027-01-01",
+      "plazo_fin": "2027-02-01",
+      "estado": "en_curso",
+      "documento": "",
+      "justificante": "",
+      "registro": "",
+      "dias": 68,
+      "plazo_fuente": "https://www.bizkaia.eus/ogasuna/Faq/faq_detalle.asp?N1=25&N2=618&N3=1319&Nivel4=1336&Tem_Codigo=4935&idioma=ca&idregistro=900002801&pant=listado",
+      "calendario_fuente": "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/10/06/I-1132_cas.pdf"
     },
     {
       "modelo": "390",

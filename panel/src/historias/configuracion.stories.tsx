@@ -32,6 +32,11 @@ export const Conexiones: Historia = {
   args: PANTALLAS.conexiones,
 }
 
+export const ConexionesCambiarCertificado: Historia = {
+  name: "Conexiones: cambiar el certificado",
+  args: PANTALLAS.conexionesCambiarCertificado,
+}
+
 export const Antecedentes: Historia = {
   name: "Antecedentes fiscales",
   args: PANTALLAS.antecedentes,

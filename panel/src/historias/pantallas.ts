@@ -1,12 +1,13 @@
 export type Paso =
   | {
-      rol: "tab" | "button" | "link" | "combobox" | "option" | "checkbox"
+      rol: "tab" | "button" | "link" | "radio" | "checkbox"
       nombre: string
       parcial?: boolean
       n?: number
     }
   | { texto: string; parcial?: boolean; n?: number }
   | { escribir: string; etiqueta: string }
+  | { elegir: string; etiqueta: string }
 
 export type PantallaDelPanel = {
   ruta: string
@@ -46,11 +47,19 @@ const escribir = (etiqueta: string, valor: string): Paso => ({
   etiqueta,
 })
 
+const elegir = (etiqueta: string, opcion: string): Paso => ({
+  elegir: opcion,
+  etiqueta,
+})
+
 const EMITIDA = "ingreso||F00000003|F2026|009||2026-06-28"
 const RECIBIDA = "gasto|B00000014|||INF-2026-0311||2026-04-09"
 const SIN_FACTURA = "gasto||||||2026-09-30"
-const BIEN = "bien|||||PORTATIL-2026|2026-04-09"
+const BIEN = "bien|||||PORTATIL26|2026-04-09"
+const CON_PDF = "gasto|B00000015|||P-26-0231||2026-11-04"
 const AUSENTE = "gasto|B00000099|||NO-CONSTA||2026-01-01"
+const IVA_1T = "303|2026|1T"
+const IVA_2T = "303|2026|2T"
 const IVA_3T = "303|2026|3T"
 const IVA_ANUAL = "390|2026|ANUAL"
 
@@ -104,12 +113,76 @@ export const PANTALLAS = {
     boton("Pendiente")
   ),
   fichaDeFacturaRecibida: pantalla(anotacion(RECIBIDA)),
+  fichaConPdf: pantalla(anotacion(CON_PDF)),
+  fichaElPdfDeLaFactura: pantalla(anotacion(CON_PDF), pestana("Factura")),
   fichaDeGastoSinFactura: pantalla(anotacion(SIN_FACTURA)),
   fichaDeBien: pantalla(anotacion(BIEN)),
   resumenPorMes: pantalla(libro("trimestres")),
   clientesYProveedores: pantalla(libro("resumen")),
   anadirFacturas: pantalla(libro("recibidas")),
+  anadirFacturaPreparada: pantalla(libro("recibidas"), texto("G/26/11")),
+  anadirFacturaEnviada: pantalla(libro("recibidas"), texto("P-26-0231")),
+  anadirFacturaRetirada: pantalla(libro("recibidas"), texto("T26110418")),
+  fichaConHistorialDeEnvios: pantalla(
+    anotacion("gasto|B00000016|||PM-2026-01||2026-01-12"),
+    boton("Consultar historial de la factura")
+  ),
+  corregirFacturas: pantalla(libro("ajustes")),
+  corregirFacturasPendientes: pantalla(libro("ajustes"), {
+    rol: "radio",
+    nombre: "Pendientes",
+    parcial: true,
+  }),
+  corregirUnaFactura: pantalla(
+    libro("ajustes"),
+    textoQueEmpieza("PM-2026-05", 1)
+  ),
+  corregirLoteDeAnulaciones: pantalla(
+    libro("ajustes"),
+    elegir("Operación del lote", "Anular anotaciones 2.1")
+  ),
+  gastosSinFactura: pantalla(libro("sin-factura")),
+  gastoSinFacturaAbierto: pantalla(
+    libro("sin-factura"),
+    textoQueEmpieza("31/10/2026")
+  ),
+  anadirGastoSinFactura: pantalla(
+    libro("sin-factura"),
+    boton("Añadir gasto sin factura")
+  ),
+  bienes: pantalla(libro("bienes")),
+  bienesMejoras: pantalla(libro("bienes"), boton("Subcapítulo 3.2")),
+  bienAbierto: pantalla(libro("bienes"), texto("MONITOR-26")),
+  prepararAltaDeBien: pantalla(
+    libro("bienes"),
+    botonQueEmpieza("Preparar alta del")
+  ),
   envios: pantalla(libro("envios")),
+  envioVerificado: pantalla(libro("envios"), texto("bien-monitor")),
+  envioDeAnulacion: pantalla(libro("envios"), texto("anulacion-programas")),
+  envioDeLote: pantalla(libro("envios"), texto("lote-programas")),
+  envioDeModificacion: pantalla(libro("envios"), texto("ajuste-programas")),
+  envioDeGastoSinFactura: pantalla(
+    libro("envios"),
+    textoQueEmpieza("sin-factura-")
+  ),
+  envioRetirado: pantalla(libro("envios"), textoQueEmpieza("recibida-", 0)),
+  envioRechazadoEnPruebas: pantalla(
+    libro("envios"),
+    textoQueEmpieza("recibida-", 1)
+  ),
+  envioPreparado: pantalla(libro("envios"), textoQueEmpieza("recibida-", 2)),
+  envioEnsayado: pantalla(libro("envios"), textoQueEmpieza("recibida-", 3)),
+  envioProbarEnPruebas: pantalla(libro("envios"), {
+    rol: "button",
+    nombre: "Probar en pruebas",
+    n: 4,
+  }),
+  envioAlLroeReal: pantalla(libro("envios"), {
+    rol: "button",
+    nombre: "Enviar al LROE real",
+    n: 2,
+  }),
   libroDeUnEjercicioCerrado: pantalla("#/2025/libro/trimestres"),
 
   iva: pantalla(impuestos("iva")),
@@ -122,6 +195,16 @@ export const PANTALLAS = {
   ivaBorradorOficial: pantalla(
     impuestos("iva"),
     textoQueEmpieza("Borrador oficial de IVA")
+  ),
+  ivaBorradorPendiente: pantalla(
+    impuestos("iva"),
+    textoQueEmpieza("Borrador oficial de IVA"),
+    elegir("Período del borrador oficial de IVA", "303 · 2T · 2026")
+  ),
+  ivaBorradorRecogido: pantalla(
+    impuestos("iva"),
+    textoQueEmpieza("Borrador oficial de IVA"),
+    elegir("Período del borrador oficial de IVA", "303 · 3T · 2026")
   ),
   ivaDeUnEjercicioCerrado: pantalla("#/2025/declaraciones/iva"),
   intracomunitarias: pantalla(impuestos("349")),
@@ -146,8 +229,20 @@ export const PANTALLAS = {
     texto("Cómo se deduce el estado de cada declaración")
   ),
   expedientesDeUnEjercicioCerrado: pantalla("#/2025/declaraciones/expedientes"),
-  expedienteCerrado: pantalla(expediente(IVA_3T)),
-  expedienteReabrir: pantalla(expediente(IVA_3T), boton("Reabrir")),
+  expedienteVerificado: pantalla(expediente(IVA_1T)),
+  expedienteVerificadoLoPresentado: pantalla(
+    expediente(IVA_1T),
+    pestana("Lo presentado")
+  ),
+  expedienteVerificadoHistorial: pantalla(
+    expediente(IVA_1T),
+    pestana("Historial")
+  ),
+  expedientePendienteDeContraste: pantalla(
+    expediente(IVA_2T),
+    pestana("Lo presentado")
+  ),
+  expedientePreparado: pantalla(expediente(IVA_3T)),
   expedienteCalculo: pantalla(expediente(IVA_3T), pestana("Cálculo")),
   expedienteLoPresentado: pantalla(
     expediente(IVA_3T),
@@ -159,11 +254,10 @@ export const PANTALLAS = {
     textoQueEmpieza("Datos para generar los ficheros del")
   ),
   expedienteHistorial: pantalla(expediente(IVA_3T), pestana("Historial")),
+  expedienteCerrar: pantalla(expediente(IVA_3T), boton("Cerrar")),
   expedienteEnCurso: pantalla(expediente(IVA_ANUAL)),
-  expedienteEnCursoCerrar: pantalla(expediente(IVA_ANUAL), boton("Cerrar")),
-  expedienteDelResumenAnual: pantalla(
-    conElemento("#/2025/declaraciones/expedientes", "390|2025|ANUAL")
-  ),
+  expedienteCerrado: pantalla(expediente("349|2026|3T")),
+  expedienteReabrir: pantalla(expediente("349|2026|3T"), boton("Reabrir")),
   expedienteFueraDeLaAgenda: pantalla(expediente("303|2024|1T")),
   expedienteDeIntracomunitarias: pantalla(expediente("349|2026|10")),
 
@@ -201,6 +295,10 @@ export const PANTALLAS = {
     pestana("Calendarios")
   ),
   conexiones: pantalla("#/2026/configuracion/conexiones"),
+  conexionesCambiarCertificado: pantalla(
+    "#/2026/configuracion/conexiones",
+    boton("Cambiar certificado")
+  ),
   antecedentes: pantalla("#/2026/configuracion/antecedentes"),
   antecedentesPeriodos: pantalla("#/2026/configuracion/antecedentes/periodos"),
   antecedentesConfirmaciones: pantalla(

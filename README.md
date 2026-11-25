@@ -12,7 +12,9 @@ Para una persona autónoma de Bizkaia que lleva su Libro Registro de Operaciones
 
 ![Revisiones: lo que pide una decisión, con su tratamiento](docs/capturas/revisiones.png)
 
-Las capturas son de una instancia inventada. El panel entero se puede recorrer así, sin instalar nada más que el entorno de desarrollo: [historias del panel](docs/historias.md).
+![Envíos a Hacienda: cada expediente, ensayado en pruebas antes de ir al LROE real](docs/capturas/envios.png)
+
+Las capturas son de una instancia inventada. El panel entero se puede recorrer así, pantalla a pantalla, y probar contra una Hacienda simulada sin certificado ni datos propios: [historias del panel y demostración](docs/historias.md).
 
 ## Qué hace
 

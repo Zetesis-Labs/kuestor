@@ -1,3 +1,15 @@
 {
-  "certificado": null
+  "certificado": {
+    "obligado": {
+      "nif": "00000000T",
+      "nombre": "Ane",
+      "apellido1": "Etxebarria",
+      "apellido2": "Ejemplo"
+    },
+    "sujeto": "Etxebarria Ejemplo Ane - NIF 00000000T (demostración)",
+    "emisor": "Etxebarria Ejemplo Ane - NIF 00000000T (demostración)",
+    "caduca": "2029-11-25",
+    "sha256": "920b04bc3b2c797aef864f11626d40604aacc2e256e214c417ee2eefb1273e68",
+    "guardado": "2026-11-25T10:00:00+01:00"
+  }
 }

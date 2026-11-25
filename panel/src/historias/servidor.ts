@@ -1,10 +1,14 @@
 import { ficheroDeRespuesta } from "./nombres"
 
-const capturadas = import.meta.glob<string>("./instancia/**/*", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-})
+const capturadas = import.meta.glob<string>(
+  "./instancia/**/*.{json,csv,xml,txt}",
+  { query: "?raw", import: "default", eager: true }
+)
+
+const documentos = import.meta.glob<string>(
+  "./instancia/**/*.{pdf,png,jpg,jpeg}",
+  { query: "?url", import: "default", eager: true }
+)
 
 const TIPOS: Record<string, string> = {
   json: "application/json",
@@ -89,7 +93,32 @@ function atender(url: URL, metodo: string) {
 
 const PROPIAS = ["/archivo/", "/acceso/", "/ficheros/"]
 
+const SIN_DOCUMENTO =
+  "<p style='font:14px system-ui;padding:16px;color:#666'>Este documento no está en la instancia de demostración.</p>"
+
+function documentoDe(direccion: string) {
+  const url = new URL(direccion, location.origin)
+  return documentos[`./instancia/${ficheroDeRespuesta(url.pathname, "")}`]
+}
+
+function enlazarDocumentos() {
+  const poner = Element.prototype.setAttribute
+  Element.prototype.setAttribute = function (nombre: string, valor: string) {
+    const propio =
+      (nombre === "src" || nombre === "href") &&
+      typeof valor === "string" &&
+      valor.startsWith("/archivo/") &&
+      this.matches("iframe, img, a")
+    if (!propio) return poner.call(this, nombre, valor)
+    const documento = documentoDe(valor)
+    if (documento) return poner.call(this, nombre, documento)
+    if (this instanceof HTMLIFrameElement)
+      return poner.call(this, "srcdoc", SIN_DOCUMENTO)
+  }
+}
+
 export function instalarServidor() {
+  enlazarDocumentos()
   const original = window.fetch.bind(window)
   window.fetch = async (entrada, opciones) => {
     const peticion = new Request(entrada, opciones)

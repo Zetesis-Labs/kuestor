@@ -1,0 +1,200 @@
+{
+  "modelo": "303",
+  "ejercicio": "2026",
+  "periodo": "3T",
+  "estado": "recogido",
+  "resuelto": false,
+  "id_solicitud": "48202",
+  "solicitado_en": "2026-10-15T10:00:01+02:00",
+  "disponible_desde": "2026-10-15T14:00:01",
+  "recogido_en": "2026-10-16T09:00:01+02:00",
+  "corte_lroe": "2026-10-15T09:00:01",
+  "fuente": "/archivo/iva/borrador/original?id=303-2026-3T-2026-10-15",
+  "comparaciones": [
+    {
+      "casilla": "07",
+      "campo": "liquidacion.ivaDevengado.regimenGeneral.base2100",
+      "unidad": "euros",
+      "oficial": "11770.00",
+      "simulado": "11770.00",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "08",
+      "campo": "liquidacion.ivaDevengado.regimenGeneral.cuota2100",
+      "unidad": "euros",
+      "oficial": "2471.70",
+      "simulado": "2471.70",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "23",
+      "campo": "liquidacion.ivaDevengado.totalCuotaDevengada",
+      "unidad": "euros",
+      "oficial": "2471.70",
+      "simulado": "2471.70",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "24",
+      "campo": "liquidacion.ivaDeducible.operacionesInteriores",
+      "unidad": "euros",
+      "oficial": "168.38",
+      "simulado": "164.88",
+      "diferencia": "3.50",
+      "estado": "difiere"
+    },
+    {
+      "casilla": "30",
+      "campo": "liquidacion.ivaDeducible.totalDeducir",
+      "unidad": "euros",
+      "oficial": "164.88",
+      "simulado": "164.88",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "31",
+      "campo": "liquidacion.diferencia",
+      "unidad": "euros",
+      "oficial": "2306.82",
+      "simulado": "2306.82",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "32",
+      "campo": "liquidacion.porcentajeBizkaia",
+      "unidad": "porcentaje",
+      "oficial": "100.00",
+      "simulado": "100.00",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "33",
+      "campo": "liquidacion.cuotaBizkaia",
+      "unidad": "euros",
+      "oficial": "2306.82",
+      "simulado": "2306.82",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "34",
+      "campo": "liquidacion.cuotaCompensar",
+      "unidad": "euros",
+      "oficial": "0.00",
+      "simulado": "0.00",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "36",
+      "campo": "resultado.resultado",
+      "unidad": "euros",
+      "oficial": "2306.82",
+      "simulado": "2306.82",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "40",
+      "campo": "resultado.ingresar",
+      "unidad": "euros",
+      "oficial": "2306.82",
+      "simulado": "2306.82",
+      "diferencia": "0.00",
+      "estado": "coincide"
+    },
+    {
+      "casilla": "74",
+      "campo": "infAdicional.gastos.base2100",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "837.10",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "75",
+      "campo": "infAdicional.gastos.cuotaSoportada2100",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "175.80",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "76",
+      "campo": "infAdicional.gastos.cuotaDeducible2100",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "164.88",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "80",
+      "campo": "infAdicional.gastos.totalBase",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "837.10",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "81",
+      "campo": "infAdicional.gastos.totalCuotaSoportada",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "175.80",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "82",
+      "campo": "infAdicional.gastos.totalCuotaDeducible",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "164.88",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "98",
+      "campo": "infAdicional.totalBase",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "837.10",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "99",
+      "campo": "infAdicional.totalCuotaSoportada",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "175.80",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    },
+    {
+      "casilla": "100",
+      "campo": "infAdicional.totalCuotaDeducible",
+      "unidad": "euros",
+      "oficial": null,
+      "simulado": "164.88",
+      "diferencia": null,
+      "estado": "sin_dato_oficial"
+    }
+  ],
+  "calculo_incompleto": false,
+  "error_codigo": "",
+  "mensaje": "",
+  "carpeta_local": "303-2026-3T-2026-10-15",
+  "original": "recogidas/20261016T070001.000000000-8d9590b332e2f1c9/borrador.json"
+}

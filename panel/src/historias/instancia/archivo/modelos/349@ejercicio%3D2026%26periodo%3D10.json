@@ -3,7 +3,22 @@
     "sustitutiva": false,
     "referencia_anterior": "",
     "motivo": "",
-    "operaciones": [],
+    "operaciones": [
+      {
+        "id": "servicios-beispiel-octubre",
+        "datos": {
+          "clave_operacion": "S",
+          "operador": {
+            "pais": "DE",
+            "nif_iva": "DE111111117",
+            "nombre": "BEISPIEL GMBH"
+          },
+          "base_centimos": 180000,
+          "sustituto": null
+        },
+        "fuente": "Contrato marco inventado: servicios de octubre, pendientes de facturar en noviembre"
+      }
+    ],
     "rectificaciones": []
   },
   "declaracion": {
@@ -16,15 +31,15 @@
       "Apellido1": "",
       "Apellido2": "",
       "NombreCompleto": "Etxebarria Ejemplo Ane",
-      "Telefono": "",
+      "Telefono": "944000000",
       "Correo": "",
       "Representante": null,
       "Contacto": {
         "NIF": "",
-        "NombreCompleto": "",
+        "NombreCompleto": "ANE ETXEBARRIA",
         "Cargo": "",
         "CargoEmpleo": "",
-        "Telefono": "",
+        "Telefono": "944000000",
         "Correo": "",
         "Via": "",
         "SiglasVia": "",
@@ -46,31 +61,55 @@
       "NumeroAnterior": ""
     },
     "CambioPeriodo": "",
-    "Operaciones": [],
+    "Operaciones": [
+      {
+        "Operador": {
+          "Pais": "DE",
+          "NIF": "111111117",
+          "Nombre": "BEISPIEL GMBH"
+        },
+        "Clave": "S",
+        "Base": 180000,
+        "Sustituto": null
+      }
+    ],
     "Rectificaciones": [],
     "Totales": {
-      "NumeroOperaciones": 0,
+      "NumeroOperaciones": 1,
       "NumeroRectificaciones": 0,
-      "BaseOperaciones": 0,
+      "BaseOperaciones": 180000,
       "BaseRectificaciones": 0
     },
     "TotalesPresentes": true,
     "SoporteOriginal": []
   },
-  "incidencias_modelo": [
-    {
-      "codigo": "sin_registros",
-      "campo": "operaciones",
-      "mensaje": "Falta al menos una operación o rectificación"
-    }
-  ],
+  "incidencias_modelo": [],
   "paquete_disponible": true,
   "pdf_disponible": true,
-  "verificaciones_vies": {},
+  "verificaciones_vies": {
+    "DE111111117": {
+      "pais": "DE",
+      "nif_iva": "DE111111117",
+      "estado": "valido",
+      "consultado_el": "2026-11-25T09:04:59Z",
+      "fecha_respuesta": "2026-11-25",
+      "referencia": "",
+      "motivo": ""
+    },
+    "ES00000000T": {
+      "pais": "ES",
+      "nif_iva": "ES00000000T",
+      "estado": "valido",
+      "consultado_el": "2026-11-25T09:04:58Z",
+      "fecha_respuesta": "2026-11-25",
+      "referencia": "",
+      "motivo": ""
+    }
+  },
   "revision_roi": {
-    "estado": "desconocido",
-    "comprobado_el": "",
-    "fuente": ""
+    "estado": "inscrito",
+    "comprobado_el": "2026-11-22",
+    "fuente": "Consulta censal inventada para la demostración"
   },
   "perfil_roi": null,
   "borrador": {
@@ -80,139 +119,130 @@
       "codigo": "10",
       "trimestral_acreditado": false,
       "bimestre_truncado": false,
-      "declaracion_no_presentada": false
+      "declaracion_no_presentada": true
     },
     "candidatos": [
       {
         "rectificativa": false,
         "tipo": "ingreso",
-        "registro_id": "src-23f4366cb157021c-10",
+        "registro_id": "src-f5ba8da27a170815-9",
         "fecha": "2025-05-10",
         "numero": "009",
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
-        "nif_iva": "DE000000000",
+        "nif_iva": "DE111111117",
         "base": "",
-        "clave_operacion": "",
+        "clave_operacion": "S",
         "periodo_devengo": {
-          "ejercicio": 0,
-          "codigo": "",
+          "ejercicio": 2025,
+          "codigo": "05",
           "trimestral_acreditado": false,
           "bimestre_truncado": false,
           "declaracion_no_presentada": false
         },
-        "fuente_devengo": ""
+        "fuente_devengo": "Factura 009 y contrato de servicios inventados"
       },
       {
         "rectificativa": false,
         "tipo": "ingreso",
-        "registro_id": "src-23f4366cb157021c-22",
+        "registro_id": "src-f5ba8da27a170815-21",
         "fecha": "2025-11-10",
         "numero": "021",
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
-        "nif_iva": "DE000000000",
+        "nif_iva": "DE111111117",
         "base": "",
-        "clave_operacion": "",
+        "clave_operacion": "S",
         "periodo_devengo": {
-          "ejercicio": 0,
-          "codigo": "",
+          "ejercicio": 2025,
+          "codigo": "11",
           "trimestral_acreditado": false,
           "bimestre_truncado": false,
           "declaracion_no_presentada": false
         },
-        "fuente_devengo": ""
+        "fuente_devengo": "Factura 021 y contrato de servicios inventados"
       },
       {
         "rectificativa": false,
         "tipo": "ingreso",
-        "registro_id": "src-747e8b6aadbbd737-20",
+        "registro_id": "src-982990223c941ef8-19",
         "fecha": "2026-10-10",
         "numero": "019",
         "nombre": "BEISPIEL GMBH",
         "pais": "DE",
-        "nif_iva": "DE000000000",
+        "nif_iva": "DE111111117",
         "base": "",
-        "clave_operacion": "",
+        "clave_operacion": "S",
         "periodo_devengo": {
-          "ejercicio": 0,
-          "codigo": "",
+          "ejercicio": 2026,
+          "codigo": "09",
           "trimestral_acreditado": false,
           "bimestre_truncado": false,
           "declaracion_no_presentada": false
         },
-        "fuente_devengo": ""
+        "fuente_devengo": "Servicios terminados el 30/09/2026 según el acta inventada; la factura 019 se emitió el 10/10"
       }
     ],
     "posibles": [],
     "operaciones": [],
     "total_centimos": 0,
-    "avisos": [
-      {
-        "codigo": "declaracion_previa_no_descartada",
-        "registro_id": "",
-        "mensaje": "Confirma que no hay una declaración 349 presentada para este período",
-        "bloquea": true
-      },
-      {
-        "codigo": "falta_clasificacion",
-        "registro_id": "src-23f4366cb157021c-10",
-        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
-        "bloquea": true
-      },
-      {
-        "codigo": "falta_clasificacion",
-        "registro_id": "src-23f4366cb157021c-22",
-        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
-        "bloquea": true
-      },
-      {
-        "codigo": "falta_clasificacion",
-        "registro_id": "src-747e8b6aadbbd737-20",
-        "mensaje": "Falta confirmar la clave y el devengo del modelo 349",
-        "bloquea": true
-      },
-      {
-        "codigo": "telefono_contacto_invalido",
-        "registro_id": "",
-        "mensaje": "El teléfono de contacto necesita nueve cifras",
-        "bloquea": true
-      },
-      {
-        "codigo": "contacto_faltante",
-        "registro_id": "",
-        "mensaje": "Falta la persona de contacto",
-        "bloquea": true
-      },
-      {
-        "codigo": "modelo349_sin_registros",
-        "registro_id": "",
-        "mensaje": "operaciones: Falta al menos una operación o rectificación",
-        "bloquea": true
-      },
-      {
-        "codigo": "roi_desconocido",
-        "registro_id": "",
-        "mensaje": "No consta una revisión de la situación ROI para este período. Comprueba el censo y conserva la fuente; una consulta VIES actual no acredita el alta histórica.",
-        "bloquea": false
-      },
-      {
-        "codigo": "vies_sin_consulta",
-        "registro_id": "",
-        "mensaje": "Sin comprobación VIES guardada para ES00000000T. Comprueba su validez actual y revisa por separado la situación en la fecha de la operación.",
-        "bloquea": false
-      }
-    ],
-    "bloqueado": true
+    "avisos": [],
+    "bloqueado": false
   },
-  "clasificaciones": {},
+  "clasificaciones": {
+    "src-982990223c941ef8-19": {
+      "rectificacion_id": "",
+      "clave_operacion": "S",
+      "pais": "DE",
+      "nif_iva": "DE111111117",
+      "periodo_devengo": {
+        "ejercicio": 2026,
+        "codigo": "09",
+        "trimestral_acreditado": false,
+        "bimestre_truncado": false,
+        "declaracion_no_presentada": false
+      },
+      "fuente_devengo": "Servicios terminados el 30/09/2026 según el acta inventada; la factura 019 se emitió el 10/10",
+      "periodo_rectificado": null
+    },
+    "src-f5ba8da27a170815-21": {
+      "rectificacion_id": "",
+      "clave_operacion": "S",
+      "pais": "DE",
+      "nif_iva": "DE111111117",
+      "periodo_devengo": {
+        "ejercicio": 2025,
+        "codigo": "11",
+        "trimestral_acreditado": false,
+        "bimestre_truncado": false,
+        "declaracion_no_presentada": false
+      },
+      "fuente_devengo": "Factura 021 y contrato de servicios inventados",
+      "periodo_rectificado": null
+    },
+    "src-f5ba8da27a170815-9": {
+      "rectificacion_id": "",
+      "clave_operacion": "S",
+      "pais": "DE",
+      "nif_iva": "DE111111117",
+      "periodo_devengo": {
+        "ejercicio": 2025,
+        "codigo": "05",
+        "trimestral_acreditado": false,
+        "bimestre_truncado": false,
+        "declaracion_no_presentada": false
+      },
+      "fuente_devengo": "Factura 009 y contrato de servicios inventados",
+      "periodo_rectificado": null
+    }
+  },
   "declarante": {
     "nif": "00000000T",
     "nombre": "Etxebarria Ejemplo Ane",
-    "telefono": "",
-    "contacto": ""
+    "telefono": "944000000",
+    "contacto": "ANE ETXEBARRIA"
   },
-  "huella_libro": "b63b3904ee9d2e5f6cc285418755f645fe5683db98b67b7d991987af7169356e",
-  "huella_revision": "08b3ec5b9d06f2d32fb0968b709104f7bba8782144f61557543b98a4898c3dcf",
+  "huella_libro": "a34487fccc3b3a4a554966d2cf1d07fce25b48f159f16494b298eb2e9289fbb5",
+  "huella_revision": "d1accb7232dd49c10c6d1d1d626267c5fa6ffdab07fbeff1a896d3eec08f582c",
   "clasificaciones_desfasadas": []
 }
