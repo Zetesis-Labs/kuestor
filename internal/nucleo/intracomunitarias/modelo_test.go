@@ -40,7 +40,14 @@ func TestClasificaAdquisicionesYEntregasEnSuSentidoDocumentado(t *testing.T) {
 		t.Run(caso.tipo+caso.clave, func(t *testing.T) {
 			fila := compra("f", "F-1", "100,01 €")
 			if caso.tipo == "ingreso" {
-				fila = apunte("f", "ingreso", "V-1", "2026-02-12", "Correcto", "Tipo ID Destinatario", "02-NIF-IVA", "ID Destinatario", "FR11123456782", "Cod. país Destinatario", "FR", "Apellidos y Nombre o Razón Social Destinatario", "CLIENTE FRANCÉS", "Base imponible 1", "100,01 €")
+				fila = apunte("f", "ingreso", "V-1", "2026-02-12", "Correcto", "Tipo ID Destinatario", "02-NIF-IVA", "ID Destinatario", "FR11123456782", "Cod. país Destinatario", "FR", "Apellidos y Nombre o Razón Social Destinatario", "CLIENTE FRANCÉS")
+				if caso.clave == "S" {
+					fila.CamposOrigen.Set("D.Prest.Servicios: No sujeta.Causa no sujeción 1", "RL - No sujeto por reglas de localización")
+					fila.CamposOrigen.Set("D.Prest.Servicios: No sujeta.Importe 1", "100,01 €")
+				} else {
+					fila.CamposOrigen.Set("D.Entr.Bienes: Sujeta exenta.Causa 1", "E5 - Exenta por el artículo 25 de la Norma Foral del IVA")
+					fila.CamposOrigen.Set("D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "100,01 €")
+				}
 			}
 			b := intracomunitarias.Preparar([]*registros.Lroe{fila}, periodo, map[string]intracomunitarias.Clasificacion{"f": {ClaveOperacion: caso.clave, PeriodoDevengo: periodo, FuenteDevengo: "factura y transporte"}})
 			if b.Bloqueado || len(b.Operaciones) != 1 || b.Operaciones[0].ClaveOperacion != caso.clave || b.Total != 10001 {

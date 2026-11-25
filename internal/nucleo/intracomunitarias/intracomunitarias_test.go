@@ -120,7 +120,7 @@ func TestNoOcultaCandidatosUEYExcluyeInteriorYAnulado(t *testing.T) {
 	anulado.EstadoLroe = &estado
 	ingreso := apunte("venta", "ingreso", "V-1", "2026-02-12", "Correcto",
 		"Tipo ID Destinatario", "02-NIF-IVA", "ID Destinatario", "DE123456789", "Cod. país Destinatario", "DE",
-		"Base imponible 1", "80,00 €")
+		"D.Prest.Servicios: No sujeta.Causa no sujeción 1", "RL - No sujeto por reglas de localización", "D.Prest.Servicios: No sujeta.Importe 1", "80,00 €")
 	borrador := intracomunitarias.Preparar([]*registros.Lroe{interior, anulado, compra("sin_clasificar", "F-4", "30,00 €"), ingreso},
 		intracomunitarias.Periodo{Ejercicio: 2026, Codigo: "02", DeclaracionNoPresentada: true}, nil)
 	if !borrador.Bloqueado || !reflect.DeepEqual(avisos(borrador), []string{"falta_clasificacion", "falta_clasificacion"}) ||
@@ -438,8 +438,95 @@ func TestExportacionRechazaNIFFrancesQueBILARechaza(t *testing.T) {
 
 func venta(id string, campos ...string) *registros.Lroe {
 	base := []string{"Tipo ID Destinatario", "02-NIF-IVA", "ID Destinatario", "FR11123456782", "Cod. país Destinatario", "FR",
-		"Apellidos y Nombre o Razón Social Destinatario", "CLIENTE FRANCÉS", "Base imponible 1", "1.000,00 €"}
+		"Apellidos y Nombre o Razón Social Destinatario", "CLIENTE FRANCÉS"}
 	return apunte(id, "ingreso", "V-"+id, "2026-02-12", "Correcto", append(base, campos...)...)
+}
+
+const (
+	articulo25   = "E5 - Exenta por el artículo 25 de la Norma Foral del IVA"
+	localizacion = "RL - No sujeto por reglas de localización"
+)
+
+func TestLaBaseDeUnaVentaSaleDeSuDesglose(t *testing.T) {
+	periodo := intracomunitarias.Periodo{Ejercicio: 2026, Codigo: "02", DeclaracionNoPresentada: true}
+	for _, caso := range []struct {
+		nombre, clave string
+		campos        []string
+		base          importes.Cents
+	}{
+		{"servicio no sujeto por localización", "S", []string{"D.Prest.Servicios: No sujeta.Causa no sujeción 1", localizacion, "D.Prest.Servicios: No sujeta.Importe 1", "1.800,00 €"}, 180000},
+		{"entrega exenta", "E", []string{"D.Entr.Bienes: Sujeta exenta.Causa 1", articulo25, "D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "1.000,00 €"}, 100000},
+		{"entrega exenta con desglose de factura", "E", []string{"D.Fact.: Sujeta exenta.Causa 1", articulo25, "D.Fact.: Sujeta exenta.Base imponible exenta 1", "250,10 €"}, 25010},
+		{"entrega en dos líneas", "T", []string{"D.Entr.Bienes: Sujeta exenta.Causa 1", articulo25, "D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "300,00 €",
+			"D.Entr.Bienes: Sujeta exenta.Causa 2", articulo25, "D.Entr.Bienes: Sujeta exenta.Base imponible exenta 2", "700,50 €"}, 100050},
+		{"servicio en dos líneas", "S", []string{"D.Prest.Servicios: No sujeta.Causa no sujeción 1", localizacion, "D.Prest.Servicios: No sujeta.Importe 1", "40,00 €",
+			"D.Prest.Servicios: No sujeta.Causa no sujeción 2", localizacion, "D.Prest.Servicios: No sujeta.Importe 2", "60,00 €"}, 10000},
+	} {
+		t.Run(caso.nombre, func(t *testing.T) {
+			fila := venta("v", caso.campos...)
+			sinClasificar := intracomunitarias.Preparar([]*registros.Lroe{fila}, periodo, nil)
+			if len(sinClasificar.Candidatos) != 1 || sinClasificar.Candidatos[0].Base != caso.base.String() {
+				t.Fatalf("el candidato no enseña la base de su desglose: %+v", sinClasificar.Candidatos)
+			}
+			b := intracomunitarias.Preparar([]*registros.Lroe{fila}, periodo, map[string]intracomunitarias.Clasificacion{"v": {
+				ClaveOperacion: caso.clave, Pais: "FR", NIFIVA: "FR11123456782", PeriodoDevengo: periodo, FuenteDevengo: "factura"}})
+			if b.Bloqueado || len(b.Operaciones) != 1 || b.Operaciones[0].Base != caso.base || b.Total != caso.base {
+				t.Fatalf("la venta no entró con su base: %+v", b)
+			}
+		})
+	}
+}
+
+func TestUnaVentaCuyaCausaNoCorrespondeASuClaveNoEntraEnEl349(t *testing.T) {
+	periodo := intracomunitarias.Periodo{Ejercicio: 2026, Codigo: "02", DeclaracionNoPresentada: true}
+	servicio := []string{"D.Prest.Servicios: No sujeta.Causa no sujeción 1", localizacion, "D.Prest.Servicios: No sujeta.Importe 1", "1.800,00 €"}
+	entrega := []string{"D.Entr.Bienes: Sujeta exenta.Causa 1", articulo25, "D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "1.000,00 €"}
+	for _, caso := range []struct {
+		nombre, clave string
+		campos        []string
+	}{
+		{"servicio declarado como entrega", "E", servicio},
+		{"entrega declarada como servicio", "S", entrega},
+		{"exenta por otro artículo", "E", []string{"D.Entr.Bienes: Sujeta exenta.Causa 1", "E1 - Exenta por el artículo 20 de la Norma Foral del IVA", "D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "1.000,00 €"}},
+		{"no sujeta por otro supuesto", "S", []string{"D.Prest.Servicios: No sujeta.Causa no sujeción 1", "OT - No sujeto por el artículo 7 de la Norma Foral de IVA Otros supuestos de no sujeción", "D.Prest.Servicios: No sujeta.Importe 1", "1.800,00 €"}},
+		{"no sujeta con impuesto de otro Estado", "S", []string{"D.Prest.Servicios: No sujeta.Causa no sujeción 1", "IE - No sujeto en el TAI por reglas de localización, pero repercute impuesto extranjero, IPSI/IGIC o IVA de otro estado miembro UE", "D.Prest.Servicios: No sujeta.Importe 1", "1.800,00 €"}},
+		{"sin causa", "E", []string{"D.Entr.Bienes: Sujeta exenta.Base imponible exenta 1", "1.000,00 €"}},
+		{"entrega y servicio en la misma factura", "E", append(append([]string{}, entrega...), servicio...)},
+	} {
+		t.Run(caso.nombre, func(t *testing.T) {
+			b := intracomunitarias.Preparar([]*registros.Lroe{venta("v", caso.campos...)}, periodo, map[string]intracomunitarias.Clasificacion{"v": {
+				ClaveOperacion: caso.clave, Pais: "FR", NIFIVA: "FR11123456782", PeriodoDevengo: periodo, FuenteDevengo: "factura"}})
+			if !b.Bloqueado || len(b.Operaciones) != 0 || !reflect.DeepEqual(avisos(b), []string{"causa_no_corresponde"}) {
+				t.Fatalf("la venta entró o se bloqueó por otro motivo: %+v", b)
+			}
+		})
+	}
+}
+
+func TestUnaVentaSinBaseLegibleEnSuDesgloseBloquea(t *testing.T) {
+	periodo := intracomunitarias.Periodo{Ejercicio: 2026, Codigo: "02", DeclaracionNoPresentada: true}
+	for nombre, campos := range map[string][]string{
+		"sin desglose":     nil,
+		"importe ilegible": {"D.Prest.Servicios: No sujeta.Causa no sujeción 1", localizacion, "D.Prest.Servicios: No sujeta.Importe 1", "mil ochocientos"},
+	} {
+		t.Run(nombre, func(t *testing.T) {
+			b := intracomunitarias.Preparar([]*registros.Lroe{venta("v", campos...)}, periodo, map[string]intracomunitarias.Clasificacion{"v": {
+				ClaveOperacion: "S", Pais: "FR", NIFIVA: "FR11123456782", PeriodoDevengo: periodo, FuenteDevengo: "factura"}})
+			if !b.Bloqueado || len(b.Operaciones) != 0 || !reflect.DeepEqual(avisos(b), []string{"base_invalida"}) {
+				t.Fatalf("venta sin base legible: %+v", b)
+			}
+		})
+	}
+}
+
+func TestElAbonoDeUnaVentaPideSuPeriodoOriginal(t *testing.T) {
+	periodo := intracomunitarias.Periodo{Ejercicio: 2026, Codigo: "02", DeclaracionNoPresentada: true}
+	abono := venta("abono", "D.Prest.Servicios: No sujeta.Causa no sujeción 1", localizacion, "D.Prest.Servicios: No sujeta.Importe 1", "-200,00 €")
+	b := intracomunitarias.Preparar([]*registros.Lroe{abono}, periodo, map[string]intracomunitarias.Clasificacion{"abono": {
+		ClaveOperacion: "S", Pais: "FR", NIFIVA: "FR11123456782", PeriodoDevengo: periodo, FuenteDevengo: "abono"}})
+	if !reflect.DeepEqual(avisos(b), []string{"rectificacion_sin_periodo"}) {
+		t.Fatalf("un abono de venta debe tratarse como rectificación: %+v", b)
+	}
 }
 
 func TestVentaConIVARepercutidoOMixtaNoEntraEnEl349SinDesglose(t *testing.T) {
