@@ -28,6 +28,7 @@ import (
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/acceso"
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/instancia"
 	"github.com/Zetesis-Labs/kuestor/internal/servidor"
+	"github.com/Zetesis-Labs/kuestor/internal/vies"
 )
 
 // Servidor reúne acceso, instancias y panel.
@@ -41,6 +42,8 @@ type Servidor struct {
 	ConectarLROE func(dir, password, url string) (lroeapi.Envio, error)
 	ConsultaLROE string
 	Ahora        func() time.Time
+	// ComprobarVIES consulta un NIF-IVA; si falta, el servidor usa el servicio oficial.
+	ComprobarVIES func(context.Context, string, string) (vies.Resultado, error)
 	// Regenerar rehace datos/ de un árbol y dice cuántos ficheros cambian; si falta, servidor.Regenerar.
 	Regenerar func(raiz string) (int, error)
 	// URLPublica es la dirección con la que se llega al servidor desde fuera; las direcciones de un solo uso que
@@ -646,8 +649,9 @@ func (s *Servidor) espacio(ctx context.Context, obligado uuid.UUID) (*espacio, e
 				s.anotarVersion(ctx, obligado, space)
 				return nil
 			},
-			ClienteIVA:   s.ClienteIVA,
-			IdentidadIVA: borradoriva.Persona{NIF: identidad.Nif, NombreRazonSocial: identidad.Nombre, Apellido1: identidad.Apellido1, Apellido2: identidad.Apellido2},
+			ClienteIVA:    s.ClienteIVA,
+			ComprobarVIES: s.ComprobarVIES,
+			IdentidadIVA:  borradoriva.Persona{NIF: identidad.Nif, NombreRazonSocial: identidad.Nombre, Apellido1: identidad.Apellido1, Apellido2: identidad.Apellido2},
 			Identidad349: servidor.Identidad349{NIF: identidad.Nif,
 				Nombre: strings.Join(strings.Fields(strings.Join([]string{identidad.Apellido1, identidad.Apellido2, identidad.Nombre}, " ")), " ")},
 			ConectarLROE: s.ConectarLROE, ConsultaLROE: s.ConsultaLROE, Ahora: s.Ahora,
