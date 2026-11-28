@@ -35,4 +35,5 @@ El 26/11/2026 el titular confirma el alcance del escritorio.
 
 ## Pendiente
 
-- Protección de los documentos en carpeta, copias y recuperación de la clave en otro equipo. La copia de una base cifrada con `VACUUM INTO` resultó legible sin clave en el experimento.
+- Protección de los documentos en carpeta. La copia de una base cifrada con `VACUUM INTO` resultó legible sin clave en el experimento.
+- Las copias y la recuperación en otro equipo las resuelve el ADR 0022, que también permite pasar una instalación del escritorio al servidor y al revés.

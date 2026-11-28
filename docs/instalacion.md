@@ -69,14 +69,38 @@ Las migraciones de la base se aplican al arrancar y solo añaden, así que se pu
 
 ## Copias de seguridad
 
-Lo que hay que conservar son la base, el almacén y la clave de cifrado. El volumen `trabajo` es caché y se reconstruye solo.
+La copia de Kuestor lleva toda la instalación (la base, los documentos y el certificado) en un fichero cifrado con una contraseña que eliges tú, de al menos 10 caracteres. Se restaura en otra instalación con Docker o en la aplicación de escritorio, y sirve también para pasar de una a otra ([ADR 0022](adr/0022-copia-portable-entre-servidor-y-escritorio.md)).
+
+```sh
+docker compose exec kuestor kuestor copia crear -destino /trabajo/kuestor-$(date +%F).age
+docker compose cp kuestor:/trabajo/kuestor-$(date +%F).age .
+docker compose exec kuestor rm /trabajo/kuestor-$(date +%F).age
+```
+
+La contraseña se pide dos veces en la terminal. También la descarga desde el panel, en Configuración › Conexiones, quien es titular de todos los obligados de la instalación. Guarda la contraseña aparte: sin ella la copia no se abre y nadie puede recuperarla. Quien tenga la herramienta [age](https://age-encryption.org) puede ver su contenido sin Kuestor: `age -d kuestor-….age | tar tz`.
+
+Para restaurarla, en una instalación recién creada y antes de dar de alta a nadie:
+
+```sh
+chmod 644 kuestor-2026-11-28.age
+docker compose cp kuestor-2026-11-28.age kuestor:/trabajo/
+docker compose exec kuestor kuestor copia restaurar -origen /trabajo/kuestor-2026-11-28.age
+docker compose exec kuestor rm /trabajo/kuestor-2026-11-28.age
+docker compose restart kuestor
+```
+
+El `chmod` es para que el usuario del contenedor pueda leer el fichero, que `docker compose cp` deja a nombre de root; el contenido sigue cifrado.
+
+Se entra con el mismo correo y la misma contraseña que en la instalación de origen. La copia no necesita la `KUESTOR_CLAVE_SECRETOS` de origen: los secretos se vuelven a cifrar con la de la instalación nueva.
+
+Si además quieres copias automáticas, copia con regularidad la base, el almacén y la clave de cifrado. El volumen `trabajo` es caché y se reconstruye solo.
 
 ```sh
 docker compose exec -T postgres pg_dump -U kuestor -Fc kuestor > kuestor-$(date +%F).dump
 docker run --rm -v kuestor_rustfs:/data -v "$PWD":/copia alpine tar czf /copia/kuestor-almacen-$(date +%F).tgz -C /data .
 ```
 
-Guarda las copias y `KUESTOR_CLAVE_SECRETOS` en otro sitio. La base registra la huella SHA-256 de cada original del almacén, así que una copia restaurada se puede comprobar.
+Guarda esas copias y `KUESTOR_CLAVE_SECRETOS` en otro sitio. La base registra la huella SHA-256 de cada original del almacén, así que una copia restaurada se puede comprobar.
 
 ## Construir la imagen desde el código
 
