@@ -12,23 +12,27 @@ import (
 
 // Abrir reserva la carpeta hasta el cierre del fichero y carga la clave de los secretos de esta instalación.
 func Abrir(ruta, panel string, cifrar bool) (config.Config, *os.File, error) {
-	var cfg config.Config
-	if !filepath.IsAbs(ruta) || !filepath.IsAbs(panel) {
-		return cfg, nil, errors.New("el escritorio necesita rutas absolutas para los datos y el panel")
+	if !filepath.IsAbs(panel) {
+		return config.Config{}, nil, errors.New("el escritorio necesita rutas absolutas para los datos y el panel")
 	}
 	if _, err := os.Stat(filepath.Join(panel, "index.html")); err != nil {
-		return cfg, nil, fmt.Errorf("abrir panel: %w", err)
+		return config.Config{}, nil, fmt.Errorf("abrir panel: %w", err)
 	}
-	if err := os.MkdirAll(ruta, 0o700); err != nil {
-		return cfg, nil, err
+	cfg, archivo, err := AbrirDatos(ruta, cifrar)
+	cfg.Panel = panel
+	return cfg, archivo, err
+}
+
+// AbrirDatos hace lo mismo que Abrir sin el panel, que es lo que necesitan las copias. Si la carpeta no tiene
+// instalación, la crea.
+func AbrirDatos(ruta string, cifrar bool) (config.Config, *os.File, error) {
+	var cfg config.Config
+	if !filepath.IsAbs(ruta) {
+		return cfg, nil, errors.New("el escritorio necesita rutas absolutas para los datos y el panel")
 	}
-	archivo, err := os.OpenFile(filepath.Join(ruta, "instancia.lock"), os.O_CREATE|os.O_RDWR, 0o600)
+	archivo, err := Reservar(ruta)
 	if err != nil {
 		return cfg, nil, err
-	}
-	if err := bloquear(archivo); err != nil {
-		archivo.Close()
-		return cfg, nil, fmt.Errorf("reservar la instancia local (comprueba si ya está abierta): %w", err)
 	}
 	base := filepath.Join(ruta, "kuestor.db")
 	if err := baseDeInstalacionUsada(base, filepath.Join(ruta, "objetos")); err != nil {
@@ -46,7 +50,33 @@ func Abrir(ruta, panel string, cifrar bool) (config.Config, *os.File, error) {
 		return cfg, nil, err
 	}
 	return config.Config{SQLite: base, ClaveSQLite: claveBD, ClaveSecretos: clave, ObjetosCarpeta: filepath.Join(ruta, "objetos"),
-		Trabajo: filepath.Join(ruta, "trabajo"), Panel: panel, Direccion: "127.0.0.1:0"}, archivo, nil
+		Trabajo: filepath.Join(ruta, "trabajo"), Direccion: "127.0.0.1:0"}, archivo, nil
+}
+
+// Reservar crea la carpeta si falta y la reserva para este proceso hasta que se cierre el fichero devuelto; falla si
+// otro proceso la tiene abierta.
+func Reservar(ruta string) (*os.File, error) {
+	if err := os.MkdirAll(ruta, 0o700); err != nil {
+		return nil, err
+	}
+	archivo, err := os.OpenFile(filepath.Join(ruta, "instancia.lock"), os.O_CREATE|os.O_RDWR, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	if err := bloquear(archivo); err != nil {
+		archivo.Close()
+		return nil, fmt.Errorf("reservar la instancia local (comprueba si ya está abierta): %w", err)
+	}
+	return archivo, nil
+}
+
+// Instalada dice si la carpeta tiene ya la base de una instalación.
+func Instalada(ruta string) (bool, error) {
+	_, err := os.Stat(filepath.Join(ruta, "kuestor.db"))
+	if errors.Is(err, os.ErrNotExist) {
+		return false, nil
+	}
+	return err == nil, err
 }
 
 func baseDeInstalacionUsada(base, objetos string) error {

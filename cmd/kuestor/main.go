@@ -26,6 +26,7 @@ Producto (PostgreSQL y almacén de objetos; configuración por variables KUESTOR
   usuarios    crear o cambiar la contraseña de un usuario («kuestor usuarios» lista sus órdenes)
   obligados   dar de alta un obligado sin archivo previo o listar los que hay («kuestor obligados» lista sus órdenes)
   ficheros    subir un fichero a la instancia de un obligado (-obligado, -destino)
+  copia       copia de seguridad cifrada de toda la instalación, portable entre servidor y escritorio («kuestor copia» lista sus órdenes)
 
 Sobre un árbol de ficheros (-raiz):
   servir-raiz panel y archivos registrados en http://127.0.0.1 sin base de datos (-puerto, -raiz)
@@ -58,6 +59,8 @@ func main() {
 		obligadosCommand(os.Args[2:])
 	case "ficheros":
 		ficherosCommand(os.Args[2:])
+	case "copia":
+		copiaCommand(os.Args[2:])
 	case "verificar":
 		verify(os.Args[2:])
 	case "estructurar":

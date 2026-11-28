@@ -26,6 +26,7 @@ import (
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/migracion"
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/objetos"
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/web"
+	"github.com/Zetesis-Labs/kuestor/internal/version"
 )
 
 type plataforma struct {
@@ -44,6 +45,14 @@ func abrirPlataforma(ctx context.Context) *plataforma {
 }
 
 func abrirConfigurada(ctx context.Context, cfg config.Config) *plataforma {
+	p, err := abrirConError(ctx, cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return p
+}
+
+func abrirConError(ctx context.Context, cfg config.Config) (*plataforma, error) {
 	if len(cfg.Anteriores) > 0 {
 		log.Printf("configuración con el prefijo anterior (%s): renombra esas variables a KUESTOR_*; cubo del almacén: %s", strings.Join(cfg.Anteriores, ", "), cfg.S3Cubo)
 	}
@@ -55,17 +64,20 @@ func abrirConfigurada(ctx context.Context, cfg config.Config) *plataforma {
 		base, err = bd.Abrir(ctx, cfg.BDURL)
 	}
 	if err != nil {
-		log.Fatalf("base de datos: %v", err)
+		return nil, fmt.Errorf("base de datos: %w", err)
 	}
 	if err := base.Migrar(ctx); err != nil {
-		log.Fatalf("migraciones: %v", err)
+		base.Cerrar()
+		return nil, fmt.Errorf("migraciones: %w", err)
 	}
 	almacen, err := abrirAlmacen(ctx, cfg)
 	if err != nil {
-		log.Fatalf("almacén de objetos: %v", err)
+		base.Cerrar()
+		return nil, fmt.Errorf("almacén de objetos: %w", err)
 	}
 	if err := almacen.AsegurarCubo(ctx); err != nil {
-		log.Fatalf("almacén %s: %v", almacen.Cubo(), err)
+		base.Cerrar()
+		return nil, fmt.Errorf("almacén %s: %w", almacen.Cubo(), err)
 	}
 	servicio := &acceso.Servicio{BD: base, CookieSegura: cfg.CookieSegura}
 	if cfg.OIDCEmisor != "" {
@@ -78,7 +90,7 @@ func abrirConfigurada(ctx context.Context, cfg config.Config) *plataforma {
 	}
 	return &plataforma{config: cfg, bd: base,
 		instancia: &instancia.Servicio{BD: base, Objetos: almacen, ClaveSecretos: cfg.ClaveSecretos},
-		acceso:    servicio}
+		acceso:    servicio}, nil
 }
 
 func abrirAlmacen(ctx context.Context, cfg config.Config) (objetos.Almacen, error) {
@@ -136,7 +148,7 @@ func servirProducto(args []string) {
 		log.Printf("acceso por MCP en /mcp para tokens de %s con audiencia %s", p.acceso.Portador.Emisor, p.acceso.Portador.Audiencia)
 	}
 	servidor := &web.Servidor{Acceso: p.acceso, Instancia: p.instancia, Trabajo: p.config.Trabajo, Panel: p.config.Panel,
-		URLPublica: p.config.URLPublica}
+		URLPublica: p.config.URLPublica, Escritorio: *local, Version: version.Kuestor}
 	escucha, err := net.Listen("tcp", p.config.Direccion)
 	if err != nil {
 		log.Fatal(err)
