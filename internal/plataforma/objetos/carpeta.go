@@ -61,7 +61,7 @@ func (a *almacenCarpeta) Comprobar(ctx context.Context) error {
 }
 
 func (a *almacenCarpeta) Guardar(ctx context.Context, clave string, lector io.Reader, bytes int64, _ string) error {
-	if err := validarClave(clave); err != nil {
+	if err := ValidarClave(clave); err != nil {
 		return err
 	}
 	if bytes < -1 {
@@ -111,7 +111,7 @@ func (a *almacenCarpeta) Guardar(ctx context.Context, clave string, lector io.Re
 }
 
 func (a *almacenCarpeta) Abrir(ctx context.Context, clave string) (io.ReadCloser, error) {
-	if err := validarClave(clave); err != nil {
+	if err := ValidarClave(clave); err != nil {
 		return nil, err
 	}
 	if err := ctx.Err(); err != nil {
@@ -142,7 +142,7 @@ func (a *almacenCarpeta) Abrir(ctx context.Context, clave string) (io.ReadCloser
 }
 
 func (a *almacenCarpeta) Existe(ctx context.Context, clave string) (bool, error) {
-	if err := validarClave(clave); err != nil {
+	if err := ValidarClave(clave); err != nil {
 		return false, err
 	}
 	if err := ctx.Err(); err != nil {
@@ -163,7 +163,8 @@ func (a *almacenCarpeta) Existe(ctx context.Context, clave string) (bool, error)
 	return info.Mode().IsRegular(), nil
 }
 
-func validarClave(clave string) error {
+// ValidarClave rechaza una clave que pueda salir de la carpeta del almacén o no tenga un nombre portable.
+func ValidarClave(clave string) error {
 	if clave == "" || strings.HasPrefix(clave, "/") || strings.ContainsAny(clave, "\\:\x00") || path.Clean(clave) != clave {
 		return fmt.Errorf("objetos: clave inválida %q", clave)
 	}

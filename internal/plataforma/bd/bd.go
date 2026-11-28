@@ -15,6 +15,7 @@ import (
 	pg "github.com/Zetesis-Labs/kuestor/internal/plataforma/bd/consultas_pg"
 	sqlite "github.com/Zetesis-Labs/kuestor/internal/plataforma/bd/consultas_sqlite"
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
@@ -113,6 +114,23 @@ func (b *BD) Ping(ctx context.Context) error {
 		return b.conexionSQLite.PingContext(ctx)
 	}
 	return b.Pool.Ping(ctx)
+}
+
+// EnLectura ejecuta fn sobre una foto fija de la base: todo lo que lee pertenece al mismo instante aunque otro
+// proceso escriba mientras tanto.
+func (b *BD) EnLectura(ctx context.Context, fn func(consultas.Queries) error) error {
+	if b.sqlite != nil {
+		return b.EnTransaccion(ctx, fn)
+	}
+	tx, err := b.Pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return fmt.Errorf("iniciar la lectura: %w", err)
+	}
+	defer tx.Rollback(ctx)
+	if err := fn(pg.New(tx)); err != nil {
+		return err
+	}
+	return tx.Commit(ctx)
 }
 
 // EnTransaccion ejecuta fn dentro de una transacción y la confirma si no devuelve error.

@@ -39,15 +39,24 @@ type Querier interface {
 	InsertarRegla(ctx context.Context, arg InsertarReglaParams) error
 	InsertarTratamiento(ctx context.Context, arg InsertarTratamientoParams) error
 	ListarConfirmaciones(ctx context.Context, obligadoID uuid.UUID) ([]Confirmacion, error)
+	ListarIdentidades(ctx context.Context) ([]Identidad, error)
 	ListarObligados(ctx context.Context) ([]Obligado, error)
+	ListarPertenencias(ctx context.Context) ([]Pertenencium, error)
 	ListarReglas(ctx context.Context, obligadoID uuid.UUID) ([]ReglaRecurrente, error)
 	ListarTratamientos(ctx context.Context, obligadoID uuid.UUID) ([]Tratamiento, error)
 	ListarUsuarios(ctx context.Context) ([]Usuario, error)
 	ObligadoPorID(ctx context.Context, id uuid.UUID) (Obligado, error)
 	ObligadoPorNIF(ctx context.Context, arg ObligadoPorNIFParams) (Obligado, error)
 	ObligadosDeUsuario(ctx context.Context, usuarioID uuid.UUID) ([]ObligadosDeUsuarioRow, error)
+	RestaurarFichero(ctx context.Context, arg RestaurarFicheroParams) error
+	RestaurarIdentidad(ctx context.Context, arg RestaurarIdentidadParams) error
+	RestaurarObligado(ctx context.Context, arg RestaurarObligadoParams) error
+	RestaurarPertenencia(ctx context.Context, arg RestaurarPertenenciaParams) error
+	RestaurarSecreto(ctx context.Context, arg RestaurarSecretoParams) error
+	RestaurarUsuario(ctx context.Context, arg RestaurarUsuarioParams) error
 	RolEnObligado(ctx context.Context, arg RolEnObligadoParams) (string, error)
 	SecretoPorClase(ctx context.Context, arg SecretoPorClaseParams) (Secreto, error)
+	SecretosDeObligado(ctx context.Context, obligadoID uuid.UUID) ([]Secreto, error)
 	SesionPorID(ctx context.Context, id string) (Sesion, error)
 	TocarSesion(ctx context.Context, id string) error
 	UsuarioPorCorreo(ctx context.Context, correo string) (Usuario, error)
