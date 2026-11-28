@@ -13,6 +13,8 @@ use sha2::{Digest, Sha256};
 use tauri::{AppHandle, Manager, Url};
 use tauri_plugin_shell::ShellExt;
 
+use crate::registro;
+
 pub const RUTA_INICIO: &str = "/acceso/oidc/entrar";
 pub const RUTA_ABRIR: &str = "/acceso/oidc/escritorio/abrir";
 const TIEMPO_MAXIMO: Duration = Duration::from_secs(300);
@@ -28,10 +30,11 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
     let actual = intento.fetch_add(1, Ordering::AcqRel) + 1;
     let listener = match TcpListener::bind(("127.0.0.1", 0)) {
         Ok(listener) => listener,
-        Err(_) => {
-            mostrar_error(
+        Err(error) => {
+            fallar(
                 &app,
                 &origen,
+                &format!("no se pudo abrir el retorno local: {error}"),
                 "No se pudo abrir el retorno local. Inténtalo de nuevo.",
             );
             return;
@@ -39,10 +42,11 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
     };
     let puerto = match listener.local_addr() {
         Ok(direccion) => direccion.port(),
-        Err(_) => {
-            mostrar_error(
+        Err(error) => {
+            fallar(
                 &app,
                 &origen,
+                &format!("no se pudo leer el puerto del retorno local: {error}"),
                 "No se pudo preparar el retorno local. Inténtalo de nuevo.",
             );
             return;
@@ -50,10 +54,11 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
     };
     let (estado, verificador) = match (token(), token()) {
         (Ok(estado), Ok(verificador)) => (estado, verificador),
-        _ => {
-            mostrar_error(
+        (Err(error), _) | (_, Err(error)) => {
+            fallar(
                 &app,
                 &origen,
+                &format!("no se pudieron generar los valores aleatorios: {error}"),
                 "No se pudo preparar la entrada segura. Inténtalo de nuevo.",
             );
             return;
@@ -62,7 +67,15 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
     let reto = URL_SAFE_NO_PAD.encode(Sha256::digest(verificador.as_bytes()));
     let mut url = match Url::parse(&format!("{origen}/acceso/oidc/escritorio")) {
         Ok(url) => url,
-        Err(_) => return,
+        Err(error) => {
+            fallar(
+                &app,
+                &origen,
+                &format!("dirección de entrada inválida: {error}"),
+                "No se pudo preparar la entrada segura. Inténtalo de nuevo.",
+            );
+            return;
+        }
     };
     url.query_pairs_mut()
         .append_pair("puerto", &puerto.to_string())
@@ -73,27 +86,34 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
             return;
         }
         #[allow(deprecated)]
-        if app.shell().open(url.to_string(), None).is_err() {
-            mostrar_error(
+        if let Err(error) = app.shell().open(url.to_string(), None) {
+            fallar(
                 &app,
                 &origen,
+                &format!("no se pudo abrir el navegador del sistema: {error}"),
                 "No se pudo abrir el navegador del sistema. Inténtalo de nuevo.",
             );
             return;
         }
-        if listener.set_nonblocking(true).is_err() {
-            mostrar_error(
+        if let Err(error) = listener.set_nonblocking(true) {
+            fallar(
                 &app,
                 &origen,
+                &format!("no se pudo escuchar el retorno local: {error}"),
                 "No se pudo escuchar el retorno local. Inténtalo de nuevo.",
             );
             return;
         }
         let limite = Instant::now() + TIEMPO_MAXIMO;
+        let mut rechazo_anotado = false;
         while Instant::now() < limite && intento.load(Ordering::Acquire) == actual {
             match listener.accept() {
                 Ok((mut conexion, _)) => {
                     let resultado = atender(&mut conexion, puerto, &estado);
+                    if resultado.is_none() && !rechazo_anotado {
+                        rechazo_anotado = true;
+                        registro::anotar(&app, &format!("entrada OIDC con {origen}: el retorno local recibió una petición que no es la vuelta de esta entrada; se sigue esperando"));
+                    }
                     if let Some(resultado) = resultado {
                         drop(listener);
                         if intento.load(Ordering::Acquire) != actual {
@@ -103,9 +123,12 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
                             Retorno::Codigo(codigo) => {
                                 canjear(&app, &origen, &codigo, &verificador)
                             }
-                            Retorno::Error(clase) => {
-                                mostrar_error(&app, &origen, mensaje_error(clase))
-                            }
+                            Retorno::Error(clase) => fallar(
+                                &app,
+                                &origen,
+                                &format!("el servidor rechazó la entrada ({clase})"),
+                                mensaje_error(clase),
+                            ),
                         }
                         return;
                     }
@@ -113,10 +136,11 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
                 Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
                     std::thread::sleep(Duration::from_millis(40));
                 }
-                Err(_) => {
-                    mostrar_error(
+                Err(error) => {
+                    fallar(
                         &app,
                         &origen,
+                        &format!("el retorno local dejó de estar disponible: {error}"),
                         "El retorno local dejó de estar disponible. Inténtalo de nuevo.",
                     );
                     return;
@@ -124,7 +148,7 @@ pub fn iniciar(app: AppHandle, origen: String, intento: Arc<AtomicU64>) {
             }
         }
         if intento.load(Ordering::Acquire) == actual {
-            mostrar_error(&app, &origen, "La entrada caducó. Inténtalo de nuevo o usa tu contraseña. Si el navegador mostró una página no encontrada, actualiza el servidor.");
+            fallar(&app, &origen, &format!("sin retorno en {} segundos", TIEMPO_MAXIMO.as_secs()), "La entrada caducó. Inténtalo de nuevo o usa tu contraseña. Si el navegador mostró una página no encontrada, actualiza el servidor.");
         }
     });
 }
@@ -262,6 +286,12 @@ fn ventana_del_origen(app: &AppHandle, origen: &str) -> Option<tauri::WebviewWin
 
 fn actuar_en_ventana(app: &AppHandle, origen: &str, accion: &str, datos: serde_json::Value) {
     let Some(ventana) = ventana_del_origen(app, origen) else {
+        registro::anotar(
+            app,
+            &format!(
+                "entrada OIDC con {origen}: ya no hay ventana de ese servidor para «{accion}»"
+            ),
+        );
         return;
     };
     let argumentos = serde_json::json!([origen, accion, datos]);
@@ -273,7 +303,12 @@ fn actuar_en_ventana(app: &AppHandle, origen: &str, accion: &str, datos: serde_j
     if accion != "comprobar" {
         let _ = ventana.set_focus();
     }
-    let _ = ventana.eval(script);
+    if let Err(error) = ventana.eval(script) {
+        registro::anotar(
+            app,
+            &format!("entrada OIDC con {origen}: la ventana no ejecutó «{accion}»: {error}"),
+        );
+    }
 }
 
 pub fn comprobar(app: AppHandle, origen: String) {
@@ -282,7 +317,8 @@ pub fn comprobar(app: AppHandle, origen: String) {
     });
 }
 
-fn mostrar_error(app: &AppHandle, origen: &str, mensaje: &str) {
+fn fallar(app: &AppHandle, origen: &str, detalle: &str, mensaje: &str) {
+    registro::anotar(app, &format!("entrada OIDC con {origen}: {detalle}"));
     actuar_en_ventana(app, origen, "error", serde_json::json!(mensaje));
 }
 
