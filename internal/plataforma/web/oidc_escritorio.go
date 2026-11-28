@@ -27,7 +27,7 @@ func (s *Servidor) entrarEscritorio(w http.ResponseWriter, r *http.Request) {
 	}
 	destino, cookie, err := s.Acceso.EmpezarEscritorio(r.Context(), puerto, q.Get("estado"), q.Get("reto"))
 	if err != nil {
-		s.log().Printf("acceso escritorio: inicio rechazado (%s)", codigoEntrada(err))
+		s.log().Printf("acceso escritorio: inicio rechazado (%s): %v", codigoEntrada(err), err)
 		destino = "http://127.0.0.1:" + strconv.Itoa(puerto) + "/vuelta?" + url.Values{"estado": {q.Get("estado")}, "error": {codigoEntrada(err)}}.Encode()
 	} else {
 		http.SetCookie(w, cookie)
@@ -40,7 +40,7 @@ func (s *Servidor) vueltaEscritorio(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	destino, borrar, err := s.Acceso.TerminarEscritorio(r.Context(), r)
 	if err != nil {
-		s.log().Printf("acceso escritorio: vuelta rechazada (%s)", codigoEntrada(err))
+		s.log().Printf("acceso escritorio: vuelta rechazada (%s): %v", codigoEntrada(err), err)
 	}
 	http.SetCookie(w, borrar)
 	if destino == "" {
@@ -88,7 +88,7 @@ func (s *Servidor) canjearEscritorio(w http.ResponseWriter, r *http.Request) {
 	cookie, err := s.Acceso.CanjearEscritorio(r.Context(), entrada.Codigo, entrada.Verificador)
 	if err != nil {
 		if !errors.Is(err, acceso.ErrEntradaEscritorioInvalida) {
-			s.log().Print("acceso escritorio: fallo interno al abrir la sesión")
+			s.log().Printf("acceso escritorio: fallo interno al abrir la sesión: %v", err)
 			texto(w, http.StatusInternalServerError, "No se pudo abrir la sesión")
 			return
 		}

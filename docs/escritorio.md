@@ -6,7 +6,7 @@ La cáscara Tauri de `escritorio/` abre el panel de Kuestor en Windows y macOS. 
 
 Al pulsar «Entrar con» en la ventana remota, Kuestor abre el proveedor de identidad en el navegador habitual del equipo. Allí se utiliza la YubiKey. Al terminar, la ventana de Kuestor recupera el foco y muestra el panel. Se puede cerrar la pestaña del navegador.
 
-La instalación remota debe admitir la entrada de escritorio. La dirección de retorno registrada en Keycloak sigue siendo `https://<servidor>/acceso/oidc/vuelta`. Tras verificar la identidad, el servidor devuelve al equipo un código breve de un solo uso. Solo la ventana que inició el acceso dispone del verificador necesario para canjearlo por su sesión. La ventana de escritorio escucha durante la identificación en un puerto temporal de `127.0.0.1`.
+La instalación remota debe admitir la entrada de escritorio. La dirección de retorno registrada en Keycloak sigue siendo `https://<servidor>/acceso/oidc/vuelta`. Tras verificar la identidad, el servidor devuelve al equipo un código breve de un solo uso. Solo la ventana que inició el acceso dispone del verificador necesario para canjearlo por su sesión. La ventana de escritorio escucha durante la identificación en un puerto temporal de `127.0.0.1`. Mientras dura la identificación, el puerto, el estado y el reto de la ventana viajan en la cookie del navegador, firmados por el servidor y con su caducidad: un intento que no termina no ocupa nada en el servidor, así que nadie puede agotar la entrada de los demás. El servidor solo guarda en memoria, durante un minuto, los códigos de quien ya se identificó. La firma usa una clave del proceso: al reiniciar el servidor, una identificación a medias hay que empezarla de nuevo.
 
 ## Contrato con `kuestor servir`
 
