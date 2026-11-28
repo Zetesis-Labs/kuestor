@@ -1,6 +1,6 @@
 [package]
 name = "kuestor-escritorio"
-version = "0.8.0"
+version = "0.9.0"
 description = "Ventana de Kuestor para Windows y macOS"
 edition = "2021"
 

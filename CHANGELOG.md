@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.8.0...v0.9.0) (2026-11-28)
+
+
+### Features
+
+* **escritorio:** icono de Kuestor, la hoja de roble como pluma sobre marfil ([202eebf](https://github.com/Zetesis-Labs/kuestor/commit/202eebfc9b10b5a06345610f20e839e9d59aae72))
+* **panel:** identidad visual de Kuestor ([05cecb5](https://github.com/Zetesis-Labs/kuestor/commit/05cecb51ffef461988382d432ef4826827e6e95a))
+
+
+### Bug Fixes
+
+* **escritorio:** el icono de la aplicación entra en el repositorio ([f82664d](https://github.com/Zetesis-Labs/kuestor/commit/f82664dea75c989a65a60a2e08a93a36f1c16f7e))
+* **escritorio:** el paquete declara sus iconos y Windows encuentra el .ico ([1f4e130](https://github.com/Zetesis-Labs/kuestor/commit/1f4e13032629e26b540d7adddf34a3e9acb3a300))
+
 ## [0.8.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.7.1...v0.8.0) (2026-11-28)
 
 
