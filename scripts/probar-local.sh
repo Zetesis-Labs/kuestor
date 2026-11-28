@@ -59,4 +59,5 @@ go build -o "$registro/kuestor" ./cmd/kuestor
  pnpm lint > "$registro/lint.log" 2>&1 || { cat "$registro/lint.log"; exit 1; }
  pnpm build > "$registro/build.log" 2>&1 || { cat "$registro/build.log"; exit 1; }
 )
+python3 scripts/avisos-terceros.py comprobar go panel
 echo 'PASS suite local: Go, PostgreSQL/S3, modelos, lint y compilación; no se ha llamado al LROE'
