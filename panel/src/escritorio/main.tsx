@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import "@/index.css"
+import { Copias } from "./copias"
 import "./selector.css"
 
 function Selector() {
@@ -13,6 +14,7 @@ function Selector() {
   const [error, setError] = useState("")
   const [primeraInstalacion, setPrimeraInstalacion] = useState<boolean | null>(null)
   const [cifrarBase, setCifrarBase] = useState(false)
+  const [copiando, setCopiando] = useState(false)
 
   function comprobarInstalacion() {
     void invoke<boolean>("primera_instalacion")
@@ -30,7 +32,7 @@ function Selector() {
   }, [])
 
   async function abrir() {
-    if (ocupado || (modo === "local" && primeraInstalacion === null)) return
+    if (ocupado || copiando || (modo === "local" && primeraInstalacion === null)) return
     setOcupado(true)
     setError("")
     try {
@@ -71,10 +73,19 @@ function Selector() {
         </label>
       )}
       {error && <p className="error" role="alert">{error}{modo === "local" && primeraInstalacion === null && <button className="reintentar" type="button" onClick={reintentarComprobacion}>Reintentar comprobación</button>}</p>}
-      <Button className="continuar" type="button" onClick={abrir} disabled={ocupado || (modo === "local" && primeraInstalacion === null) || (modo === "remoto" && !direccion.trim())}>
+      <Button className="continuar" type="button" onClick={abrir} disabled={ocupado || copiando || (modo === "local" && primeraInstalacion === null) || (modo === "remoto" && !direccion.trim())}>
         {ocupado ? "Abriendo…" : "Abrir Kuestor"}
       </Button>
       <p className="pie">Una instancia local se detiene al cerrar la ventana.</p>
+      {modo === "local" && primeraInstalacion !== null && (
+        <Copias
+          ocupado={ocupado}
+          alCambiar={(trabajando) => {
+            setCopiando(trabajando)
+            if (!trabajando) comprobarInstalacion()
+          }}
+        />
+      )}
     </main>
   )
 }

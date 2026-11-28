@@ -19,11 +19,13 @@ use tauri::{
 };
 use tauri_plugin_shell::ShellExt;
 
+mod copias;
 mod oidc;
 mod registro;
 
 struct Estado {
     iniciando: AtomicBool,
+    copiando: AtomicBool,
     cerrando: AtomicBool,
     hijo: Mutex<Option<Child>>,
     oidc_intento: Arc<std::sync::atomic::AtomicU64>,
@@ -40,6 +42,9 @@ async fn iniciar_local(
         return Err("El cifrado solo se elige al crear la instalación.".into());
     }
     let estado = app.state::<Estado>();
+    if estado.copiando.load(Ordering::Acquire) {
+        return Err("Espera a que termine la copia.".into());
+    }
     if estado.iniciando.swap(true, Ordering::AcqRel) {
         return Err("La instancia local ya se está abriendo.".into());
     }
@@ -358,7 +363,16 @@ fn cerrar(app: AppHandle) {
             .lock()
             .unwrap_or_else(|envenenado| envenenado.into_inner())
             .take();
+        let local = hijo.is_some();
         let limpio = hijo.is_none_or(|hijo| detener_hijo(&app, hijo));
+        if local && limpio {
+            copias::automatica(&app);
+        } else if local {
+            copias::anotar_fallo(
+                &app,
+                "el servidor local no se detuvo bien y no se hizo la copia",
+            );
+        }
         app.exit(if limpio { 0 } else { 1 });
     });
 }
@@ -366,8 +380,10 @@ fn cerrar(app: AppHandle) {
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_dialog::init())
         .manage(Estado {
             iniciando: AtomicBool::new(false),
+            copiando: AtomicBool::new(false),
             cerrando: AtomicBool::new(false),
             hijo: Mutex::new(None),
             oidc_intento: Arc::new(std::sync::atomic::AtomicU64::new(0)),
@@ -375,7 +391,13 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             iniciar_local,
             abrir_remoto,
-            primera_instalacion
+            primera_instalacion,
+            copias::estado_copias,
+            copias::hacer_copia,
+            copias::configurar_copias,
+            copias::desactivar_copias,
+            copias::elegir_copia,
+            copias::restaurar_copia
         ])
         .on_window_event(|ventana, evento| {
             if ventana.label() == "contenido" {
