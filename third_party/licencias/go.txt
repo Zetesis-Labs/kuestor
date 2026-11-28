@@ -1,7 +1,9 @@
 Avisos de licencias de terceros: módulos Go de kuestor (servidor y escritorio)
 Generado por scripts/avisos-terceros.py a partir de lo que se distribuye; no se edita a mano.
 
-Paquetes (57):
+Paquetes (59):
+  filippo.io/age v1.3.2: BSD-3-Clause
+  filippo.io/hpke v0.4.0: BSD-3-Clause
   github.com/aws/aws-sdk-go-v2 v1.47.3: Apache-2.0
   github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.23: Apache-2.0
   github.com/aws/aws-sdk-go-v2/credentials v1.20.9: Apache-2.0
@@ -59,6 +61,70 @@ Paquetes (57):
   modernc.org/memory v1.12.1: BSD-3-Clause
   software.sslmate.com/src/go-pkcs12 v0.7.2: BSD-3-Clause
   turso.tech/database/tursogo v0.8.4: MIT
+
+==============================================================================
+filippo.io/age v1.3.2: LICENSE
+==============================================================================
+Copyright 2019 The age Authors
+Copyright 2019 Google LLC
+Copyright 2022 Filippo Valsorda
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of the age project nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+==============================================================================
+filippo.io/hpke v0.4.0: LICENSE
+==============================================================================
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
 github.com/aws/aws-sdk-go-v2 v1.47.3: LICENSE.txt
@@ -1871,33 +1937,7 @@ THE SOFTWARE.
 ==============================================================================
 golang.org/x/crypto v0.58.0: LICENSE
 ==============================================================================
-Copyright 2009 The Go Authors.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-   * Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-   * Redistributions in binary form must reproduce the above
-copyright notice, this list of conditions and the following disclaimer
-in the documentation and/or other materials provided with the
-distribution.
-   * Neither the name of Google LLC nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/crypto v0.58.0: PATENTS
@@ -1928,12 +1968,12 @@ shall terminate as of the date such litigation is filed.
 ==============================================================================
 golang.org/x/oauth2 v0.37.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/sync v0.24.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/sync v0.24.0: PATENTS
@@ -1943,7 +1983,7 @@ golang.org/x/sync v0.24.0: PATENTS
 ==============================================================================
 golang.org/x/sys v0.49.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/sys v0.49.0: PATENTS
@@ -1953,7 +1993,7 @@ golang.org/x/sys v0.49.0: PATENTS
 ==============================================================================
 golang.org/x/term v0.47.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/term v0.47.0: PATENTS
@@ -1963,7 +2003,7 @@ golang.org/x/term v0.47.0: PATENTS
 ==============================================================================
 golang.org/x/text v0.43.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/text v0.43.0: PATENTS
@@ -1973,7 +2013,7 @@ golang.org/x/text v0.43.0: PATENTS
 ==============================================================================
 golang.org/x/time v0.15.0: LICENSE
 ==============================================================================
-(Mismo texto que golang.org/x/crypto v0.58.0: LICENSE.)
+(Mismo texto que filippo.io/hpke v0.4.0: LICENSE.)
 
 ==============================================================================
 golang.org/x/time v0.15.0: PATENTS
