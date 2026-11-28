@@ -33,6 +33,7 @@ Las detalla [CLAUDE.md](CLAUDE.md), que sirve igual para personas y para agentes
 - Las migraciones solo añaden; el código generado por sqlc no se edita a mano.
 - Sin comentarios salvo los de paquete y los de funciones exportadas.
 - Una decisión difícil de deshacer se registra como ADR en `docs/adr/`.
+- Una dependencia nueva tiene que tener una licencia compatible con la GPLv3 (o con la MIT, si entra en `modelos/`). Al cambiar dependencias se regeneran los avisos de `third_party/licencias/` con `scripts/avisos-terceros.py`; si no, la suite falla ([third_party/licencias/README.md](third_party/licencias/README.md)).
 
 ## Commits y PR
 

@@ -21,7 +21,7 @@ env:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: La versión existe
         if: inputs.version != ''
@@ -30,6 +30,12 @@ jobs:
         run: |
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$VERSION no es vX.Y.Z"; exit 1; }
           gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REFERENCIA }}
+          persist-credentials: false
+      - name: Los avisos de los crates de la ventana están al día
+        run: python3 scripts/avisos-terceros.py comprobar rust
 
   instalador:
     needs: comprobar

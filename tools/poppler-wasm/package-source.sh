@@ -24,8 +24,8 @@ cp "$ROOT/third_party/licencias/poppler/COPYING" \
   kuestor-pdf-source/licencias/
 cp "$ROOT/third_party/licencias/freetype/LICENSE.TXT" \
   "$ROOT/third_party/licencias/freetype/GPLv2.TXT" kuestor-pdf-source/licencias/
-cp "$ROOT/third_party/licencias/github.com/tetratelabs/wazero/v1.12.0/LICENSE" \
-  kuestor-pdf-source/licencias/wazero-1.12.0-LICENSE
+cp "$ROOT/third_party/licencias/go.txt" kuestor-pdf-source/licencias/go.txt
+cp -R "$ROOT/third_party/licencias/wasi-libc" kuestor-pdf-source/licencias/wasi-libc
 cp "$ROOT/internal/lectorpdf/lectorpdf.go" \
   "$ROOT/internal/lectorpdf/lectorpdf_test.go" \
   "$ROOT/internal/lectorpdf/lectorpdf_native.go" \
