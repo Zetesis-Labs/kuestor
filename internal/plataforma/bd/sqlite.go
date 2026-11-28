@@ -3,6 +3,7 @@ package bd
 import (
 	"context"
 	"database/sql"
+	"database/sql/driver"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -56,10 +57,11 @@ func AbrirSQLite(ctx context.Context, ruta string, clave []byte) (*BD, error) {
 	if len(clave) == 32 {
 		dsn += "?experimental=encryption&encryption_cipher=aegis256&encryption_hexkey=" + hex.EncodeToString(clave)
 	}
-	db, err := sql.Open("turso", dsn)
+	conector, err := turso.NewConnector(dsn)
 	if err != nil {
 		return nil, fmt.Errorf("iniciar controlador SQLite: %v", sinClave(err, clave))
 	}
+	db := sql.OpenDB(conectorConClavesForaneas{conector})
 	db.SetMaxOpenConns(2)
 	db.SetMaxIdleConns(2)
 	conn, err := db.Conn(ctx)
@@ -72,10 +74,6 @@ func AbrirSQLite(ctx context.Context, ruta string, clave []byte) (*BD, error) {
 	if err := conn.QueryRowContext(ctx, "PRAGMA schema_version").Scan(&version); err != nil {
 		cerrar()
 		return nil, fmt.Errorf("leer SQLite: fichero o clave no válidos: %v", sinClave(err, clave))
-	}
-	if _, err := conn.ExecContext(ctx, "PRAGMA foreign_keys=ON"); err != nil {
-		cerrar()
-		return nil, fmt.Errorf("activar claves foráneas SQLite: %w", err)
 	}
 	var activas int
 	if err := conn.QueryRowContext(ctx, "PRAGMA foreign_keys").Scan(&activas); err != nil || activas != 1 {
@@ -106,6 +104,25 @@ func cargarTurso() (err error) {
 	}()
 	turso.InitLibrary(turso_libs.LoadTursoLibraryConfig{})
 	return nil
+}
+
+type conectorConClavesForaneas struct{ driver.Connector }
+
+func (c conectorConClavesForaneas) Connect(ctx context.Context) (driver.Conn, error) {
+	conn, err := c.Connector.Connect(ctx)
+	if err != nil {
+		return nil, err
+	}
+	ejecutor, ok := conn.(driver.ExecerContext)
+	if !ok {
+		_ = conn.Close()
+		return nil, fmt.Errorf("el controlador SQLite no ejecuta órdenes directas")
+	}
+	if _, err := ejecutor.ExecContext(ctx, "PRAGMA foreign_keys=ON", nil); err != nil {
+		_ = conn.Close()
+		return nil, fmt.Errorf("activar claves foráneas SQLite: %w", err)
+	}
+	return conn, nil
 }
 
 // EsConflictoUnico reconoce el conflicto que impide repetir una identidad de obligado.
