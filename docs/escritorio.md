@@ -1,6 +1,6 @@
 # Aplicación de escritorio
 
-La cáscara Tauri de `escritorio/` abre el panel de Kuestor en Windows y macOS. El selector ofrece una instancia **en este equipo** o la dirección HTTPS de una instalación existente. El modo remoto usa la base y el servidor de la instalación elegida. El modo local arranca el ejecutable Go empaquetado y abre su dirección `127.0.0.1`; cuando se cierra la ventana, se cierra su entrada estándar y se espera hasta 35 segundos para que termine con orden. Al crear una instalación local se puede elegir cifrar la base de datos; la clave queda en el llavero del sistema y los documentos se guardan aparte.
+La cáscara Tauri de `escritorio/` abre el panel de Kuestor en Windows y macOS. El selector ofrece una instancia **en este equipo** o la dirección HTTPS de una instalación existente. El modo remoto usa la base y el servidor de la instalación elegida. El modo local arranca el ejecutable Go empaquetado y abre su dirección `127.0.0.1`; cuando se cierra la ventana, se cierra su entrada estándar y se espera hasta 35 segundos para que termine con orden; después, si está activada, se hace la copia automática. Al crear una instalación local se puede elegir cifrar la base de datos; la clave queda en el llavero del sistema y los documentos se guardan aparte.
 
 ## Entrar en un servidor con una llave de seguridad
 
@@ -8,9 +8,16 @@ Al pulsar «Entrar con» en la ventana remota, Kuestor abre el proveedor de iden
 
 La instalación remota debe admitir la entrada de escritorio. La dirección de retorno registrada en Keycloak sigue siendo `https://<servidor>/acceso/oidc/vuelta`. Tras verificar la identidad, el servidor devuelve al equipo un código breve de un solo uso. Solo la ventana que inició el acceso dispone del verificador necesario para canjearlo por su sesión. La ventana de escritorio escucha durante la identificación en un puerto temporal de `127.0.0.1`. Mientras dura la identificación, el puerto, el estado y el reto de la ventana viajan en la cookie del navegador, firmados por el servidor y con su caducidad: un intento que no termina no ocupa nada en el servidor, así que nadie puede agotar la entrada de los demás. El servidor solo guarda en memoria, durante un minuto, los códigos de quien ya se identificó. La firma usa una clave del proceso: al reiniciar el servidor, una identificación a medias hay que empezarla de nuevo.
 
+## Copias de seguridad
+
+La primera pantalla ofrece, con la instancia cerrada, «Hacer copia ahora», «Copia automática» y «Restaurar una copia». La copia es la misma que la del servidor ([ADR 0022](adr/0022-copia-portable-entre-servidor-y-escritorio.md)): un fichero `.age` cifrado con una contraseña de al menos 10 caracteres, que lleva la base, los documentos y el certificado. Se restaura en otro equipo o en un servidor, y una copia del servidor se restaura aquí.
+
+- **Copia automática.** Se elige una carpeta, mejor en otro disco o en una carpeta sincronizada, y una contraseña, que queda en el llavero del sistema. Al cerrar la ventana, después de parar el servidor local, se hace una copia si todavía no hay ninguna de ese día (`kuestor-automatica-AAAAMMDD-HHMMSS.age`) y se borran las automáticas más antiguas para dejar cinco. Las copias hechas a mano no se tocan. Si falla, o si no pudo borrar las antiguas, el motivo queda en el registro de la ventana y la primera pantalla lo muestra la siguiente vez; también avisa cuando la última copia automática tiene más de una semana.
+- **Restaurar.** Se elige la copia, se escribe su contraseña y se decide si cifrar la base nueva. Si en el equipo ya hay una instalación, se aparta entera a una carpeta hermana `<carpeta de datos>.anterior-AAAAMMDD-HHMMSS` y la ventana dice dónde quedó; si la restauración falla, vuelve a su sitio. Se entra con el correo y la contraseña que se usaban donde se hizo la copia.
+
 ## Registro de la ventana
 
-La ventana anota en `kuestor.log`, dentro de la carpeta de registros de la aplicación (`~/Library/Logs/<identificador>/` en macOS, `%LOCALAPPDATA%\<identificador>\logs\` en Windows), lo que falla en la entrada con el proveedor y un apagado del servidor local que no termina bien. Nunca anota códigos, verificadores ni estados. Pasado 1 MB, el registro se aparta a `kuestor.log.1`.
+La ventana anota en `kuestor.log`, dentro de la carpeta de registros de la aplicación (`~/Library/Logs/<identificador>/` en macOS, `%LOCALAPPDATA%\<identificador>\logs\` en Windows), lo que falla en la entrada con el proveedor, un apagado del servidor local que no termina bien y el resultado de cada copia automática. Nunca anota códigos, verificadores ni estados. Pasado 1 MB, el registro se aparta a `kuestor.log.1`.
 
 ## Contrato con `kuestor servir`
 
@@ -19,6 +26,7 @@ La ventana anota en `kuestor.log`, dentro de la carpeta de registros de la aplic
 - La **primera línea** de stdout debe ser `http://127.0.0.1:<puerto>/` o la misma URL con `#alta-local=<token>`. Se rechaza cualquier otra dirección. El servidor debe haber enlazado el puerto antes de emitir la línea.
 - stderr y el resto de stdout se drenan para no bloquear el proceso. No se muestran al contenido web.
 - El servidor garantiza una única instancia local por carpeta mediante un bloqueo de fichero.
+- Las copias usan `kuestor copia <orden> -escritorio` con el mismo `KUESTOR_DATOS_ESCRITORIO`: `estado`, `crear -destino`, `configurar -carpeta | -desactivar`, `restaurar -origen [-cifrar-base]`, `automatica` y `anotar-fallo`, con la que la cáscara deja anotado el motivo cuando la copia automática no llega a terminar (no arranca, se pasa de 30 minutos o el servidor no se detuvo bien). La contraseña, o el motivo, llega en la primera línea de stdin y la respuesta es una línea JSON en stdout; si falla, `{"error": "…"}` y código 1. Los diálogos para elegir fichero o carpeta los abre la cáscara con `tauri-plugin-dialog`; el contenido web no recibe permisos de ficheros.
 
 ## Empaquetado
 

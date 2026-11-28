@@ -90,6 +90,8 @@ Archivo fiscal de una persona autónoma en Bizkaia. Distingue preparar declaraci
 
 **Derivado:** dato que el producto calcula a partir de originales y decisiones del titular y puede regenerar en cualquier momento. _Evitar_: tratarlo como fuente.
 
+**Copia de seguridad:** fichero cifrado con una contraseña que lleva una instancia entera (originales, decisiones del titular, derivados, usuarios y secretos) y se restaura en cualquier instalación vacía del producto, con servidor o de escritorio. No lleva sesiones. _Evitar_: exportación, que es lo que se baja de la sede del LROE.
+
 **Posible intracomunitaria:** gasto con factura cuyo país o identificador del proveedor invita a revisar su tratamiento, pero que no consta como adquisición intracomunitaria en el libro. El indicio no acredita el origen del transporte, el establecimiento prestador ni una obligación de declarar. No se suma al 349 hasta resolver su calificación.
 
 **Retención practicada:** hecho de pago en el que el obligado, como retenedor, descuenta una cantidad a cuenta del IRPF del perceptor y la ingresa en Hacienda. Se registra con perceptor, clave y subclave, fecha e importe satisfechos, retención o ingreso a cuenta y fuente. Nace al satisfacer la renta, no al recibir la factura. Es lo que declaran el 110 por trimestre y el 190 por ejercicio. _Evitar_: retención soportada, que es la que sufre el obligado en sus propias facturas emitidas.
