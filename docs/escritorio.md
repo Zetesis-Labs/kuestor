@@ -8,10 +8,14 @@ Al pulsar «Entrar con» en la ventana remota, Kuestor abre el proveedor de iden
 
 La instalación remota debe admitir la entrada de escritorio. La dirección de retorno registrada en Keycloak sigue siendo `https://<servidor>/acceso/oidc/vuelta`. Tras verificar la identidad, el servidor devuelve al equipo un código breve de un solo uso. Solo la ventana que inició el acceso dispone del verificador necesario para canjearlo por su sesión. La ventana de escritorio escucha durante la identificación en un puerto temporal de `127.0.0.1`. Mientras dura la identificación, el puerto, el estado y el reto de la ventana viajan en la cookie del navegador, firmados por el servidor y con su caducidad: un intento que no termina no ocupa nada en el servidor, así que nadie puede agotar la entrada de los demás. El servidor solo guarda en memoria, durante un minuto, los códigos de quien ya se identificó. La firma usa una clave del proceso: al reiniciar el servidor, una identificación a medias hay que empezarla de nuevo.
 
+## Registro de la ventana
+
+La ventana anota en `kuestor.log`, dentro de la carpeta de registros de la aplicación (`~/Library/Logs/<identificador>/` en macOS, `%LOCALAPPDATA%\<identificador>\logs\` en Windows), lo que falla en la entrada con el proveedor y un apagado del servidor local que no termina bien. Nunca anota códigos, verificadores ni estados. Pasado 1 MB, el registro se aparta a `kuestor.log.1`.
+
 ## Contrato con `kuestor servir`
 
 - La cáscara ejecuta `kuestor servir -escritorio` y añade `-cifrar-base` solo si se eligió al crear una instancia nueva. `KUESTOR_DATOS_ESCRITORIO` apunta a la carpeta de datos de la aplicación y `KUESTOR_PANEL` al recurso `panel/` del paquete. Pasa asimismo las rutas de las tres plantillas oficiales mediante `KUESTOR_PLANTILLA_349`, `KUESTOR_PLANTILLA_IVA_303` y `KUESTOR_PLANTILLA_IVA_390`.
-- Mantiene abierto stdin durante la sesión. EOF inicia el apagado ordenado; solo tras 35 segundos sin salida se termina el proceso.
+- Mantiene abierto stdin durante la sesión. EOF inicia el apagado ordenado; solo tras 35 segundos sin salida se termina el proceso. El servidor sale con código 1 si no termina a tiempo las peticiones en curso o el cierre del árbol de trabajo; la ventana anota en su registro cualquier salida que no sea 0, o el cierre a la fuerza, y entonces sale ella también con código 1.
 - La **primera línea** de stdout debe ser `http://127.0.0.1:<puerto>/` o la misma URL con `#alta-local=<token>`. Se rechaza cualquier otra dirección. El servidor debe haber enlazado el puerto antes de emitir la línea.
 - stderr y el resto de stdout se drenan para no bloquear el proceso. No se muestran al contenido web.
 - El servidor garantiza una única instancia local por carpeta mediante un bloqueo de fichero.

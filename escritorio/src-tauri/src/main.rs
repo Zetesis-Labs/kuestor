@@ -1,4 +1,7 @@
-#![cfg_attr(all(not(debug_assertions), target_os = "windows"), windows_subsystem = "windows")]
+#![cfg_attr(
+    all(not(debug_assertions), target_os = "windows"),
+    windows_subsystem = "windows"
+)]
 
 use std::{
     io::{BufRead, BufReader},
@@ -17,6 +20,7 @@ use tauri::{
 use tauri_plugin_shell::ShellExt;
 
 mod oidc;
+mod registro;
 
 struct Estado {
     iniciando: AtomicBool,
@@ -132,14 +136,14 @@ fn iniciar_local_bloqueante(app: &AppHandle, cifrar_base: bool) -> Result<(), St
     let direccion = match recibir.recv_timeout(Duration::from_secs(30)) {
         Ok(Ok(linea)) => linea,
         Ok(Err(error)) => {
-            detener_hijo(hijo);
+            detener_hijo(app, hijo);
             return Err(format!(
                 "No se pudo leer la dirección local: {error}. {}",
                 ultimo_diagnostico(&diagnostico)
             ));
         }
         Err(_) => {
-            detener_hijo(hijo);
+            detener_hijo(app, hijo);
             return Err(format!(
                 "Kuestor no comunicó su dirección local en 30 segundos. {}",
                 ultimo_diagnostico(&diagnostico)
@@ -149,7 +153,7 @@ fn iniciar_local_bloqueante(app: &AppHandle, cifrar_base: bool) -> Result<(), St
     let url = match url_local(direccion.trim()) {
         Ok(url) => url,
         Err(error) => {
-            detener_hijo(hijo);
+            detener_hijo(app, hijo);
             return Err(format!("{error} {}", ultimo_diagnostico(&diagnostico)));
         }
     };
@@ -166,7 +170,7 @@ fn iniciar_local_bloqueante(app: &AppHandle, cifrar_base: bool) -> Result<(), St
             .map_err(|e| e.to_string())?
             .take();
         if let Some(hijo) = hijo {
-            detener_hijo(hijo);
+            detener_hijo(app, hijo);
         }
         return Err(error);
     }
@@ -248,9 +252,13 @@ fn es_primera_instalacion(app: &AppHandle) -> Result<bool, String> {
         .path()
         .app_data_dir()
         .map_err(|e| format!("No se encontró la carpeta de datos: {e}"))?;
-    let existe_base = datos.join("kuestor.db").try_exists()
+    let existe_base = datos
+        .join("kuestor.db")
+        .try_exists()
         .map_err(|e| format!("No se pudo comprobar la base local: {e}"))?;
-    let existe_llavero = datos.join("llavero.id").try_exists()
+    let existe_llavero = datos
+        .join("llavero.id")
+        .try_exists()
         .map_err(|e| format!("No se pudo comprobar el llavero local: {e}"))?;
     Ok(!existe_base && !existe_llavero)
 }
@@ -293,20 +301,47 @@ fn crear_ventana(app: &AppHandle, url: Url, origen_remoto: Option<String>) -> Re
     Ok(())
 }
 
-fn detener_hijo(mut hijo: Child) {
+const PLAZO_APAGADO: Duration = Duration::from_secs(35);
+
+fn detener_hijo(app: &AppHandle, hijo: Child) -> bool {
+    match esperar_hijo(hijo, PLAZO_APAGADO) {
+        Ok(()) => true,
+        Err(error) => {
+            registro::anotar(app, &format!("apagado del servidor local: {error}"));
+            false
+        }
+    }
+}
+
+fn esperar_hijo(mut hijo: Child, plazo: Duration) -> Result<(), String> {
     drop(hijo.stdin.take());
-    let limite = Instant::now() + Duration::from_secs(35);
+    let limite = Instant::now() + plazo;
     loop {
         match hijo.try_wait() {
-            Ok(Some(_)) => return,
-            Err(_) => return,
+            Ok(Some(estado)) if estado.success() => return Ok(()),
+            Ok(Some(estado)) => return Err(format!("terminó con {estado}")),
+            Err(error) => {
+                return Err(format!(
+                    "no se pudo saber si terminó ({error}) y {}",
+                    detener_a_la_fuerza(&mut hijo)
+                ));
+            }
             Ok(None) if Instant::now() >= limite => {
-                let _ = hijo.kill();
-                let _ = hijo.wait();
-                return;
+                return Err(format!(
+                    "no terminó en {} segundos y {}",
+                    plazo.as_secs(),
+                    detener_a_la_fuerza(&mut hijo)
+                ));
             }
             Ok(None) => std::thread::sleep(Duration::from_millis(100)),
         }
+    }
+}
+
+fn detener_a_la_fuerza(hijo: &mut Child) -> String {
+    match (hijo.kill(), hijo.wait()) {
+        (Ok(()), Ok(_)) => "se detuvo a la fuerza".to_string(),
+        (Err(error), _) | (_, Err(error)) => format!("no se pudo detener: {error}"),
     }
 }
 
@@ -321,12 +356,10 @@ fn cerrar(app: AppHandle) {
             .state::<Estado>()
             .hijo
             .lock()
-            .ok()
-            .and_then(|mut h| h.take());
-        if let Some(hijo) = hijo {
-            detener_hijo(hijo);
-        }
-        app.exit(0);
+            .unwrap_or_else(|envenenado| envenenado.into_inner())
+            .take();
+        let limpio = hijo.is_none_or(|hijo| detener_hijo(&app, hijo));
+        app.exit(if limpio { 0 } else { 1 });
     });
 }
 
@@ -388,5 +421,25 @@ mod tests {
             assert!(url_local(direccion).is_err(), "{direccion}");
         }
     }
-}
 
+    #[cfg(unix)]
+    #[test]
+    fn el_apagado_solo_es_bueno_si_el_servidor_termina_bien_y_a_tiempo() {
+        let lanzar = |orden: &str| {
+            Command::new("sh")
+                .args(["-c", orden])
+                .stdin(Stdio::piped())
+                .spawn()
+                .unwrap()
+        };
+        assert_eq!(
+            esperar_hijo(lanzar("exit 0"), Duration::from_secs(5)),
+            Ok(())
+        );
+        let fallo = esperar_hijo(lanzar("exit 3"), Duration::from_secs(5)).unwrap_err();
+        assert!(fallo.contains("3"), "{fallo}");
+        let fuera_de_plazo =
+            esperar_hijo(lanzar("sleep 30"), Duration::from_millis(200)).unwrap_err();
+        assert!(fuera_de_plazo.contains("a la fuerza"), "{fuera_de_plazo}");
+    }
+}
