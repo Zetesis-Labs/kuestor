@@ -53,10 +53,13 @@ type Servidor struct {
 	URLPublica string
 	// Version es la del producto, tal como se anuncia por MCP.
 	Version string
+	// Escritorio indica que el servidor es el proceso local de la ventana; ahí la copia se hace desde la ventana.
+	Escritorio bool
 
-	mu       sync.Mutex
-	espacios map[uuid.UUID]*espacio
-	vales    vales
+	mu        sync.Mutex
+	espacios  map[uuid.UUID]*espacio
+	vales     vales
+	descargas descargasDeCopia
 }
 
 type espacio struct {
@@ -124,6 +127,9 @@ func (s *Servidor) Handler() http.Handler {
 	mux.HandleFunc("POST /acceso/obligado", s.obligado)
 	mux.HandleFunc("POST /ficheros/subir", s.subir)
 	mux.HandleFunc("/archivo/", s.archivo)
+	mux.HandleFunc("GET /copia", s.copiaDisponible)
+	mux.HandleFunc("POST /copia/preparar", s.prepararCopia)
+	mux.HandleFunc("GET /copia/bajar/{vale}", s.bajarCopia)
 	if s.Acceso != nil && s.Acceso.Portador != nil {
 		mux.Handle("/mcp", s.mcp())
 		mux.HandleFunc("PUT /ficheros/vale/{vale}", s.subirConVale)

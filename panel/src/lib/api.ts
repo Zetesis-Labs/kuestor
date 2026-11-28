@@ -174,3 +174,33 @@ export async function cambiarObligado(obligadoId: string) {
     await postAcceso("obligado", { obligado_id: obligadoId })
   ).json()) as Sesion
 }
+
+export type DisponibilidadCopia = {
+  disponible: boolean
+  motivo: string
+  minimo: number
+}
+
+export async function disponibilidadCopia() {
+  const response = await fetch("/copia", { credentials: "same-origin" })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(
+      response,
+      "No se pudo saber si la copia está disponible"
+    )
+  return (await response.json()) as DisponibilidadCopia
+}
+
+export async function prepararCopia(contrasena: string) {
+  const response = await fetch("/copia/preparar", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...PANEL_HEADER },
+    body: JSON.stringify({ contrasena }),
+  })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(response, "No se pudo preparar la copia")
+  return ((await response.json()) as { descarga: string }).descarga
+}

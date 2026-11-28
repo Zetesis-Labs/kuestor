@@ -34,7 +34,7 @@ export default defineConfig({
     port: 5181,
     fs: { strict: true, allow: [import.meta.dirname] },
     proxy: Object.fromEntries(
-      ["/archivo", "/acceso", "/ficheros"].map((ruta) => [
+      ["/archivo", "/acceso", "/ficheros", "/copia"].map((ruta) => [
         ruta,
         "http://127.0.0.1:5180",
       ])

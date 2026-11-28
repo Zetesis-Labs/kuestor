@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { ApiError, esSinConsultaLroe, fetchJson, fileUrl } from "./api.ts"
+import {
+  ApiError,
+  esSinConsultaLroe,
+  fetchJson,
+  fileUrl,
+  prepararCopia,
+} from "./api.ts"
 
 describe("fileUrl", () => {
   it("codifica cada segmento de la ruta bajo /archivo/", () => {
@@ -84,5 +90,47 @@ describe("fetchJson", () => {
     expect(esSinConsultaLroe(new ApiError(409, "x", "sin-consulta-lroe"))).toBe(
       true
     )
+  })
+})
+
+describe("prepararCopia", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("manda la contraseña desde el panel y devuelve la dirección de la descarga", async () => {
+    const pedir = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ descarga: "/copia/bajar/vale" }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+    )
+    vi.stubGlobal("fetch", pedir)
+    await expect(prepararCopia("una frase larga")).resolves.toBe(
+      "/copia/bajar/vale"
+    )
+    const [ruta, opciones] = pedir.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ]
+    expect(ruta).toBe("/copia/preparar")
+    expect(opciones.headers).toMatchObject({ "X-Archivo-Panel": "1" })
+    expect(JSON.parse(String(opciones.body))).toEqual({
+      contrasena: "una frase larga",
+    })
+  })
+
+  it("lleva el motivo del servidor si no deja copiar", async () => {
+    responde(
+      new Response("Solo la descarga quien es titular de todos.", {
+        status: 403,
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      })
+    )
+    await expect(prepararCopia("una frase larga")).rejects.toMatchObject({
+      status: 403,
+      message: "Solo la descarga quien es titular de todos.",
+    })
   })
 })
