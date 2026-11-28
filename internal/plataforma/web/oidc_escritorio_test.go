@@ -248,6 +248,30 @@ func probarEntradaEscritorio(t *testing.T, base *bd.BD) {
 		if resp.StatusCode != 400 || resp.Header.Get("Location") != "" {
 			t.Fatal("cookie manipulada admitida")
 		}
+		resp, err = c.Get(ts.URL + "/acceso/oidc/escritorio?" + url.Values{"puerto": {"12345"}, "estado": {estado}, "reto": {reto}}.Encode())
+		if err != nil {
+			t.Fatal(err)
+		}
+		auth, _ = url.Parse(resp.Header.Get("Location"))
+		resp.Body.Close()
+		var original string
+		for _, cookie := range c.Jar.Cookies(u) {
+			if cookie.Name == acceso.NombreCookieOIDC {
+				original = cookie.Value
+			}
+		}
+		if !strings.Contains(original, ".12345.") {
+			t.Fatal("la cookie del viaje no lleva el puerto de vuelta")
+		}
+		c.Jar.SetCookies(u, []*http.Cookie{{Name: acceso.NombreCookieOIDC, Value: strings.Replace(original, ".12345.", ".23456.", 1), Path: "/acceso/oidc/"}})
+		resp, err = c.Get(ts.URL + acceso.RutaVueltaOIDC + "?" + url.Values{"state": {auth.Query().Get("state")}, "error": {"access_denied"}}.Encode())
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != 400 || resp.Header.Get("Location") != "" {
+			t.Fatal("se admitió un viaje con el puerto de vuelta cambiado")
+		}
 	})
 	t.Run("intento caducado falla cerrado", func(t *testing.T) {
 		c := nueva()
@@ -277,29 +301,17 @@ func probarEntradaEscritorio(t *testing.T, base *bd.BD) {
 	})
 }
 
-func TestEscritorioAcotaIntentosYRecuperaCapacidad(t *testing.T) {
+func TestEscritorioNoSeAgotaConIntentosAnonimos(t *testing.T) {
 	idp := nuevoProveedorFalso(t)
-	ahora := time.Now()
-	s := &Servidor{Acceso: &acceso.Servicio{OIDC: &acceso.OIDC{Emisor: idp.URL, Cliente: "kuestor", Vuelta: "http://localhost/acceso/oidc/vuelta"}, Ahora: func() time.Time { return ahora }}}
+	s := &Servidor{Acceso: &acceso.Servicio{OIDC: &acceso.OIDC{Emisor: idp.URL, Cliente: "kuestor", Vuelta: "http://localhost/acceso/oidc/vuelta"}}}
 	h := s.Handler()
 	token := base64.RawURLEncoding.EncodeToString(make([]byte, 32))
-	iniciar := func() string {
+	for i := range 5000 {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", "/acceso/oidc/escritorio?"+url.Values{"puerto": {"12345"}, "estado": {token}, "reto": {token}}.Encode(), nil))
-		return w.Header().Get("Location")
-	}
-	for range 1024 {
-		if !strings.HasPrefix(iniciar(), idp.URL+"/auth?") {
-			t.Fatal("capacidad agotada antes del límite")
+		if !strings.HasPrefix(w.Header().Get("Location"), idp.URL+"/auth?") {
+			t.Fatalf("el intento %d no llegó al proveedor: quien no ha entrado no puede agotar la entrada de los demás", i+1)
 		}
-	}
-	u, _ := url.Parse(iniciar())
-	if u.Host != "127.0.0.1:12345" || u.Query().Get("error") != "fallo" {
-		t.Fatal("se permitió superar el límite")
-	}
-	ahora = ahora.Add(11 * time.Minute)
-	if !strings.HasPrefix(iniciar(), idp.URL+"/auth?") {
-		t.Fatal("no se recuperó capacidad tras caducar")
 	}
 }
 
