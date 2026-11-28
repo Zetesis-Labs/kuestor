@@ -409,13 +409,13 @@ function ModelCard({
         >
           <div className="flex flex-col gap-4">
             <p
-              className={`text-sm font-medium ${resumen.tono === "error" ? "text-destructive" : resumen.tono === "aviso" ? "text-amber-700 dark:text-amber-400" : ""}`}
+              className={`text-sm font-medium ${resumen.tono === "error" ? "text-destructive" : resumen.tono === "aviso" ? "text-aviso" : ""}`}
             >
               {resumen.texto}
             </p>
             <CardDescription>{description}</CardDescription>
             {incomplete && (
-              <p className="text-sm text-amber-700 dark:text-amber-400">
+              <p className="text-sm text-aviso">
                 Cálculo incompleto: hay operaciones fuera del alcance de este
                 cálculo. Las cifras afectadas muestran solo lo que Kuestor puede
                 recomponer; revisa los avisos antes de preparar el modelo.
@@ -502,9 +502,9 @@ function BoxLine({
     row.clase === "difiere"
       ? "bg-destructive/10 text-destructive"
       : row.clase === "arrastre"
-        ? "bg-amber-50 text-amber-800 dark:bg-amber-950/20 dark:text-amber-400"
+        ? "bg-aviso-fondo text-aviso"
         : row.clase === "sin_dato" || row.clase === "desglose"
-          ? "text-amber-700 dark:text-amber-400"
+          ? "text-aviso"
           : ""
   const Chevron = open ? ChevronDown : ChevronRight
   return (

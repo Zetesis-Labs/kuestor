@@ -48,12 +48,24 @@ export function LroeView({ year }: { year: YearSummary }) {
     if (record) {
       const clave = lroeKey(record)
       abiertaPorRuta.current = clave
-      if (viewer?.review?.clave !== clave) open(lroeViewer(record, dataSources, year.ejercicio))
-    } else if (abiertaPorRuta.current && viewer?.review?.clave === abiertaPorRuta.current) {
+      if (viewer?.review?.clave !== clave)
+        open(lroeViewer(record, dataSources, year.ejercicio))
+    } else if (
+      abiertaPorRuta.current &&
+      viewer?.review?.clave === abiertaPorRuta.current
+    ) {
       abiertaPorRuta.current = null
       close()
     }
-  }, [data, dataSources, location.elemento, viewer, open, close, year.ejercicio])
+  }, [
+    data,
+    dataSources,
+    location.elemento,
+    viewer,
+    open,
+    close,
+    year.ejercicio,
+  ])
   const [query, setQuery] = useFiltroVista(
     `lroe:${year.ejercicio}:busqueda`,
     ""
@@ -138,10 +150,7 @@ export function LroeView({ year }: { year: YearSummary }) {
             </TableHeader>
             <TableBody>
               {rows.map(({ record, a }) => (
-                <FilaLroe
-                  key={record.id}
-                  enfocada={esElemento(record)}
-                >
+                <FilaLroe key={record.id} enfocada={esElemento(record)}>
                   <TableCell className="pl-4 font-mono tabular-nums">
                     {formatDate(record.fecha)}
                   </TableCell>
@@ -151,7 +160,12 @@ export function LroeView({ year }: { year: YearSummary }) {
                       : KIND_LABELS[record.tipo]}
                   </TableCell>
                   <TableCell className="font-mono">
-                    <Button variant="link" className="h-auto justify-start p-0 text-left font-mono" onClick={() => navigate("libro", "lroe", lroeKey(record))} aria-label={`Abrir ficha de ${a.numero || a.contraparte || "anotación"}`}>
+                    <Button
+                      variant="link"
+                      className="h-auto justify-start p-0 text-left font-mono"
+                      onClick={() => navigate("libro", "lroe", lroeKey(record))}
+                      aria-label={`Abrir ficha de ${a.numero || a.contraparte || "anotación"}`}
+                    >
                       {a.numero || "Ver ficha"}
                     </Button>
                   </TableCell>
@@ -188,9 +202,7 @@ export function LroeView({ year }: { year: YearSummary }) {
                   <TableCell className="pr-4">
                     <Badge
                       variant={
-                        record.estado_lroe === "Correcto"
-                          ? "secondary"
-                          : "outline"
+                        record.estado_lroe === "Correcto" ? "exito" : "outline"
                       }
                     >
                       {record.estado_lroe}

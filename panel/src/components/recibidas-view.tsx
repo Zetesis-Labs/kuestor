@@ -429,7 +429,10 @@ export function RecibidasView({ year }: { year: YearSummary }) {
                   </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Documento original, datos transcritos y tratamiento fiscal de esta factura. Guardar conserva el borrador; preparar crea un expediente y el envío real se decide después en Envíos a Hacienda.
+                  Documento original, datos transcritos y tratamiento fiscal de
+                  esta factura. Guardar conserva el borrador; preparar crea un
+                  expediente y el envío real se decide después en Envíos a
+                  Hacienda.
                 </p>
                 {activa.expediente && (
                   <Button
@@ -918,7 +921,7 @@ export function RecibidasView({ year }: { year: YearSummary }) {
                       <span className="block text-xs text-muted-foreground">
                         {titulo}
                       </span>
-                      <strong className="tabular-nums">
+                      <strong className="font-mono tabular-nums">
                         {valor === null ? "Pendiente" : formatEuros(valor)}
                       </strong>
                     </div>

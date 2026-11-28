@@ -58,12 +58,12 @@ import { formatDate } from "@/lib/text"
 
 const TREATMENT_VARIANTS: Record<
   TreatmentView,
-  "default" | "secondary" | "destructive" | "outline"
+  "default" | "aviso" | "exito" | "outline"
 > = {
   sin_tratar: "outline",
   corregir: "default",
-  pendiente: "outline",
-  aceptada: "secondary",
+  pendiente: "aviso",
+  aceptada: "exito",
   desfasada: "outline",
 }
 
@@ -253,7 +253,7 @@ export function QueueView() {
         Volver a lo pendiente
       </Button>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border bg-card px-4 py-3">
-        <p className="text-lg font-semibold tabular-nums">
+        <p className="font-mono text-lg font-semibold tabular-nums">
           {asuntosVisibles.length}{" "}
           {asuntosVisibles.length === 1 ? "asunto" : "asuntos"}
         </p>

@@ -14,7 +14,7 @@ const REGISTROS_VISIBLES = 4
 const ICONS = { alta: OctagonAlert, media: AlertTriangle, baja: Info }
 const TONES: Record<Severity, string> = {
   alta: "text-destructive",
-  media: "text-amber-600 dark:text-amber-400",
+  media: "text-aviso",
   baja: "text-muted-foreground",
 }
 

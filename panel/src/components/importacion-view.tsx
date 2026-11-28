@@ -48,7 +48,7 @@ export function ImportacionView() {
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Summary title="Importación">
-          <p className="text-2xl font-semibold tabular-nums">
+          <p className="font-mono text-2xl font-semibold tabular-nums">
             {formatDate(report.fecha)}
           </p>
           <p className="text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ function ChangesSummary({
     <Summary title={`${title} respecto a la anterior`}>
       {changes ? (
         <>
-          <p className="text-2xl font-semibold tabular-nums">
+          <p className="font-mono text-2xl font-semibold tabular-nums">
             {changes.nuevos.length +
               changes.modificados.length +
               changes.desaparecidos.length}

@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ViewerSheet } from "@/components/viewer-sheet"
 import { obligadoActivo } from "@/lib/acceso"
+import { MarcaKuestor } from "@/components/marca"
 
 const PAGES: {
   id: Page
@@ -140,7 +141,8 @@ export function Shell() {
       <aside className="shrink-0 border-b bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-svh md:w-60 md:flex-col md:border-r md:border-b-0">
         <div className="flex items-start justify-between gap-3 px-4 pt-3 md:pt-5">
           <div className="min-w-0">
-            <div className="text-base font-semibold tracking-tight">
+            <div className="flex items-center gap-2 font-heading text-base font-semibold tracking-tight">
+              <MarcaKuestor className="h-5 w-auto shrink-0" />
               Kuestor
             </div>
             <p className="text-xs text-muted-foreground">
