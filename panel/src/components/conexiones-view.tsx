@@ -2,6 +2,7 @@ import { useState } from "react"
 import { RefreshCw } from "lucide-react"
 
 import { useArchive } from "@/components/archive"
+import { CopiaSeguridad } from "@/components/copia-seguridad"
 import { LroeSync } from "@/components/lroe-sync"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -86,6 +87,7 @@ export function ConexionesView() {
           />
         </CardContent>
       </Card>
+      <CopiaSeguridad />
     </div>
   )
 }

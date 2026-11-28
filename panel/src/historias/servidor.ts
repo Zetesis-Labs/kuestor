@@ -112,7 +112,7 @@ function atender(url: URL, metodo: string) {
   })
 }
 
-const PROPIAS = ["/archivo/", "/acceso/", "/ficheros/"]
+const PROPIAS = ["/archivo/", "/acceso/", "/ficheros/", "/copia"]
 
 const SIN_DOCUMENTO =
   "<p style='font:14px system-ui;padding:16px;color:#666'>Este documento no está en la instancia de demostración.</p>"

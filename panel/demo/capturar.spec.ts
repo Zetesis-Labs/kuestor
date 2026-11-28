@@ -28,7 +28,8 @@ test("captura la instancia de demostración", async ({ page }) => {
     const url = new URL(respuesta.url())
     const propia =
       url.pathname.startsWith("/archivo/") ||
-      url.pathname.startsWith("/acceso/")
+      url.pathname.startsWith("/acceso/") ||
+      url.pathname === "/copia"
     if (!propia || peticion.method() !== "GET" || respuesta.status() !== 200)
       return
     const fichero = ficheroDeRespuesta(url.pathname, url.search.slice(1))
