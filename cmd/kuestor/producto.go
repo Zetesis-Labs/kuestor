@@ -97,6 +97,12 @@ func servirProducto(args []string) {
 	if *cifrar && !*local {
 		log.Fatal("-cifrar-base requiere -escritorio")
 	}
+	salida := 0
+	defer func() {
+		if salida != 0 {
+			os.Exit(salida)
+		}
+	}()
 	ctx, parar := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer parar()
 	var p *plataforma
@@ -182,15 +188,9 @@ func servirProducto(args []string) {
 		os.Exit(1)
 	case <-ctx.Done():
 		log.Printf("parando: se atienden las peticiones en curso hasta %s", apagadoMaximo)
-		apagado, cancelar := context.WithTimeout(context.Background(), apagadoMaximo)
-		defer cancelar()
-		if err := server.Shutdown(apagado); err != nil {
-			log.Printf("apagado: %v", err)
-		}
-		select {
-		case <-precalentado:
-		case <-apagado.Done():
-			log.Print("agotado el plazo para cerrar el árbol de trabajo")
+		if err := apagar(server, precalentado, apagadoMaximo); err != nil {
+			log.Printf("apagado incompleto: %v", err)
+			salida = 1
 		}
 	}
 }
@@ -198,6 +198,20 @@ func servirProducto(args []string) {
 // apagadoMaximo es lo que se espera a una petición en curso (una sincronización con la base y el almacén incluida)
 // antes de cerrar; el terminationGracePeriodSeconds del despliegue debe ser mayor.
 const apagadoMaximo = 30 * time.Second
+
+func apagar(server *http.Server, precalentado <-chan struct{}, plazo time.Duration) error {
+	ctx, cancelar := context.WithTimeout(context.Background(), plazo)
+	defer cancelar()
+	if err := server.Shutdown(ctx); err != nil {
+		return fmt.Errorf("quedaron peticiones sin terminar en %s: %w", plazo, err)
+	}
+	select {
+	case <-precalentado:
+		return nil
+	case <-ctx.Done():
+		return fmt.Errorf("agotado el plazo de %s para cerrar el árbol de trabajo", plazo)
+	}
+}
 
 func migrarCommand(args []string) {
 	flags := flag.NewFlagSet("migrar", flag.ExitOnError)
