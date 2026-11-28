@@ -21,3 +21,13 @@ h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
 .error { margin: 18px 0 -9px; color: #a43434; font-size: 13px; line-height: 1.5; }
 .reintentar { display: block; margin-top: 5px; color: inherit; text-decoration: underline; cursor: pointer; }
 .pie { margin-top: 19px; color: #888; font-size: 11px; text-align: center; }
+.copias { margin-top: 36px; padding-top: 24px; border-top: 1px solid #e2e2e2; }
+.copias h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.estado-copias { margin: 8px 0 0; color: #686868; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.botones-copias { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.formulario-copia { display: grid; margin-top: 4px; }
+.formulario-copia > small { margin-top: 12px; color: #6d6d6d; font-size: 12px; line-height: 1.5; }
+.formulario-copia .campo { margin-top: 16px; }
+.ruta-copia { margin: 16px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.mensaje-copia { margin: 18px 0 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.aviso-copia { margin: 12px 0 0; color: #a43434; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
