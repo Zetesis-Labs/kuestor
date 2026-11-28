@@ -3,6 +3,7 @@ name = "kuestor-escritorio"
 version = "0.9.1"
 description = "Ventana de Kuestor para Windows y macOS"
 edition = "2021"
+license = "GPL-3.0-only"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
