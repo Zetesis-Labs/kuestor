@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.10.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.9.1...v0.10.0) (2026-11-28)
+
+
+### Features
+
+* **bd:** lecturas y escrituras para copiar y restaurar una instalación en los dos motores ([31d24ae](https://github.com/Zetesis-Labs/kuestor/commit/31d24aeb005a2d5394335621321e0623b14ffa9c))
+* **copia:** copia portable y cifrada de toda la instalación ([1af8de0](https://github.com/Zetesis-Labs/kuestor/commit/1af8de0a52697c85fe050360245fc7eab4d2ee65))
+* **copia:** orden kuestor copia y copias del escritorio ([9dc39d2](https://github.com/Zetesis-Labs/kuestor/commit/9dc39d2b4949dbf35e578fe4290d2a121849007a))
+* **escritorio:** copias en la primera pantalla y copia automática al cerrar ([247d8fb](https://github.com/Zetesis-Labs/kuestor/commit/247d8fbd6d955207cf4042ebfb5a41fb89b836ae))
+* **panel:** descarga de la copia de seguridad desde Conexiones ([06c861a](https://github.com/Zetesis-Labs/kuestor/commit/06c861a8abec126ff297f2422b2ee8b575acef07))
+
+
+### Bug Fixes
+
+* **licencias:** los avisos de terceros cubren todo lo que se distribuye ([771c8cc](https://github.com/Zetesis-Labs/kuestor/commit/771c8ccf79735a893397568d79b5dce194ea1435))
+
 ## [0.9.1](https://github.com/Zetesis-Labs/kuestor/compare/v0.9.0...v0.9.1) (2026-11-28)
 
 
