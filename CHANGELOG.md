@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.1](https://github.com/Zetesis-Labs/kuestor/compare/v0.9.0...v0.9.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **acceso:** quien no termina la entrada de escritorio no ocupa nada en el servidor ([0ff36cd](https://github.com/Zetesis-Labs/kuestor/commit/0ff36cdad0083a72ec4073957459060446878208))
+* **bd:** en SQLite solo la unicidad cuenta como «ya existe» ([041a107](https://github.com/Zetesis-Labs/kuestor/commit/041a107a3f255a69e07d77de7bc6a585c7a6026f))
+* **bd:** todas las conexiones de SQLite exigen las claves foráneas ([d0749d7](https://github.com/Zetesis-Labs/kuestor/commit/d0749d7a8258e4147c86ac4fb60e7d85bdb5de62))
+* **escritorio:** la ventana anota sus fallos y no sale con 0 si el servidor no cierra bien ([90206a7](https://github.com/Zetesis-Labs/kuestor/commit/90206a7eaf1e2d21827da15021773309182f907e))
+* **servir:** un apagado que no termina a tiempo sale con código 1 ([3f064cb](https://github.com/Zetesis-Labs/kuestor/commit/3f064cbfbec06e0a02898bf5bd74732c00a03431))
+
 ## [0.9.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.8.0...v0.9.0) (2026-11-28)
 
 
