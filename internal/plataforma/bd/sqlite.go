@@ -125,10 +125,13 @@ func (c conectorConClavesForaneas) Connect(ctx context.Context) (driver.Conn, er
 	return conn, nil
 }
 
-// EsConflictoUnico reconoce el conflicto que impide repetir una identidad de obligado.
+// EsConflictoUnico reconoce el conflicto que impide repetir una identidad de obligado. Turso da la misma clase de
+// error a toda restricción; solo su texto distingue la unicidad de una clave foránea, un NOT NULL o un CHECK.
 func EsConflictoUnico(err error) bool {
-	var pg *pgconn.PgError
-	return errors.Is(err, turso.ErrTursoConstraint) || (errors.As(err, &pg) && pg.Code == "23505")
+	if pg, ok := errors.AsType[*pgconn.PgError](err); ok {
+		return pg.Code == "23505"
+	}
+	return errors.Is(err, turso.ErrTursoConstraint) && strings.Contains(err.Error(), "UNIQUE constraint failed")
 }
 
 func sinClave(err error, clave []byte) string {

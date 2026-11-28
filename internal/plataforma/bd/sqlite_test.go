@@ -151,3 +151,36 @@ func TestSQLiteRechazaRutaConInterrogacionAntesDeCrearFichero(t *testing.T) {
 		t.Fatalf("se creó el fichero truncado: %v", err)
 	}
 }
+
+func TestSQLiteSoloLaUnicidadCuentaComoConflictoUnico(t *testing.T) {
+	ctx := context.Background()
+	base, err := bd.AbrirSQLite(ctx, filepath.Join(t.TempDir(), "conflictos.sqlite"), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer base.Cerrar()
+	if err := base.Migrar(ctx); err != nil {
+		t.Fatal(err)
+	}
+	alta := consultas.CrearObligadoParams{ID: bd.NuevoID(), Territorio: "bizkaia", Nif: "00000000T", Nombre: "Obligado"}
+	obligado, err := base.Consultas.CrearObligado(ctx, alta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	alta.ID = bd.NuevoID()
+	if _, err := base.Consultas.CrearObligado(ctx, alta); !bd.EsConflictoUnico(err) {
+		t.Fatalf("un NIF repetido tiene que ser conflicto de unicidad: %v", err)
+	}
+	usuario, err := base.Consultas.CrearUsuario(ctx, consultas.CrearUsuarioParams{ID: bd.NuevoID(), Correo: "persona@example.invalid", Nombre: "Persona"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = base.Consultas.CrearPertenencia(ctx, consultas.CrearPertenenciaParams{UsuarioID: usuario.ID, ObligadoID: bd.NuevoID(), Rol: "titular"})
+	if err == nil || bd.EsConflictoUnico(err) {
+		t.Fatalf("una clave foránea rota no es un conflicto de unicidad: %v", err)
+	}
+	_, err = base.Consultas.CrearPertenencia(ctx, consultas.CrearPertenenciaParams{UsuarioID: usuario.ID, ObligadoID: obligado.ID, Rol: "otro"})
+	if err == nil || bd.EsConflictoUnico(err) {
+		t.Fatalf("un rol que no pasa la comprobación no es un conflicto de unicidad: %v", err)
+	}
+}
