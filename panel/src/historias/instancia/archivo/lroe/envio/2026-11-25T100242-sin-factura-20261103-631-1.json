@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "nombre": "sin-factura-20261103-631-1",
+  "momento": "2026-11-25T10:02:42+01:00",
+  "obligado": {
+    "nif": "00000000T",
+    "nombre": "Ane",
+    "apellido1": "Etxebarria",
+    "apellido2": "Ejemplo"
+  },
+  "subcapitulo": "2.2",
+  "operacion": "A00",
+  "ejercicio": "2026",
+  "esquema": "LROE_PF_140_2_2_Gastos_Sinfactura_AltaModifPeticion_V1_0_2.xsd",
+  "peticion": "peticion.xml",
+  "peticion_sha256": "01f9421ff200aa3049fd72ce0112616241dae6743ede53f9b4020695b9ee01eb",
+  "motivo": "Tasa de registro pagada en ventanilla",
+  "huella_origen": "",
+  "traslado_origen": "",
+  "traslado_destino": "",
+  "estado": "enviado",
+  "criterio": "Cada escritura en el LROE es un expediente en originales/lroe/envios/<fecha>T<hora>-<nombre>/ con la petición XML validada contra el XSD oficial (peticion.xml) y su ficha (envio.json), que no se modifican. Cada hecho posterior es un fichero nuevo con su momento: el envío al entorno de pruebas o al real (<momento>-pruebas.json o <momento>-real.json, con la respuesta tal cual llega en <momento>-<servicio>-respuesta.xml), su verificación (<momento>-<servicio>-verificacion.json, con las páginas consultadas en pruebas) y la retirada (retirada.json). El envío real se apunta en real-inicio.json antes de llamar al servicio: si no queda su respuesta, el expediente queda sin respuesta y no se repite. Al real solo va una petición ensayada en pruebas con respuesta Correcto (y verificada sin diferencias en el 2.1 y el 3.1) e idéntica, por su huella, a la ensayada. Un ensayo posterior que solo responde «Registro duplicado» confirma que la anotación ya está en pruebas y no le quita validez. El expediente nace preparado; el envío real lo deja enviado si el servicio responde Correcto, parcial si acepta solo parte de los registros y rechazado en otro caso, con el estado de cada registro. Un expediente real no se reenvía: antes de preparar otra actuación se comprueba su resultado y lo anotado en el libro. Tras un envío real aceptado se consulta el LROE y se importa, para que el archivo refleje lo anotado. Un envío sin respuesta puede contrastarse con una consulta nueva: la conciliación y sus páginas se conservan sin sustituir el intento ni inventar un acuse. Si todo coincide queda confirmado por consulta; si hay diferencias sigue sin respuesta. Ningún resultado de consulta habilita repetir el envío.",
+  "registros": [
+    {
+      "clave": "2.2|2026-11-03|276300|631|1",
+      "titulo": "Tasa de registro pagada en ventanilla",
+      "estado": "Correcto",
+      "codigo": "",
+      "descripcion": ""
+    }
+  ],
+  "documento": null,
+  "justificantes": [
+    {
+      "ruta": "originales/gastos-sin-factura/tasa-registro.pdf",
+      "sha256": "65b32416b802f791592f79ca7fd47e348fff43dcd99af2687a2f515fc688e6d4"
+    }
+  ],
+  "factura_recibida": null,
+  "pruebas": {
+    "momento": "2026-11-25T10:02:43+01:00",
+    "servicio": "https://pruesarrerak.bizkaia.eus/N3B4000M/aurkezpena",
+    "tipo": "Correcto",
+    "codigo": "",
+    "mensaje": "",
+    "identificativo": "SIM-P-000152",
+    "peticion_sha256": "01f9421ff200aa3049fd72ce0112616241dae6743ede53f9b4020695b9ee01eb",
+    "respuesta": "2026-11-25T100243-pruebas-respuesta.xml",
+    "presentacion": {
+      "fecha": "2026-11-25T10:02:44",
+      "nif": "00000000T"
+    },
+    "registros": [
+      {
+        "id": "2.2|2026-11-03|276300|631|1",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      }
+    ]
+  },
+  "ensayo_valido": "2026-11-25T10:02:43+01:00",
+  "real": {
+    "momento": "2026-11-25T10:02:45+01:00",
+    "servicio": "https://sarrerak.bizkaia.eus/N3B4000M/aurkezpena",
+    "tipo": "Correcto",
+    "codigo": "",
+    "mensaje": "",
+    "identificativo": "SIM-P-000153",
+    "peticion_sha256": "01f9421ff200aa3049fd72ce0112616241dae6743ede53f9b4020695b9ee01eb",
+    "respuesta": "2026-11-25T100245-real-respuesta.xml",
+    "presentacion": {
+      "fecha": "2026-11-25T10:02:46",
+      "nif": "00000000T"
+    },
+    "registros": [
+      {
+        "id": "2.2|2026-11-03|276300|631|1",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      }
+    ]
+  },
+  "conciliacion": null,
+  "conciliaciones": [],
+  "reintentables": [],
+  "bloqueo_real": ""
+}

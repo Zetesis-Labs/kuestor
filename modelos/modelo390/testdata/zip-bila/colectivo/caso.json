@@ -1,0 +1,86 @@
+{
+  "modelo": "390",
+  "jar_sha256": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+  "zip_sha256": "99af8f41ea70bef57a42cd242d4dde12da8c4c718cc41e30fda5cba6e3608c7f",
+  "xml_sha256": "c5ce85ad1b84e65dcb26ead79759bcfb2fdedf87bc17119b09e82911d50fb49e",
+  "entrada_sha256": [
+    "0a00cbe8dfaeeec1ad3b4736880e7f0ff3dcec867fdaa6a8ea7775dfb8743b86",
+    "529fe5cc0c1471eecb125915f3dc4d802d6306dc607e35e5f18038989c18d4f0"
+  ],
+  "declaraciones": [
+    {
+      "ejercicio": 2025,
+      "periodo": "0A",
+      "idioma": "C",
+      "casillas": {
+        "96": 21000,
+        "95": 21000,
+        "24": 100000,
+        "25": 21000,
+        "48": 21000,
+        "114": 21000,
+        "98": 21000,
+        "110": 21000,
+        "117": 21000,
+        "87": 100000,
+        "91": 100000
+      },
+      "porcentajes": {
+        "88": 100000,
+        "92": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "id": "declarante-1",
+      "nif": "00000000T",
+      "nombre": "PRUEBA GOMEZ ANA",
+      "codigo_postal": "48000",
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:09:48",
+        "sello_electronico": "BFA D73K0C687",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:09:47",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:09:48"
+      }
+    },
+    {
+      "ejercicio": 2025,
+      "periodo": "0A",
+      "idioma": "C",
+      "casillas": {
+        "96": 21000,
+        "95": 21000,
+        "24": 100000,
+        "25": 21000,
+        "48": 21000,
+        "114": 21000,
+        "98": 21000,
+        "110": 21000,
+        "117": 21000,
+        "87": 100000,
+        "91": 100000
+      },
+      "porcentajes": {
+        "88": 100000,
+        "92": 100000
+      },
+      "marcas": {},
+      "sin_actividad": false,
+      "id": "declarante-2",
+      "nif": "12345678Z",
+      "nombre": "PRUEBA GOMEZ BEATRIZ",
+      "codigo_postal": "48000",
+      "contexto": {
+        "fecha_generacion": "26/10/2026",
+        "hora_generacion": "02:09:48",
+        "sello_electronico": "BFA ECEK0C0IA",
+        "fecha_creacion_fichero": "26/10/2026",
+        "hora_creacion_fichero": "02:09:47",
+        "fecha_creacion_zip": "26/10/2026",
+        "hora_creacion_zip": "02:09:48"
+      }
+    }
+  ]
+}

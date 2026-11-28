@@ -1,0 +1,1 @@
+BLOQUEANTE	Ha seleccionado un periodo mensual y su situación tributaria no es Gran Empresa. Modifique el periodo o su situación tributaria.

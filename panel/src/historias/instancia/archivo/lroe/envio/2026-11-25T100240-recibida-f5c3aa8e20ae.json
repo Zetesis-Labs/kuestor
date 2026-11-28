@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "nombre": "recibida-f5c3aa8e20ae",
+  "momento": "2026-11-25T10:02:40+01:00",
+  "obligado": {
+    "nif": "00000000T",
+    "nombre": "Ane",
+    "apellido1": "Etxebarria",
+    "apellido2": "Ejemplo"
+  },
+  "subcapitulo": "2.1",
+  "operacion": "A00",
+  "ejercicio": "2026",
+  "esquema": "LROE_PF_140_2_1_Gastos_Confactura_AltaModifPeticion_V1_0_2.xsd",
+  "peticion": "peticion.xml",
+  "peticion_sha256": "931366171814499d98027c7f9b4fd0bfcc939e71f27c1210c6b9311912081dcb",
+  "motivo": "",
+  "huella_origen": "",
+  "traslado_origen": "",
+  "traslado_destino": "",
+  "estado": "retirado",
+  "retirado": "El proveedor rectificó la factura y se espera la nueva.",
+  "criterio": "Cada escritura en el LROE es un expediente en originales/lroe/envios/<fecha>T<hora>-<nombre>/ con la petición XML validada contra el XSD oficial (peticion.xml) y su ficha (envio.json), que no se modifican. Cada hecho posterior es un fichero nuevo con su momento: el envío al entorno de pruebas o al real (<momento>-pruebas.json o <momento>-real.json, con la respuesta tal cual llega en <momento>-<servicio>-respuesta.xml), su verificación (<momento>-<servicio>-verificacion.json, con las páginas consultadas en pruebas) y la retirada (retirada.json). El envío real se apunta en real-inicio.json antes de llamar al servicio: si no queda su respuesta, el expediente queda sin respuesta y no se repite. Al real solo va una petición ensayada en pruebas con respuesta Correcto (y verificada sin diferencias en el 2.1 y el 3.1) e idéntica, por su huella, a la ensayada. Un ensayo posterior que solo responde «Registro duplicado» confirma que la anotación ya está en pruebas y no le quita validez. El expediente nace preparado; el envío real lo deja enviado si el servicio responde Correcto, parcial si acepta solo parte de los registros y rechazado en otro caso, con el estado de cada registro. Un expediente real no se reenvía: antes de preparar otra actuación se comprueba su resultado y lo anotado en el libro. Tras un envío real aceptado se consulta el LROE y se importa, para que el archivo refleje lo anotado. Un envío sin respuesta puede contrastarse con una consulta nueva: la conciliación y sus páginas se conservan sin sustituir el intento ni inventar un acuse. Si todo coincide queda confirmado por consulta; si hay diferencias sigue sin respuesta. Ningún resultado de consulta habilita repetir el envío.",
+  "registros": [
+    {
+      "clave": "2.1|A00000013||T26110418|2026-11-05",
+      "titulo": "TELEFONÍA INVENTADA SA · T26110418",
+      "estado": "",
+      "codigo": "",
+      "descripcion": "",
+      "cambios": [
+        {
+          "campo": "",
+          "antes": "",
+          "despues": ""
+        },
+        {
+          "campo": "NIF",
+          "antes": "",
+          "despues": "A00000013"
+        },
+        {
+          "campo": "ApellidosNombreRazonSocial",
+          "antes": "",
+          "despues": "TELEFONÍA INVENTADA SA"
+        },
+        {
+          "campo": "NumFactura",
+          "antes": "",
+          "despues": "T26110418"
+        },
+        {
+          "campo": "FechaExpedicionFactura",
+          "antes": "",
+          "despues": "05-11-2026"
+        },
+        {
+          "campo": "FechaOperacion",
+          "antes": "",
+          "despues": "05-11-2026"
+        },
+        {
+          "campo": "FechaRecepcion",
+          "antes": "",
+          "despues": "05-11-2026"
+        },
+        {
+          "campo": "TipoFactura",
+          "antes": "",
+          "despues": "F1"
+        },
+        {
+          "campo": "DescripcionOperacion",
+          "antes": "",
+          "despues": "Servicio facturado por TELEFONÍA INVENTADA SA"
+        },
+        {
+          "campo": "ClaveRegimenIvaOpTrascendencia",
+          "antes": "",
+          "despues": "01"
+        },
+        {
+          "campo": "ImporteTotalFactura",
+          "antes": "",
+          "despues": "41.99"
+        },
+        {
+          "campo": "Línea 1 · Epigrafe",
+          "antes": "",
+          "despues": "276300"
+        },
+        {
+          "campo": "Línea 1 · BienAfectoIRPFYOIVA",
+          "antes": "",
+          "despues": "N"
+        },
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "",
+          "despues": "628"
+        },
+        {
+          "campo": "Línea 1 · InversionSujetoPasivo",
+          "antes": "",
+          "despues": "N"
+        },
+        {
+          "campo": "Línea 1 · BaseImponible",
+          "antes": "",
+          "despues": "34.70"
+        },
+        {
+          "campo": "Línea 1 · TipoImpositivo",
+          "antes": "",
+          "despues": "21.00"
+        },
+        {
+          "campo": "Línea 1 · CuotaIVASoportada",
+          "antes": "",
+          "despues": "7.29"
+        },
+        {
+          "campo": "Línea 1 · CuotaIVADeducible",
+          "antes": "",
+          "despues": "7.29"
+        },
+        {
+          "campo": "Línea 1 · ImporteGastoIRPF",
+          "antes": "",
+          "despues": "34.70"
+        }
+      ]
+    }
+  ],
+  "documento": {
+    "ruta": "originales/facturas-recibidas/telefono-noviembre.pdf",
+    "sha256": "f5c3aa8e20ae33a54f20c6d19c71abedfddab6cefaed629c64d0f73ae8c87668"
+  },
+  "justificantes": [],
+  "factura_recibida": {
+    "emisor_nif": "A00000013",
+    "emisor_pais": "",
+    "emisor_tipo_id": "",
+    "emisor_id": "",
+    "emisor_nombre": "TELEFONÍA INVENTADA SA",
+    "serie": "",
+    "numero": "T26110418",
+    "fecha_expedicion": "2026-11-05",
+    "fecha_operacion": "2026-11-05",
+    "fecha_recepcion": "2026-11-05",
+    "tipo_factura": "F1",
+    "rectificativa": null,
+    "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+    "clave": "01",
+    "importe_total": "41.99",
+    "lineas": [
+      {
+        "BaseImponible": "34.70",
+        "BienAfectoIRPFYOIVA": "N",
+        "Concepto": "628",
+        "CuotaIVADeducible": "7.29",
+        "CuotaIVASoportada": "7.29",
+        "Epigrafe": "276300",
+        "ImporteGastoIRPF": "34.70",
+        "InversionSujetoPasivo": "N",
+        "TipoImpositivo": "21.00"
+      }
+    ],
+    "nota": ""
+  },
+  "ensayo_valido": "",
+  "conciliacion": null,
+  "conciliaciones": [],
+  "reintentables": [],
+  "bloqueo_real": ""
+}

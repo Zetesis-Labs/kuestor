@@ -1,0 +1,17 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"title": "SW Borrador 303 request body",
+	"description": "Schema del request body para el SW Borrador 303 de IVA",
+	"properties": {
+		"fechaFraccDesde": {
+			"type": "string",
+			"format": "date"
+		},
+		"fechaFraccHasta": {
+			"type": "string",
+			"format": "date"
+		}
+	},
+	"additionalProperties": false
+}

@@ -1,0 +1,38 @@
+{
+  "id": "mobiliario-3.1-2.1",
+  "subcapitulos": ["3.1", "2.1"],
+  "fuente": {
+    "entidad": "Diputación Foral de Bizkaia",
+    "titulo": "LROE Compra mobiliario oficina",
+    "codigo": "KA-01732",
+    "url": "https://dfb.microsoftcrmportals.com/es-ES/Articulo/?Code=KA-01732",
+    "consultado": "2026-10-24"
+  },
+  "publicado": {
+    "orden": "alta del bien 3.1 antes de la factura recibida 2.1",
+    "base_imponible": "3000.00",
+    "tipo_iva": "21.00",
+    "bien_afecto_irpf_y_o_iva": "R",
+    "bien_inversion_iva": "N",
+    "amortizacion_publicada": "298.35"
+  },
+  "sintetico": {
+    "motivo": "La vertical usa ejercicio 2026, identidad, proveedor, referencia y número de factura de prueba. No se afirma que el ejemplo oficial publique esos datos ni una cuota deducible concreta.",
+    "ejercicio": "2026",
+    "fecha_operacion": "28-02-2026",
+    "obligado_nif": "00000000T",
+    "proveedor_nif": "A48766695",
+    "referencia_bien": "MUEBLE-01",
+    "serie_factura": "PRUEBA",
+    "numero_factura": "MUEBLE-001",
+    "epigrafe": "276300",
+    "cuota_iva_deducible_inicial": "630.00",
+    "cuota_iva_deducible_tras_ajuste": "315.00"
+  },
+  "expectativa": {
+    "cuota_iva_soportada": "630.00",
+    "importe_total_factura": "3630.00",
+    "referencia_factura": "MUEBLE-01",
+    "amortizacion": "fuera del alcance: la cifra publicada difiere del redondeo aritmético habitual"
+  }
+}

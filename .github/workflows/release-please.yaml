@@ -1,0 +1,76 @@
+name: Release Please
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release-please-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: herschel-runners
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    outputs:
+      creada: ${{ steps.release.outputs.release_created }}
+      etiqueta: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target-branch: main
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - name: Probar el PR de versión
+        if: steps.release.outputs.prs_created == 'true'
+        uses: actions/github-script@v8
+        env:
+          PRS: ${{ steps.release.outputs.prs }}
+        with:
+          script: |
+            for (const pr of JSON.parse(process.env.PRS)) {
+              const {data: propuesta} = await github.rest.pulls.get({
+                ...context.repo, pull_number: pr.number
+              });
+              if (propuesta.head.repo.full_name !== context.payload.repository.full_name) {
+                throw new Error('El PR de versión debe pertenecer a este repositorio');
+              }
+              await github.rest.actions.createWorkflowDispatch({
+                ...context.repo,
+                workflow_id: 'pruebas.yaml',
+                ref: propuesta.head.ref
+              });
+              core.info(`Suite solicitada para el PR #${pr.number} (${propuesta.head.sha})`);
+            }
+
+  publicar:
+    needs: release
+    if: needs.release.outputs.creada == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/imagen.yaml
+    with:
+      version: ${{ needs.release.outputs.etiqueta }}
+    secrets:
+      HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
+      HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
+
+  escritorio:
+    needs: release
+    if: needs.release.outputs.creada == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/escritorio.yaml
+    with:
+      version: ${{ needs.release.outputs.etiqueta }}

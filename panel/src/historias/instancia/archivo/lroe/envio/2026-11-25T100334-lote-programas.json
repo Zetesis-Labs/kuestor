@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "nombre": "lote-programas",
+  "momento": "2026-11-25T10:03:34+01:00",
+  "obligado": {
+    "nif": "00000000T",
+    "nombre": "Ane",
+    "apellido1": "Etxebarria",
+    "apellido2": "Ejemplo"
+  },
+  "subcapitulo": "2.1",
+  "operacion": "M00",
+  "ejercicio": "2026",
+  "esquema": "LROE_PF_140_2_1_Gastos_Confactura_AltaModifPeticion_V1_0_2.xsd",
+  "peticion": "peticion.xml",
+  "peticion_sha256": "c7684bcf2369c1fe44667a465b8c797692e4528e91766a9090a5f69b9d774ed2",
+  "base": "originales/lroe/servicio/2026-11-25T100315",
+  "motivo": "Reclasificación de los programas del primer trimestre.",
+  "huella_origen": "315e682f2aaddf97eec42be451b5b9f7f7cc21ab32d52f798aa6a1c7efc99139",
+  "traslado_origen": "",
+  "traslado_destino": "",
+  "estado": "enviado",
+  "criterio": "Cada escritura en el LROE es un expediente en originales/lroe/envios/<fecha>T<hora>-<nombre>/ con la petición XML validada contra el XSD oficial (peticion.xml) y su ficha (envio.json), que no se modifican. Cada hecho posterior es un fichero nuevo con su momento: el envío al entorno de pruebas o al real (<momento>-pruebas.json o <momento>-real.json, con la respuesta tal cual llega en <momento>-<servicio>-respuesta.xml), su verificación (<momento>-<servicio>-verificacion.json, con las páginas consultadas en pruebas) y la retirada (retirada.json). El envío real se apunta en real-inicio.json antes de llamar al servicio: si no queda su respuesta, el expediente queda sin respuesta y no se repite. Al real solo va una petición ensayada en pruebas con respuesta Correcto (y verificada sin diferencias en el 2.1 y el 3.1) e idéntica, por su huella, a la ensayada. Un ensayo posterior que solo responde «Registro duplicado» confirma que la anotación ya está en pruebas y no le quita validez. El expediente nace preparado; el envío real lo deja enviado si el servicio responde Correcto, parcial si acepta solo parte de los registros y rechazado en otro caso, con el estado de cada registro. Un expediente real no se reenvía: antes de preparar otra actuación se comprueba su resultado y lo anotado en el libro. Tras un envío real aceptado se consulta el LROE y se importa, para que el archivo refleje lo anotado. Un envío sin respuesta puede contrastarse con una consulta nueva: la conciliación y sus páginas se conservan sin sustituir el intento ni inventar un acuse. Si todo coincide queda confirmado por consulta; si hay diferencias sigue sin respuesta. Ningún resultado de consulta habilita repetir el envío.",
+  "registros": [
+    {
+      "clave": "2.1|B00000016||PM-2026-02|2026-02-12",
+      "titulo": "PROGRAMAS DE MUESTRA SL · PM-2026-02",
+      "estado": "Correcto",
+      "codigo": "",
+      "descripcion": "",
+      "cambios": [
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "629",
+          "despues": "623"
+        }
+      ]
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-03|2026-03-12",
+      "titulo": "PROGRAMAS DE MUESTRA SL · PM-2026-03",
+      "estado": "Correcto",
+      "codigo": "",
+      "descripcion": "",
+      "cambios": [
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "629",
+          "despues": "623"
+        }
+      ]
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-04|2026-04-12",
+      "titulo": "PROGRAMAS DE MUESTRA SL · PM-2026-04",
+      "estado": "Correcto",
+      "codigo": "",
+      "descripcion": "",
+      "cambios": [
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "629",
+          "despues": "623"
+        }
+      ]
+    }
+  ],
+  "documento": null,
+  "justificantes": [],
+  "factura_recibida": null,
+  "pruebas": {
+    "momento": "2026-11-25T10:03:37+01:00",
+    "servicio": "https://pruesarrerak.bizkaia.eus/N3B4000M/aurkezpena",
+    "tipo": "Correcto",
+    "codigo": "",
+    "mensaje": "",
+    "identificativo": "SIM-P-000194",
+    "peticion_sha256": "c7684bcf2369c1fe44667a465b8c797692e4528e91766a9090a5f69b9d774ed2",
+    "respuesta": "2026-11-25T100337-pruebas-respuesta.xml",
+    "presentacion": {
+      "fecha": "2026-11-25T10:03:38",
+      "nif": "00000000T"
+    },
+    "registros": [
+      {
+        "id": "2.1|B00000016||PM-2026-02|2026-02-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      },
+      {
+        "id": "2.1|B00000016||PM-2026-03|2026-03-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      },
+      {
+        "id": "2.1|B00000016||PM-2026-04|2026-04-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      }
+    ],
+    "verificacion": {
+      "momento": "2026-11-25T10:03:37+01:00",
+      "intento": "2026-11-25T10:03:37+01:00",
+      "consulta": "2026-11-25T100337-pruebas-consulta-p1.xml",
+      "discrepancias": []
+    }
+  },
+  "ensayo_valido": "2026-11-25T10:03:37+01:00",
+  "real": {
+    "momento": "2026-11-25T10:03:41+01:00",
+    "servicio": "https://sarrerak.bizkaia.eus/N3B4000M/aurkezpena",
+    "tipo": "Correcto",
+    "codigo": "",
+    "mensaje": "",
+    "identificativo": "SIM-P-000197",
+    "peticion_sha256": "c7684bcf2369c1fe44667a465b8c797692e4528e91766a9090a5f69b9d774ed2",
+    "respuesta": "2026-11-25T100341-real-respuesta.xml",
+    "presentacion": {
+      "fecha": "2026-11-25T10:03:42",
+      "nif": "00000000T"
+    },
+    "registros": [
+      {
+        "id": "2.1|B00000016||PM-2026-02|2026-02-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      },
+      {
+        "id": "2.1|B00000016||PM-2026-03|2026-03-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      },
+      {
+        "id": "2.1|B00000016||PM-2026-04|2026-04-12",
+        "estado": "Correcto",
+        "codigo": "",
+        "descripcion": ""
+      }
+    ],
+    "verificacion": {
+      "momento": "2026-11-25T10:03:41+01:00",
+      "intento": "2026-11-25T10:03:41+01:00",
+      "consulta": "originales/lroe/servicio/2026-11-25T100343",
+      "discrepancias": []
+    }
+  },
+  "conciliacion": null,
+  "conciliaciones": [],
+  "reintentables": [],
+  "bloqueo_real": ""
+}

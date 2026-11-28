@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "corte_exportaciones": "2026-11-25",
+  "importaciones": {
+    "inventario": "inventarios/importaciones.json",
+    "ultima": "2026-11-25",
+    "anterior": "2026-11-25",
+    "informe": "datos/importaciones/2026-11-25-7.json",
+    "informes": [
+      "datos/importaciones/2025-12-31.json",
+      "datos/importaciones/2026-11-25.json",
+      "datos/importaciones/2026-11-25-2.json",
+      "datos/importaciones/2026-11-25-3.json",
+      "datos/importaciones/2026-11-25-4.json",
+      "datos/importaciones/2026-11-25-5.json",
+      "datos/importaciones/2026-11-25-6.json",
+      "datos/importaciones/2026-11-25-7.json"
+    ]
+  },
+  "perfil": "asistencia/perfil-fiscal.json",
+  "estado_vigente": "asistencia/estado-fiscal.json",
+  "fuentes": "datos/fuentes.json",
+  "ejercicios": [
+    {
+      "ejercicio": 2025,
+      "lroe": {
+        "ingreso": 24,
+        "gasto": 54,
+        "bien": 2
+      },
+      "documentos_catalogados": 0,
+      "archivos": {
+        "lroe": "datos/ejercicios/2025/lroe.json",
+        "documentos": "datos/ejercicios/2025/documentos.json",
+        "iva": "datos/ejercicios/2025/iva.json"
+      },
+      "cobertura_fiscal_completa": null
+    },
+    {
+      "ejercicio": 2026,
+      "lroe": {
+        "ingreso": 19,
+        "gasto": 47,
+        "bien": 3
+      },
+      "documentos_catalogados": 0,
+      "archivos": {
+        "lroe": "datos/ejercicios/2026/lroe.json",
+        "documentos": "datos/ejercicios/2026/documentos.json",
+        "iva": "datos/ejercicios/2026/iva.json"
+      },
+      "cobertura_fiscal_completa": null
+    }
+  ],
+  "documentos_sin_ejercicio": "datos/documentos-sin-ejercicio.json",
+  "facturas_pdf": {
+    "inventario": "inventarios/facturas-lote-usuario.csv",
+    "archivos": 0,
+    "sin_anotacion_lroe": [],
+    "anotaciones_lroe_sin_pdf": [
+      "src-f5ba8da27a170815-1",
+      "src-f5ba8da27a170815-2",
+      "src-f5ba8da27a170815-3",
+      "src-f5ba8da27a170815-4",
+      "src-f5ba8da27a170815-5",
+      "src-f5ba8da27a170815-6",
+      "src-f5ba8da27a170815-7",
+      "src-f5ba8da27a170815-8",
+      "src-f5ba8da27a170815-9",
+      "src-f5ba8da27a170815-10",
+      "src-f5ba8da27a170815-11",
+      "src-f5ba8da27a170815-12",
+      "src-f5ba8da27a170815-13",
+      "src-f5ba8da27a170815-14",
+      "src-f5ba8da27a170815-15",
+      "src-f5ba8da27a170815-16",
+      "src-f5ba8da27a170815-17",
+      "src-f5ba8da27a170815-18",
+      "src-f5ba8da27a170815-19",
+      "src-f5ba8da27a170815-20",
+      "src-f5ba8da27a170815-21",
+      "src-f5ba8da27a170815-22",
+      "src-f5ba8da27a170815-23",
+      "src-f5ba8da27a170815-24",
+      "src-2b9ead8096dc41f2-1",
+      "src-2b9ead8096dc41f2-2",
+      "src-2b9ead8096dc41f2-3",
+      "src-2b9ead8096dc41f2-4",
+      "src-2b9ead8096dc41f2-5",
+      "src-2b9ead8096dc41f2-6",
+      "src-2b9ead8096dc41f2-7",
+      "src-2b9ead8096dc41f2-8",
+      "src-2b9ead8096dc41f2-9",
+      "src-2b9ead8096dc41f2-10",
+      "src-2b9ead8096dc41f2-11",
+      "src-2b9ead8096dc41f2-12",
+      "src-2b9ead8096dc41f2-13",
+      "src-2b9ead8096dc41f2-14",
+      "src-2b9ead8096dc41f2-15",
+      "src-2b9ead8096dc41f2-16",
+      "src-2b9ead8096dc41f2-17",
+      "src-2b9ead8096dc41f2-18",
+      "src-2b9ead8096dc41f2-19",
+      "src-2b9ead8096dc41f2-20",
+      "src-2b9ead8096dc41f2-21",
+      "src-2b9ead8096dc41f2-22",
+      "src-2b9ead8096dc41f2-23",
+      "src-2b9ead8096dc41f2-24",
+      "src-2b9ead8096dc41f2-25",
+      "src-2b9ead8096dc41f2-26",
+      "src-2b9ead8096dc41f2-27",
+      "src-2b9ead8096dc41f2-28",
+      "src-2b9ead8096dc41f2-29",
+      "src-2b9ead8096dc41f2-30",
+      "src-2b9ead8096dc41f2-31",
+      "src-2b9ead8096dc41f2-32",
+      "src-2b9ead8096dc41f2-33",
+      "src-2b9ead8096dc41f2-34",
+      "src-2b9ead8096dc41f2-35",
+      "src-2b9ead8096dc41f2-36",
+      "src-2b9ead8096dc41f2-37",
+      "src-2b9ead8096dc41f2-38",
+      "src-2b9ead8096dc41f2-39",
+      "src-2b9ead8096dc41f2-40",
+      "src-2b9ead8096dc41f2-41",
+      "src-2b9ead8096dc41f2-42",
+      "src-982990223c941ef8-1",
+      "src-982990223c941ef8-2",
+      "src-982990223c941ef8-3",
+      "src-982990223c941ef8-4",
+      "src-982990223c941ef8-5",
+      "src-982990223c941ef8-6",
+      "src-982990223c941ef8-7",
+      "src-982990223c941ef8-8",
+      "src-982990223c941ef8-9",
+      "src-982990223c941ef8-10",
+      "src-982990223c941ef8-11",
+      "src-982990223c941ef8-12",
+      "src-982990223c941ef8-13",
+      "src-982990223c941ef8-14",
+      "src-982990223c941ef8-15",
+      "src-982990223c941ef8-16",
+      "src-982990223c941ef8-17",
+      "src-982990223c941ef8-18",
+      "src-982990223c941ef8-19",
+      "src-9acc3955da3d268c-1",
+      "src-9acc3955da3d268c-2",
+      "src-9acc3955da3d268c-3",
+      "src-9acc3955da3d268c-4",
+      "src-9acc3955da3d268c-5",
+      "src-9acc3955da3d268c-6",
+      "src-9acc3955da3d268c-7",
+      "src-9acc3955da3d268c-8",
+      "src-9acc3955da3d268c-9",
+      "src-9acc3955da3d268c-10",
+      "src-9acc3955da3d268c-11",
+      "src-9acc3955da3d268c-12",
+      "src-9acc3955da3d268c-13",
+      "src-9acc3955da3d268c-14",
+      "src-9acc3955da3d268c-15",
+      "src-9acc3955da3d268c-16",
+      "src-9acc3955da3d268c-17",
+      "src-9acc3955da3d268c-18",
+      "src-9acc3955da3d268c-19",
+      "src-9acc3955da3d268c-20",
+      "src-9acc3955da3d268c-21",
+      "src-9acc3955da3d268c-22",
+      "src-9acc3955da3d268c-23",
+      "src-9acc3955da3d268c-24",
+      "src-9acc3955da3d268c-25",
+      "src-9acc3955da3d268c-26",
+      "src-9acc3955da3d268c-27",
+      "src-9acc3955da3d268c-28",
+      "src-9acc3955da3d268c-30",
+      "src-9acc3955da3d268c-31",
+      "src-9acc3955da3d268c-32",
+      "src-9acc3955da3d268c-33",
+      "src-9acc3955da3d268c-34",
+      "src-9acc3955da3d268c-35"
+    ]
+  },
+  "adjuntos_holded": {
+    "inventario": "inventarios/descargas-verificadas.json",
+    "archivos": 0,
+    "sin_copia_en_el_lote": []
+  },
+  "documentos_nas": "datos/documentos-nas.json",
+  "envios_lroe": "datos/lroe-envios.json",
+  "conjuntos": [
+    {
+      "ruta": "asistencia/configuracion-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/estado-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/facturas-recibidas.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/fuentes.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/lroe-gastos-2026.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/obligaciones.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/perfil-fiscal.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/recurrentes.json",
+      "grupo": "asistencia"
+    },
+    {
+      "ruta": "asistencia/tratamientos.json",
+      "grupo": "asistencia"
+    }
+  ],
+  "limites": [
+    "Organización por fecha de emisión u operación; la imputación fiscal se decide en cada declaración.",
+    "Se conservan abonos y registros anulados; no todos los registros entran en un cálculo fiscal.",
+    "El ejercicio en curso está abierto. La presencia de datos no acredita cobertura completa ni deducibilidad.",
+    "El catálogo documental no es una lista de liquidaciones vigentes. Consultar estado_fiscal y evidencia.",
+    "Los adjuntos de Holded y las facturas del NAS se enlazan a la anotación de la factura del lote que tiene su mismo SHA-256 («copia_identica»).",
+    "Las facturas PDF anteriores se enlazan a su anotación del LROE por el número que abre el nombre del archivo, o el del documento en Holded, con la serie delante o sin ella; si no coincide entero, por el número sin signos ni espacios («numero_aproximado»); si tampoco, por el número de una anotación sin factura que aparece en su texto («numero_en_el_texto»). «numero_compartido» significa que varias anotaciones llevan ese número.",
+    "Los PDF de facturas recibidas por Kuestor se enlazan solo por la identidad completa de la anotación del 2.1: emisor, serie, número y fecha de expedición. Hasta que aparezca en el libro real, el PDF y su expediente quedan registrados como fuentes sin anotación enlazada.",
+    "El NAS se cataloga según inventarios/smb-clasificacion.json; lo bancario y lo de terceros queda excluido y no se sirve."
+  ]
+}

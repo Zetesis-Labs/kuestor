@@ -1,0 +1,5 @@
+{
+  "criterio": "Una regla recurrente es un gasto sin factura del subcapítulo 2.2 que se repite cada mes con el mismo epígrafe, concepto e importe; el día es «ultimo» o un número del 1 al 28. Produce una anotación esperada por cada mes desde «primer_mes» hasta «ultimo_mes» (o hasta hoy) cuya fecha de operación ya haya llegado. Una excepción por mes cambia el importe o, con nulo, lo suprime. La identidad es la del LROE: fecha, epígrafe, concepto y línea 1. Frente al libro, una esperada cuadra si existe correcta con el mismo importe, falta si no existe (se da de alta), está anulada si existe anulada (se modifica, porque una anotación anulada no admite un alta nueva) y difiere si el importe es otro (se modifica). Las reglas no anotan nada: lo decide el titular al preparar y enviar.",
+  "esperadas": 22,
+  "pendientes": []
+}

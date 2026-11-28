@@ -1,0 +1,1606 @@
+{
+  "clave": {
+    "nif": "00000000T",
+    "modelo": "303",
+    "ejercicio": 2026,
+    "periodo": "2T"
+  },
+  "actual": {
+    "cifras": {
+      "23": "2656.50",
+      "24": "469.17",
+      "30": "469.17",
+      "31": "2187.33",
+      "32": "100.00",
+      "33": "2187.33",
+      "34": "0.00",
+      "36": "2187.33",
+      "38": "0.00",
+      "39": "0.00",
+      "40": "2187.33",
+      "41": "0.00",
+      "42": "0.00",
+      "43": "2187.33",
+      "65": "0.00",
+      "66": "0.00",
+      "67": "0.00",
+      "74": "2286.10",
+      "75": "480.09",
+      "76": "469.17",
+      "80": "2286.10",
+      "81": "480.09",
+      "82": "469.17",
+      "95": "0.00",
+      "96": "0.00",
+      "97": "0.00",
+      "98": "2286.10",
+      "99": "480.09",
+      "100": "469.17",
+      "200": "0.00",
+      "201": "0.00",
+      "07": "12650.00",
+      "08": "2656.50"
+    },
+    "fuentes": [
+      {
+        "ruta": "datos/ejercicios/2026/iva.json",
+        "sha256": "361195ca91c98b7f98b28b9507fdac2eeccb8ac5b479b7ac13c881278f28867d",
+        "clase": "fuente_calculo"
+      },
+      {
+        "ruta": "datos/ejercicios/2026/lroe.json",
+        "sha256": "93127019b8a4a87a5f31a5b7359bed1c08808ff3c3dbb3d6f69839d38203297a",
+        "clase": "fuente_calculo"
+      },
+      {
+        "ruta": "asistencia/lroe-gastos-2026.json",
+        "sha256": "6d942be90e0ec7fb518c8eb5a289076fcdc2ca69fc42b6fedec942c1f72070fa",
+        "clase": "fuente_calculo"
+      },
+      {
+        "ruta": "asistencia/modelos-iva.json",
+        "sha256": "843d37e20b7fcad9edb66cd6ff56190b2f87017f2e89343645618ae47ef568c9",
+        "clase": "fuente_calculo"
+      }
+    ],
+    "calculo_original": {
+      "modelo": "303",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "huella": "843d37e20b7fcad9edb66cd6ff56190b2f87017f2e89343645618ae47ef568c9",
+      "datos": {
+        "codigo_postal": "48001",
+        "telefono": "944000000",
+        "correo": "ane@demo.test",
+        "actividad_tipo": "1",
+        "actividad_epigrafe": "1",
+        "actividad_descripcion": "SERVICIOS PROFESIONALES",
+        "fecha_alta": "2024-01-01",
+        "regimen_general_revisado": true,
+        "fuente": "Alta censal inventada para la demostración",
+        "resultado": "compensar",
+        "iban": "",
+        "sin_existencias": false,
+        "manuales": null
+      },
+      "errores": [],
+      "avisos": [],
+      "exportable": true,
+      "motor": "modelo303/2026",
+      "declaracion": {
+        "Manuales": {},
+        "Ejercicio": 2026,
+        "Periodo": "2T",
+        "Declarante": {
+          "NIF": "00000000T",
+          "Nombre": "Etxebarria Ejemplo Ane",
+          "CodigoPostal": "48001",
+          "Telefono": "944000000",
+          "Correo": "ane@demo.test"
+        },
+        "Actividad": {
+          "Tipo": "1",
+          "Epigrafe": "1",
+          "Descripcion": "SERVICIOS PROFESIONALES"
+        },
+        "Casillas": {
+          "23": {
+            "Centimos": 265650,
+            "Presente": true
+          },
+          "24": {
+            "Centimos": 46917,
+            "Presente": true
+          },
+          "30": {
+            "Centimos": 46917,
+            "Presente": true
+          },
+          "31": {
+            "Centimos": 218733,
+            "Presente": true
+          },
+          "33": {
+            "Centimos": 218733,
+            "Presente": true
+          },
+          "34": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "36": {
+            "Centimos": 218733,
+            "Presente": true
+          },
+          "38": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "39": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "40": {
+            "Centimos": 218733,
+            "Presente": true
+          },
+          "41": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "42": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "43": {
+            "Centimos": 218733,
+            "Presente": true
+          },
+          "65": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "66": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "67": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "74": {
+            "Centimos": 228610,
+            "Presente": true
+          },
+          "75": {
+            "Centimos": 48009,
+            "Presente": true
+          },
+          "76": {
+            "Centimos": 46917,
+            "Presente": true
+          },
+          "80": {
+            "Centimos": 228610,
+            "Presente": true
+          },
+          "81": {
+            "Centimos": 48009,
+            "Presente": true
+          },
+          "82": {
+            "Centimos": 46917,
+            "Presente": true
+          },
+          "95": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "96": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "97": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "98": {
+            "Centimos": 228610,
+            "Presente": true
+          },
+          "99": {
+            "Centimos": 48009,
+            "Presente": true
+          },
+          "100": {
+            "Centimos": 46917,
+            "Presente": true
+          },
+          "200": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "201": {
+            "Centimos": 0,
+            "Presente": true
+          },
+          "07": {
+            "Centimos": 1265000,
+            "Presente": true
+          },
+          "08": {
+            "Centimos": 265650,
+            "Presente": true
+          }
+        },
+        "Porcentajes": {
+          "32": 100000,
+          "103": 0
+        },
+        "PorcentajeProrrataImpresion": 0,
+        "Marcas": {},
+        "Textos": null,
+        "ADevolver": false,
+        "SinActividad": false,
+        "TipoResultado": "I",
+        "Complementaria": false,
+        "DevengoManual": true,
+        "InformacionManual": true,
+        "ProrrataGeneral": false,
+        "ProrrataEspecial": false,
+        "CriterioCaja": false,
+        "Hidrocarburos": false,
+        "Pago": {
+          "IBAN": ""
+        },
+        "Fraccionamiento": {
+          "Desde": "",
+          "Hasta": "",
+          "Previo": false,
+          "Posterior": false
+        },
+        "TributacionCeroBizkaia": false
+      },
+      "simulacion": {
+        "incompleta": false,
+        "modelo": "303",
+        "casillas": [
+          {
+            "casilla": "07",
+            "concepto": "Base imponible al 21 %",
+            "importe": "12650.00",
+            "unidad": "",
+            "registros": [
+              "src-982990223c941ef8-6",
+              "src-982990223c941ef8-7",
+              "src-982990223c941ef8-8",
+              "src-982990223c941ef8-9",
+              "src-982990223c941ef8-10",
+              "src-982990223c941ef8-11"
+            ]
+          },
+          {
+            "casilla": "08",
+            "concepto": "Cuota devengada al 21 %",
+            "importe": "2656.50",
+            "unidad": "",
+            "registros": [
+              "src-982990223c941ef8-6",
+              "src-982990223c941ef8-7",
+              "src-982990223c941ef8-8",
+              "src-982990223c941ef8-9",
+              "src-982990223c941ef8-10",
+              "src-982990223c941ef8-11"
+            ]
+          },
+          {
+            "casilla": "23",
+            "concepto": "Total cuota devengada",
+            "importe": "2656.50",
+            "unidad": "",
+            "registros": [
+              "src-982990223c941ef8-6",
+              "src-982990223c941ef8-7",
+              "src-982990223c941ef8-8",
+              "src-982990223c941ef8-9",
+              "src-982990223c941ef8-10",
+              "src-982990223c941ef8-11"
+            ]
+          },
+          {
+            "casilla": "24",
+            "concepto": "IVA deducible en operaciones interiores",
+            "importe": "469.17",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "30",
+            "concepto": "Total a deducir",
+            "importe": "469.17",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "31",
+            "concepto": "Diferencia (23 - 30)",
+            "importe": "2187.33",
+            "unidad": "",
+            "registros": null
+          },
+          {
+            "casilla": "32",
+            "concepto": "Porcentaje de tributación en Bizkaia",
+            "importe": "100.00",
+            "unidad": "porcentaje",
+            "registros": null
+          },
+          {
+            "casilla": "33",
+            "concepto": "Cuota atribuible a Bizkaia",
+            "importe": "2187.33",
+            "unidad": "",
+            "registros": null
+          },
+          {
+            "casilla": "34",
+            "concepto": "Cuotas a compensar de períodos anteriores",
+            "importe": "0.00",
+            "unidad": "",
+            "registros": null
+          },
+          {
+            "casilla": "36",
+            "concepto": "Resultado de la liquidación",
+            "importe": "2187.33",
+            "unidad": "",
+            "registros": null
+          },
+          {
+            "casilla": "40",
+            "concepto": "A ingresar",
+            "importe": "2187.33",
+            "unidad": "",
+            "registros": null
+          },
+          {
+            "casilla": "98",
+            "concepto": "Base imponible soportada",
+            "importe": "2286.10",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "99",
+            "concepto": "Cuota soportada",
+            "importe": "480.09",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "100",
+            "concepto": "Cuota deducible",
+            "importe": "469.17",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "74",
+            "concepto": "Gastos al 21 %: base imponible",
+            "importe": "2286.10",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "75",
+            "concepto": "Gastos al 21 %: cuota soportada",
+            "importe": "480.09",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "76",
+            "concepto": "Gastos al 21 %: cuota deducible",
+            "importe": "469.17",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "80",
+            "concepto": "Total gastos: base imponible",
+            "importe": "2286.10",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "81",
+            "concepto": "Total gastos: cuota soportada",
+            "importe": "480.09",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          },
+          {
+            "casilla": "82",
+            "concepto": "Total gastos: cuota deducible",
+            "importe": "469.17",
+            "unidad": "",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          }
+        ],
+        "gastos_por_tipo": [
+          {
+            "tipo": "21",
+            "base": "2286.10",
+            "soportada": "480.09",
+            "deducible": "469.17",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ]
+          }
+        ],
+        "diferencias": [],
+        "avisos": [
+          {
+            "codigo": "sin_declaracion",
+            "gravedad": "alta",
+            "texto": "El plazo terminó el 27/07/2026 y no hay 303 en el archivo.",
+            "casilla": null,
+            "registros": null,
+            "fondo": null
+          },
+          {
+            "codigo": "deducible_por_debajo_de_soportada",
+            "gravedad": "baja",
+            "texto": "El LROE registra 480,09 € de cuota soportada y solo 469,17 € deducible: la 30 incluye solo las cuotas que Kuestor recompone; revisa por separado las operaciones no recompuestas.",
+            "casilla": "30",
+            "registros": [
+              "src-9acc3955da3d268c-11",
+              "src-9acc3955da3d268c-12",
+              "src-9acc3955da3d268c-13",
+              "src-9acc3955da3d268c-14",
+              "src-9acc3955da3d268c-15",
+              "src-9acc3955da3d268c-16",
+              "src-9acc3955da3d268c-17",
+              "src-9acc3955da3d268c-18",
+              "src-9acc3955da3d268c-19",
+              "src-9acc3955da3d268c-20",
+              "src-9acc3955da3d268c-35"
+            ],
+            "fondo": [
+              "480.09",
+              "469.17"
+            ]
+          }
+        ]
+      }
+    },
+    "huella_documento": "073b3a249c1a43f78fa2726f4745c57d383332bb879be839f3d06d9beac360e0",
+    "advertencias": [
+      "El plazo terminó el 27/07/2026 y no hay 303 en el archivo.",
+      "El LROE registra 480,09 € de cuota soportada y solo 469,17 € deducible: la 30 incluye solo las cuotas que Kuestor recompone; revisa por separado las operaciones no recompuestas."
+    ],
+    "incompleta": false
+  },
+  "huella_actual": "478f34c2ae23cb6fcda6f62bf7110efcab0e14f37e3011856a88a27f43a58180",
+  "versiones": [
+    {
+      "version": {
+        "id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+        "sha256": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+        "clave": {
+          "nif": "00000000T",
+          "modelo": "303",
+          "ejercicio": 2026,
+          "periodo": "2T"
+        },
+        "momento": "2026-07-20T08:00:01Z",
+        "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+        "instantanea": {
+          "cifras": {
+            "23": "2656.50",
+            "24": "469.17",
+            "30": "469.17",
+            "31": "2187.33",
+            "32": "100.00",
+            "33": "2187.33",
+            "34": "0.00",
+            "36": "2187.33",
+            "38": "0.00",
+            "39": "0.00",
+            "40": "2187.33",
+            "41": "0.00",
+            "42": "0.00",
+            "43": "2187.33",
+            "65": "0.00",
+            "66": "0.00",
+            "67": "0.00",
+            "74": "2286.10",
+            "75": "480.09",
+            "76": "469.17",
+            "80": "2286.10",
+            "81": "480.09",
+            "82": "469.17",
+            "95": "0.00",
+            "96": "0.00",
+            "97": "0.00",
+            "98": "2286.10",
+            "99": "480.09",
+            "100": "469.17",
+            "200": "0.00",
+            "201": "0.00",
+            "07": "12650.00",
+            "08": "2656.50"
+          },
+          "fuentes": [
+            {
+              "ruta": "datos/ejercicios/2026/iva.json",
+              "sha256": "361195ca91c98b7f98b28b9507fdac2eeccb8ac5b479b7ac13c881278f28867d",
+              "clase": "fuente_calculo"
+            },
+            {
+              "ruta": "datos/ejercicios/2026/lroe.json",
+              "sha256": "93127019b8a4a87a5f31a5b7359bed1c08808ff3c3dbb3d6f69839d38203297a",
+              "clase": "fuente_calculo"
+            },
+            {
+              "ruta": "asistencia/lroe-gastos-2026.json",
+              "sha256": "6d942be90e0ec7fb518c8eb5a289076fcdc2ca69fc42b6fedec942c1f72070fa",
+              "clase": "fuente_calculo"
+            },
+            {
+              "ruta": "asistencia/modelos-iva.json",
+              "sha256": "843d37e20b7fcad9edb66cd6ff56190b2f87017f2e89343645618ae47ef568c9",
+              "clase": "fuente_calculo"
+            }
+          ],
+          "calculo_original": {
+            "modelo": "303",
+            "ejercicio": 2026,
+            "periodo": "2T",
+            "huella": "843d37e20b7fcad9edb66cd6ff56190b2f87017f2e89343645618ae47ef568c9",
+            "datos": {
+              "codigo_postal": "48001",
+              "telefono": "944000000",
+              "correo": "ane@demo.test",
+              "actividad_tipo": "1",
+              "actividad_epigrafe": "1",
+              "actividad_descripcion": "SERVICIOS PROFESIONALES",
+              "fecha_alta": "2024-01-01",
+              "regimen_general_revisado": true,
+              "fuente": "Alta censal inventada para la demostración",
+              "resultado": "compensar",
+              "iban": "",
+              "sin_existencias": false,
+              "manuales": null
+            },
+            "errores": [],
+            "avisos": [],
+            "exportable": true,
+            "motor": "modelo303/2026",
+            "declaracion": {
+              "Manuales": {},
+              "Ejercicio": 2026,
+              "Periodo": "2T",
+              "Declarante": {
+                "NIF": "00000000T",
+                "Nombre": "Etxebarria Ejemplo Ane",
+                "CodigoPostal": "48001",
+                "Telefono": "944000000",
+                "Correo": "ane@demo.test"
+              },
+              "Actividad": {
+                "Tipo": "1",
+                "Epigrafe": "1",
+                "Descripcion": "SERVICIOS PROFESIONALES"
+              },
+              "Casillas": {
+                "23": {
+                  "Centimos": 265650,
+                  "Presente": true
+                },
+                "24": {
+                  "Centimos": 46917,
+                  "Presente": true
+                },
+                "30": {
+                  "Centimos": 46917,
+                  "Presente": true
+                },
+                "31": {
+                  "Centimos": 218733,
+                  "Presente": true
+                },
+                "33": {
+                  "Centimos": 218733,
+                  "Presente": true
+                },
+                "34": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "36": {
+                  "Centimos": 218733,
+                  "Presente": true
+                },
+                "38": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "39": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "40": {
+                  "Centimos": 218733,
+                  "Presente": true
+                },
+                "41": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "42": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "43": {
+                  "Centimos": 218733,
+                  "Presente": true
+                },
+                "65": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "66": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "67": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "74": {
+                  "Centimos": 228610,
+                  "Presente": true
+                },
+                "75": {
+                  "Centimos": 48009,
+                  "Presente": true
+                },
+                "76": {
+                  "Centimos": 46917,
+                  "Presente": true
+                },
+                "80": {
+                  "Centimos": 228610,
+                  "Presente": true
+                },
+                "81": {
+                  "Centimos": 48009,
+                  "Presente": true
+                },
+                "82": {
+                  "Centimos": 46917,
+                  "Presente": true
+                },
+                "95": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "96": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "97": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "98": {
+                  "Centimos": 228610,
+                  "Presente": true
+                },
+                "99": {
+                  "Centimos": 48009,
+                  "Presente": true
+                },
+                "100": {
+                  "Centimos": 46917,
+                  "Presente": true
+                },
+                "200": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "201": {
+                  "Centimos": 0,
+                  "Presente": true
+                },
+                "07": {
+                  "Centimos": 1265000,
+                  "Presente": true
+                },
+                "08": {
+                  "Centimos": 265650,
+                  "Presente": true
+                }
+              },
+              "Porcentajes": {
+                "32": 100000,
+                "103": 0
+              },
+              "PorcentajeProrrataImpresion": 0,
+              "Marcas": {},
+              "Textos": null,
+              "ADevolver": false,
+              "SinActividad": false,
+              "TipoResultado": "I",
+              "Complementaria": false,
+              "DevengoManual": true,
+              "InformacionManual": true,
+              "ProrrataGeneral": false,
+              "ProrrataEspecial": false,
+              "CriterioCaja": false,
+              "Hidrocarburos": false,
+              "Pago": {
+                "IBAN": ""
+              },
+              "Fraccionamiento": {
+                "Desde": "",
+                "Hasta": "",
+                "Previo": false,
+                "Posterior": false
+              },
+              "TributacionCeroBizkaia": false
+            },
+            "simulacion": {
+              "incompleta": false,
+              "modelo": "303",
+              "casillas": [
+                {
+                  "casilla": "07",
+                  "concepto": "Base imponible al 21 %",
+                  "importe": "12650.00",
+                  "unidad": "",
+                  "registros": [
+                    "src-982990223c941ef8-6",
+                    "src-982990223c941ef8-7",
+                    "src-982990223c941ef8-8",
+                    "src-982990223c941ef8-9",
+                    "src-982990223c941ef8-10",
+                    "src-982990223c941ef8-11"
+                  ]
+                },
+                {
+                  "casilla": "08",
+                  "concepto": "Cuota devengada al 21 %",
+                  "importe": "2656.50",
+                  "unidad": "",
+                  "registros": [
+                    "src-982990223c941ef8-6",
+                    "src-982990223c941ef8-7",
+                    "src-982990223c941ef8-8",
+                    "src-982990223c941ef8-9",
+                    "src-982990223c941ef8-10",
+                    "src-982990223c941ef8-11"
+                  ]
+                },
+                {
+                  "casilla": "23",
+                  "concepto": "Total cuota devengada",
+                  "importe": "2656.50",
+                  "unidad": "",
+                  "registros": [
+                    "src-982990223c941ef8-6",
+                    "src-982990223c941ef8-7",
+                    "src-982990223c941ef8-8",
+                    "src-982990223c941ef8-9",
+                    "src-982990223c941ef8-10",
+                    "src-982990223c941ef8-11"
+                  ]
+                },
+                {
+                  "casilla": "24",
+                  "concepto": "IVA deducible en operaciones interiores",
+                  "importe": "469.17",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "30",
+                  "concepto": "Total a deducir",
+                  "importe": "469.17",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "31",
+                  "concepto": "Diferencia (23 - 30)",
+                  "importe": "2187.33",
+                  "unidad": "",
+                  "registros": null
+                },
+                {
+                  "casilla": "32",
+                  "concepto": "Porcentaje de tributación en Bizkaia",
+                  "importe": "100.00",
+                  "unidad": "porcentaje",
+                  "registros": null
+                },
+                {
+                  "casilla": "33",
+                  "concepto": "Cuota atribuible a Bizkaia",
+                  "importe": "2187.33",
+                  "unidad": "",
+                  "registros": null
+                },
+                {
+                  "casilla": "34",
+                  "concepto": "Cuotas a compensar de períodos anteriores",
+                  "importe": "0.00",
+                  "unidad": "",
+                  "registros": null
+                },
+                {
+                  "casilla": "36",
+                  "concepto": "Resultado de la liquidación",
+                  "importe": "2187.33",
+                  "unidad": "",
+                  "registros": null
+                },
+                {
+                  "casilla": "40",
+                  "concepto": "A ingresar",
+                  "importe": "2187.33",
+                  "unidad": "",
+                  "registros": null
+                },
+                {
+                  "casilla": "98",
+                  "concepto": "Base imponible soportada",
+                  "importe": "2286.10",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "99",
+                  "concepto": "Cuota soportada",
+                  "importe": "480.09",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "100",
+                  "concepto": "Cuota deducible",
+                  "importe": "469.17",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "74",
+                  "concepto": "Gastos al 21 %: base imponible",
+                  "importe": "2286.10",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "75",
+                  "concepto": "Gastos al 21 %: cuota soportada",
+                  "importe": "480.09",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "76",
+                  "concepto": "Gastos al 21 %: cuota deducible",
+                  "importe": "469.17",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "80",
+                  "concepto": "Total gastos: base imponible",
+                  "importe": "2286.10",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "81",
+                  "concepto": "Total gastos: cuota soportada",
+                  "importe": "480.09",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                },
+                {
+                  "casilla": "82",
+                  "concepto": "Total gastos: cuota deducible",
+                  "importe": "469.17",
+                  "unidad": "",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                }
+              ],
+              "gastos_por_tipo": [
+                {
+                  "tipo": "21",
+                  "base": "2286.10",
+                  "soportada": "480.09",
+                  "deducible": "469.17",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ]
+                }
+              ],
+              "diferencias": [],
+              "avisos": [
+                {
+                  "codigo": "sin_declaracion",
+                  "gravedad": "alta",
+                  "texto": "El plazo terminó el 27/07/2026 y no hay 303 en el archivo.",
+                  "casilla": null,
+                  "registros": null,
+                  "fondo": null
+                },
+                {
+                  "codigo": "deducible_por_debajo_de_soportada",
+                  "gravedad": "baja",
+                  "texto": "El LROE registra 480,09 € de cuota soportada y solo 469,17 € deducible: la 30 incluye solo las cuotas que Kuestor recompone; revisa por separado las operaciones no recompuestas.",
+                  "casilla": "30",
+                  "registros": [
+                    "src-9acc3955da3d268c-11",
+                    "src-9acc3955da3d268c-12",
+                    "src-9acc3955da3d268c-13",
+                    "src-9acc3955da3d268c-14",
+                    "src-9acc3955da3d268c-15",
+                    "src-9acc3955da3d268c-16",
+                    "src-9acc3955da3d268c-17",
+                    "src-9acc3955da3d268c-18",
+                    "src-9acc3955da3d268c-19",
+                    "src-9acc3955da3d268c-20",
+                    "src-9acc3955da3d268c-35"
+                  ],
+                  "fondo": [
+                    "480.09",
+                    "469.17"
+                  ]
+                }
+              ]
+            }
+          },
+          "huella_documento": "073b3a249c1a43f78fa2726f4745c57d383332bb879be839f3d06d9beac360e0",
+          "advertencias": [
+            "El plazo terminó el 27/07/2026 y no hay 303 en el archivo.",
+            "El LROE registra 480,09 € de cuota soportada y solo 469,17 € deducible: la 30 incluye solo las cuotas que Kuestor recompone; revisa por separado las operaciones no recompuestas."
+          ],
+          "incompleta": false
+        },
+        "requiere_resolucion": false
+      },
+      "estado": {
+        "ultimo_intento": {
+          "id": "05e5b234523dc095529459c3b1c4b5b53e43dac6976ae47d56c49645804a1d26",
+          "tipo": "presentacion",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:03Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "declaracion": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {
+                "23": "2656.50",
+                "24": "469.17",
+                "30": "469.17",
+                "31": "2187.33",
+                "32": "100.00",
+                "33": "2187.33",
+                "34": "0.00",
+                "36": "2188.33",
+                "38": "0.00",
+                "39": "0.00",
+                "40": "2187.33",
+                "41": "0.00",
+                "42": "0.00",
+                "43": "2187.33",
+                "65": "0.00",
+                "66": "0.00",
+                "67": "0.00",
+                "74": "2286.10",
+                "75": "480.09",
+                "76": "469.17",
+                "80": "2286.10",
+                "81": "480.09",
+                "82": "469.17",
+                "95": "0.00",
+                "96": "0.00",
+                "97": "0.00",
+                "98": "2286.10",
+                "99": "480.09",
+                "100": "469.17",
+                "200": "0.00",
+                "201": "0.00",
+                "07": "12650.00",
+                "08": "2656.50"
+              }
+            }
+          },
+          "justificante": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "2026-07-20 10:30:00",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {}
+            }
+          },
+          "contraste": {
+            "verificado": false,
+            "pendientes": [
+              "Cifra 36 ausente o distinta en declaración"
+            ]
+          }
+        },
+        "estado": "presentado_pendiente",
+        "pago": {
+          "estado": "pendiente"
+        },
+        "contraste": {
+          "verificado": false,
+          "pendientes": [
+            "Cifra 36 ausente o distinta en declaración"
+          ]
+        },
+        "actual_difiere": false,
+        "efectiva": false,
+        "documento_preparado": {
+          "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+          "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
+          "clase": "preparado"
+        },
+        "presentacion": {
+          "id": "05e5b234523dc095529459c3b1c4b5b53e43dac6976ae47d56c49645804a1d26",
+          "tipo": "presentacion",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:03Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "declaracion": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {
+                "23": "2656.50",
+                "24": "469.17",
+                "30": "469.17",
+                "31": "2187.33",
+                "32": "100.00",
+                "33": "2187.33",
+                "34": "0.00",
+                "36": "2188.33",
+                "38": "0.00",
+                "39": "0.00",
+                "40": "2187.33",
+                "41": "0.00",
+                "42": "0.00",
+                "43": "2187.33",
+                "65": "0.00",
+                "66": "0.00",
+                "67": "0.00",
+                "74": "2286.10",
+                "75": "480.09",
+                "76": "469.17",
+                "80": "2286.10",
+                "81": "480.09",
+                "82": "469.17",
+                "95": "0.00",
+                "96": "0.00",
+                "97": "0.00",
+                "98": "2286.10",
+                "99": "480.09",
+                "100": "469.17",
+                "200": "0.00",
+                "201": "0.00",
+                "07": "12650.00",
+                "08": "2656.50"
+              }
+            }
+          },
+          "justificante": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "2026-07-20 10:30:00",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {}
+            }
+          },
+          "contraste": {
+            "verificado": false,
+            "pendientes": [
+              "Cifra 36 ausente o distinta en declaración"
+            ]
+          }
+        }
+      },
+      "hechos": [
+        {
+          "id": "38388fb27144b5f3c24a9ac7295e973a2170f2bffc7dc5019daf10c7556550a3",
+          "tipo": "documento_preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:01Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95.303",
+            "sha256": "27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "7cfbdaf116585e6a8d27a2b58772cb37962c4c9f5cd202bf067ef93ea9df09d8",
+          "tipo": "documento_preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:01Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07.json",
+            "sha256": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "9a9ac70c528fc4dee48b822c8444c816ff5dbab1e6ed04259308c691503c5524",
+          "tipo": "documento_preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:01Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+            "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "05e5b234523dc095529459c3b1c4b5b53e43dac6976ae47d56c49645804a1d26",
+          "tipo": "presentacion",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "momento": "2026-07-20T08:00:03Z",
+          "actor": "ba4b5eec-9665-55c5-901e-f4d27a8d6dcb",
+          "declaracion": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {
+                "23": "2656.50",
+                "24": "469.17",
+                "30": "469.17",
+                "31": "2187.33",
+                "32": "100.00",
+                "33": "2187.33",
+                "34": "0.00",
+                "36": "2188.33",
+                "38": "0.00",
+                "39": "0.00",
+                "40": "2187.33",
+                "41": "0.00",
+                "42": "0.00",
+                "43": "2187.33",
+                "65": "0.00",
+                "66": "0.00",
+                "67": "0.00",
+                "74": "2286.10",
+                "75": "480.09",
+                "76": "469.17",
+                "80": "2286.10",
+                "81": "480.09",
+                "82": "469.17",
+                "95": "0.00",
+                "96": "0.00",
+                "97": "0.00",
+                "98": "2286.10",
+                "99": "480.09",
+                "100": "469.17",
+                "200": "0.00",
+                "201": "0.00",
+                "07": "12650.00",
+                "08": "2656.50"
+              }
+            }
+          },
+          "justificante": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "2026-07-20 10:30:00",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {}
+            }
+          },
+          "contraste": {
+            "verificado": false,
+            "pendientes": [
+              "Cifra 36 ausente o distinta en declaración"
+            ]
+          }
+        }
+      ],
+      "documentos": [
+        {
+          "id": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779-justificante",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "nombre": "justificante-303-2t.pdf",
+          "url": "/archivo/expedientes/documento?ejercicio=2026&id=220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779-justificante&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779.pdf",
+            "sha256": "220f212dbeedbb086bee42e38eeca39f067a44d380ce107118a9ef21846d4779",
+            "clase": "justificante",
+            "observado": {
+              "fecha_presentacion": "2026-07-20 10:30:00",
+              "bloqueos": [],
+              "nif": "00000000T",
+              "modelo": "303",
+              "ejercicio": 2026,
+              "periodo": "2T",
+              "registro": "G2026070001B",
+              "cifras": {}
+            }
+          }
+        },
+        {
+          "id": "27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95-preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "nombre": "modelo-303.303",
+          "url": "/archivo/expedientes/documento?ejercicio=2026&id=27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95-preparado&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95.303",
+            "sha256": "27687b3970cea6cbd75bd43ca235044d29d39d5ac7cd34063d702c3d66a34d95",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e-preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "nombre": "modelo-303.pdf",
+          "url": "/archivo/expedientes/documento?ejercicio=2026&id=61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e-preparado&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e.pdf",
+            "sha256": "61e44b2a9146ae4073d8e646b5b973a9c2deef9574b75f3de5313008d30afe0e",
+            "clase": "preparado"
+          }
+        },
+        {
+          "id": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07-preparado",
+          "version_id": "d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "nombre": "modelo-303.json",
+          "url": "/archivo/expedientes/documento?ejercicio=2026&id=a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07-preparado&modelo=303&periodo=2T&version_id=d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344",
+          "documento": {
+            "ruta": "originales/declaraciones/303-2026-2T/versiones/d68e343f119b94297d782049ce06cc3b916739848196db1066c2383957ab1344/documentos/a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07.json",
+            "sha256": "a27912771e0c80882b8a5513164c6cc49aa9b68e879f2ecace2dccbda2029f07",
+            "clase": "preparado"
+          }
+        }
+      ]
+    }
+  ]
+}

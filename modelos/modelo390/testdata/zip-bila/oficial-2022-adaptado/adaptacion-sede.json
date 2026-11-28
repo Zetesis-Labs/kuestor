@@ -1,0 +1,19 @@
+{
+  "origen": "modelos/modelo390/testdata/sede/modelo390-oficial-2022.txt",
+  "sha256": "69e7bdf617baa76dd287f7691a4ed254df7a406573bb666f870b8a0c62364829",
+  "ejercicio_origen": "2022",
+  "ejercicio_destino": 2025,
+  "cambios": [
+    "Ejercicio sustituido por el del módulo fijado",
+    "Identidad sustituida por ANA PRUEBA GOMEZ / 00000000T",
+    "Ausencia de marca sin actividad trasladada como false",
+    "Marcas S/X y N trasladadas a booleanos públicos",
+    "Porcentaje 390/195 también asignado a porProrrEnt, campo persistido del que se recupera porcentaje"
+  ],
+  "cifras": "Se conservan todas las cifras y ausencias del ejemplo; no se añaden totales ni se recalcula",
+  "facturas": {
+    "E": 1,
+    "R": 1
+  },
+  "prorratas": 1
+}

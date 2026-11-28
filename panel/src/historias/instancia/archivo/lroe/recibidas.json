@@ -1,0 +1,252 @@
+{
+  "facturas": [
+    {
+      "ruta": "originales/facturas-recibidas/gestoria-noviembre.pdf",
+      "sha256": "596af1cbe518c8063220bef321f82f9879430ddee15884f2d28062e4feafa641",
+      "revision": "6d22b4e234be0c7d1ce9736f25a2c5836d07c142cfc70a3f2eb5b2af33114e36",
+      "ejercicio": "2026",
+      "factura": {
+        "emisor_nif": "B00000011",
+        "emisor_pais": "",
+        "emisor_tipo_id": "",
+        "emisor_id": "",
+        "emisor_nombre": "GESTORÍA MODELO SL",
+        "serie": "",
+        "numero": "G/26/11",
+        "fecha_expedicion": "2026-11-17",
+        "fecha_operacion": "2026-11-17",
+        "fecha_recepcion": "2026-11-17",
+        "tipo_factura": "F1",
+        "rectificativa": null,
+        "descripcion": "Servicio facturado por GESTORÍA MODELO SL",
+        "clave": "01",
+        "importe_total": "217.80",
+        "lineas": [
+          {
+            "BaseImponible": "180.00",
+            "BienAfectoIRPFYOIVA": "N",
+            "Concepto": "623",
+            "CuotaIVADeducible": "37.80",
+            "CuotaIVASoportada": "37.80",
+            "Epigrafe": "276300",
+            "ImporteGastoIRPF": "180.00",
+            "InversionSujetoPasivo": "N",
+            "TipoImpositivo": "21.00"
+          }
+        ],
+        "nota": ""
+      },
+      "expediente": "originales/lroe/envios/2026-11-25T100234-recibida-596af1cbe518",
+      "estado": "preparado",
+      "clave": "2.1|B00000011||G/26/11|2026-11-17"
+    },
+    {
+      "ruta": "originales/facturas-recibidas/mantenimiento-noviembre.pdf",
+      "sha256": "35d9272bbc3b3ec824b3a47da4d269ee9b69fb9ad38797f6217e7795afb17a06",
+      "revision": "35c8c3539bcd757e9a0dc79022012a41a6dee23e193b6a31bee037dc1991a7b2",
+      "ejercicio": "2026",
+      "factura": {
+        "emisor_nif": "B00000014",
+        "emisor_pais": "",
+        "emisor_tipo_id": "",
+        "emisor_id": "",
+        "emisor_nombre": "INFORMÁTICA DE MUESTRA SL",
+        "serie": "",
+        "numero": "INF-2026-0402",
+        "fecha_expedicion": "2026-11-10",
+        "fecha_operacion": "2026-11-10",
+        "fecha_recepcion": "2026-11-10",
+        "tipo_factura": "F1",
+        "rectificativa": null,
+        "descripcion": "Servicio facturado por INFORMÁTICA DE MUESTRA SL",
+        "clave": "01",
+        "importe_total": "114.95",
+        "lineas": [
+          {
+            "BaseImponible": "95.00",
+            "BienAfectoIRPFYOIVA": "N",
+            "Concepto": "629",
+            "CuotaIVADeducible": "19.95",
+            "CuotaIVASoportada": "19.95",
+            "Epigrafe": "276300",
+            "ImporteGastoIRPF": "95.00",
+            "InversionSujetoPasivo": "N",
+            "TipoImpositivo": "21.00"
+          }
+        ],
+        "nota": ""
+      },
+      "expediente": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b",
+      "estado": "preparado",
+      "clave": "2.1|B00000014||INF-2026-0402|2026-11-10"
+    },
+    {
+      "ruta": "originales/facturas-recibidas/papeleria-noviembre.pdf",
+      "sha256": "b04655c4b6ee50451fc7298d16d1ff6621571bc94a9e844fff4bb091282cf3f7",
+      "revision": "f1e85dfa3143eac40a473002360239fc81b1d0aefba7946e7359addbb01032bd",
+      "ejercicio": "2026",
+      "factura": {
+        "emisor_nif": "B00000015",
+        "emisor_pais": "",
+        "emisor_tipo_id": "",
+        "emisor_id": "",
+        "emisor_nombre": "PAPELERÍA EJEMPLO SL",
+        "serie": "",
+        "numero": "P-26-0231",
+        "fecha_expedicion": "2026-11-04",
+        "fecha_operacion": "2026-11-04",
+        "fecha_recepcion": "2026-11-04",
+        "tipo_factura": "F1",
+        "rectificativa": null,
+        "descripcion": "Servicio facturado por PAPELERÍA EJEMPLO SL",
+        "clave": "01",
+        "importe_total": "259.55",
+        "lineas": [
+          {
+            "BaseImponible": "214.50",
+            "BienAfectoIRPFYOIVA": "N",
+            "Concepto": "602",
+            "CuotaIVADeducible": "45.05",
+            "CuotaIVASoportada": "45.05",
+            "Epigrafe": "276300",
+            "ImporteGastoIRPF": "214.50",
+            "InversionSujetoPasivo": "N",
+            "TipoImpositivo": "21.00"
+          }
+        ],
+        "nota": ""
+      },
+      "expediente": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee",
+      "estado": "enviado",
+      "clave": "2.1|B00000015||P-26-0231|2026-11-04"
+    },
+    {
+      "ruta": "originales/facturas-recibidas/programas-noviembre.pdf",
+      "sha256": "8336308bfab66c2a28787168594bffed757cc6bf53a697dcc1f1ca839a3824e9",
+      "revision": "c38ab942b5e861642165c13a01c2993f8304e759f2672bc03e341802b45027ca",
+      "ejercicio": "2026",
+      "factura": {
+        "emisor_nif": "B00000016",
+        "emisor_pais": "",
+        "emisor_tipo_id": "",
+        "emisor_id": "",
+        "emisor_nombre": "PROGRAMAS DE MUESTRA SL",
+        "serie": "",
+        "numero": "PM-2026-11",
+        "fecha_expedicion": "2026-11-12",
+        "fecha_operacion": "2026-11-12",
+        "fecha_recepcion": "2026-11-12",
+        "tipo_factura": "F1",
+        "rectificativa": null,
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "clave": "01",
+        "importe_total": "35.09",
+        "lineas": [
+          {
+            "BaseImponible": "29.00",
+            "BienAfectoIRPFYOIVA": "N",
+            "Concepto": "629",
+            "CuotaIVADeducible": "6.09",
+            "CuotaIVASoportada": "6.09",
+            "Epigrafe": "276300",
+            "ImporteGastoIRPF": "29.00",
+            "InversionSujetoPasivo": "N",
+            "TipoImpositivo": "21.00"
+          }
+        ],
+        "nota": ""
+      },
+      "expediente": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6",
+      "estado": "preparado",
+      "clave": "2.1|B00000016||PM-2026-11|2026-11-12"
+    },
+    {
+      "ruta": "originales/facturas-recibidas/telefono-noviembre.pdf",
+      "sha256": "f5c3aa8e20ae33a54f20c6d19c71abedfddab6cefaed629c64d0f73ae8c87668",
+      "revision": "418a4c9a14ecec487f438e44a2a5aa3076eb4351048f7741e447d4e86848e51a",
+      "ejercicio": "2026",
+      "factura": {
+        "emisor_nif": "A00000013",
+        "emisor_pais": "",
+        "emisor_tipo_id": "",
+        "emisor_id": "",
+        "emisor_nombre": "TELEFONÍA INVENTADA SA",
+        "serie": "",
+        "numero": "T26110418",
+        "fecha_expedicion": "2026-11-05",
+        "fecha_operacion": "2026-11-05",
+        "fecha_recepcion": "2026-11-05",
+        "tipo_factura": "F1",
+        "rectificativa": null,
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "clave": "01",
+        "importe_total": "41.99",
+        "lineas": [
+          {
+            "BaseImponible": "34.70",
+            "BienAfectoIRPFYOIVA": "N",
+            "Concepto": "628",
+            "CuotaIVADeducible": "7.29",
+            "CuotaIVASoportada": "7.29",
+            "Epigrafe": "276300",
+            "ImporteGastoIRPF": "34.70",
+            "InversionSujetoPasivo": "N",
+            "TipoImpositivo": "21.00"
+          }
+        ],
+        "nota": ""
+      },
+      "expediente": "originales/lroe/envios/2026-11-25T100240-recibida-f5c3aa8e20ae",
+      "estado": "retirado",
+      "clave": "2.1|A00000013||T26110418|2026-11-05"
+    }
+  ],
+  "opciones": {
+    "BienAfectoIRPFYOIVA": {
+      "I": "Adquisición de un bien de inversión a efectos del IVA y afecto a la actividad en el IRPF",
+      "N": "Adquisición de un bien que no se considera ni bien de inversión a efectos del IVA ni bien afecto a la actividad en el IRPF",
+      "R": "Adquisición de un bien afecto a la actividad en el IRPF, pero que no es bien de inversión a efectos del IVA"
+    },
+    "Concepto": {
+      "65": "Otros gastos de gestión",
+      "66": "Gastos financieros",
+      "67": "Gastos excepcionales",
+      "69": "Pérdidas por deterioro y otras dotaciones",
+      "600": "Compras de mercaderías",
+      "601": "Compras de materias primas",
+      "602": "Compras de otros aprovisionamientos",
+      "606": "Descuentos sobre compras por pronto pago",
+      "607": "Trabajos realizados por otras empresas",
+      "608": "Devoluciones de compras y operaciones similares",
+      "609": "Rappels por compras",
+      "620": "Gastos en investigación y desarrollo del ejercicio",
+      "621": "Arrendamientos y cánones",
+      "622": "Reparaciones y conservación",
+      "623": "Servicios de profesionales independientes",
+      "624": "Transportes",
+      "625": "Primas de seguros",
+      "626": "Servicios bancarios y similares",
+      "627": "Publicidad, propaganda y relaciones públicas",
+      "628": "Suministros",
+      "629": "Otros servicios",
+      "631": "Otros servicios",
+      "634": "Ajustes negativos en la imposición indirecta",
+      "639": "Ajustes positivos en la imposición indirecta",
+      "640": "Sueldos y salarios",
+      "641": "Indemnizaciones",
+      "643": "Retribuciones a largo plazo mediante sistemas de aportación definida",
+      "644": "Retribuciones a largo plazo mediante sistemas de prestación definida",
+      "649": "Otros gastos sociales",
+      "680": "Amortización del inmovilizado intangible",
+      "681": "Amortización del inmovilizado material",
+      "682": "Amortización de las inversiones inmobiliarias",
+      "64201": "Seguridad social a cargo de la empresa: autónomos",
+      "64202": "Seguridad social a cargo de la empresa: empleados"
+    },
+    "OperacionEnRecargoDeEquivalenciaORegimenSimplificado": {
+      "E": "Operación en recargo de equivalencia",
+      "N": "Operación que no está ni en recargo de equivalencia ni en régimen simplificado",
+      "S": "Operación en régimen simplificado"
+    }
+  }
+}

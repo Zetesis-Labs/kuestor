@@ -1,0 +1,131 @@
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import net.bizkaia.bila.n4li.entidades.CabeceraDeclaracion;
+import net.bizkaia.bila.n4li.entidades.DatosPresentacion;
+import net.bizkaia.bila.n4li.entidades.DeclaracionCompleta;
+import net.bizkaia.bila.n4li.entidades.Declarante;
+import net.bizkaia.bila.n4li.idioma.LocaleAplicacion;
+import net.bizkaia.bila.n4li.utils.BigDecimalBila;
+import net.bizkaia.bila.n4li.utils.FileUtils;
+import net.bizkaia.bila.n4li.utils.ConstantesLib;
+import net.bizkaia.bila.n4li.impresion.entidades.CampoXml;
+import net.bizkaia.bila.n4li.impresion.entidades.FormatoFichero;
+import net.bizkaia.bila.n4lm.negocio.gestores.GestorXMLMI;
+import net.bizkaia.bila.n4lm.negocio.NegocioFactoryLM;
+import net.bizkaia.bila.n4lm.negocio.interfaces.IGestorFicherosPANegocio;
+import net.bizkaia.bila.n4lm.negocio.interfaces.impl.GestorFicherosPANegocioImp;
+import net.bizkaia.yb20349d.entidades.DeclaracionCompleta349;
+import net.bizkaia.yb20349d.entidades.DeclaracionModelo;
+import net.bizkaia.yb20349d.entidades.Operacion;
+import net.bizkaia.yb20349d.entidades.Rectificacion;
+import net.bizkaia.yb20349d.negocio.interfaces.impl.DeclaracionModeloNegocioImp;
+
+public final class EnsayoFormatos349 {
+    public static void main(String[] args) throws Exception {
+        if (args.length != 1) throw new IllegalArgumentException("directorio de salida");
+        Path salida = Paths.get(args[0]);
+        Files.createDirectories(salida);
+        Ensayo349.prepararBases();
+        LocaleAplicacion.setIdioma("ES");
+        IGestorFicherosPANegocio gestor = NegocioFactoryLM.getGestorFicherosPANegocioImp();
+        ((GestorFicherosPANegocioImp)gestor).inicializar("349", "2026", "02", "C", "YB20349D");
+        String[] tipos = {"PRESENTADOR","REPRESENTANTEPRESEN","DECLARANTE","REPRESENTANTEDECLA","OPERADOR","RECTIFICACION"};
+        for (String tipo : tipos) {
+            String registro = gestor.obtenerRegistroPosiciones(tipo, new java.util.HashMap<String,Object>());
+            System.out.println(tipo + " longitud=" + registro.length() + " prefijo=" + registro.substring(0, Math.min(40,registro.length())));
+            Files.write(salida.resolve(tipo + ".bin"), registro.getBytes("ISO-8859-1"));
+        }
+
+        CabeceraDeclaracion cabecera = new CabeceraDeclaracion();
+        cabecera.setIdModelo("349");
+        cabecera.setIdEjercicio(2026);
+        cabecera.setIdPeriodo("02");
+        cabecera.setPaquete("YB20349D");
+        cabecera.setNifDeclarante("00000000T");
+        Declarante obligado = new Declarante();
+        obligado.setNif("00000000T");
+        obligado.setNombre("ANA");
+        obligado.setApellido1("PRUEBA");
+        DeclaracionModelo modelo = new DeclaracionModelo(obligado, cabecera);
+        modelo.setEjercicio(2026);
+        modelo.setPeriodo("2M");
+        modelo.setNumeroOperaciones(1);
+        modelo.setImpTotalOperaciones(new BigDecimalBila("150.00"));
+        java.util.HashMap<String,Object> datos = new java.util.HashMap<String,Object>();
+        datos.put("CabeceraDeclaracion",cabecera);
+        datos.put("Declarante",obligado);
+        datos.put("DeclaracionModelo",modelo);
+        datos.put("DatosPresentacion",new DatosPresentacion());
+        for (String tipo : new String[]{"DECLARANTE","REPRESENTANTEDECLA"}) {
+            String registro = gestor.obtenerRegistroPosiciones(tipo,datos);
+            Files.write(salida.resolve(tipo+"-con-datos.bin"),registro.getBytes("ISO-8859-1"));
+            System.out.println(tipo+" con datos="+registro.substring(0,Math.min(186,registro.length())));
+        }
+        Operacion op = new Operacion();
+        op.setNifDeclarante("00000000T");
+        op.setCodPaisOperador("FR");
+        op.setNifOperador("11123456782");
+        op.setNombreOperador("PROVEEDOR FRANCES");
+        op.setTipoOperacion("A");
+        op.setImpBaseImponible(new BigDecimalBila("150.00"));
+        datos.put("Operacion",op);
+        String lineaOperacion = gestor.obtenerRegistroPosiciones("OPERADOR",datos);
+        Files.write(salida.resolve("OPERADOR-con-datos.bin"),lineaOperacion.getBytes("ISO-8859-1"));
+        System.out.println("OPERADOR con datos="+lineaOperacion.substring(0,180));
+        Rectificacion rect = new Rectificacion();
+        rect.setNifDeclarante("00000000T");
+        rect.setEjercicio(2025);
+        rect.setPeriodo("02");
+        rect.setCodPaisOperador("FR");
+        rect.setNifOperador("11123456782");
+        rect.setNombreOperador("PROVEEDOR FRANCES");
+        rect.setTipoOperacion("A");
+        rect.setCodPaisOperadorRect("FR");
+        rect.setNifOperadorRect("11123456782");
+        rect.setNombreOperadorRect("PROVEEDOR FRANCES");
+        rect.setTipoOperacionRect("A");
+        rect.setImpBaseImponible(new BigDecimalBila("15.00"));
+        rect.setImpBaseImponibleRect(new BigDecimalBila("10.00"));
+        datos.put("Rectificacion",rect);
+        String lineaRectificacion = gestor.obtenerRegistroPosiciones("RECTIFICACION",datos);
+        Files.write(salida.resolve("RECTIFICACION-con-datos.bin"),lineaRectificacion.getBytes("ISO-8859-1"));
+        System.out.println("RECTIFICACION con datos="+lineaRectificacion.substring(0,180));
+        Path contenidoHash = salida.resolve("hash-prueba.txt");
+        Files.write(contenidoHash,"<R0>PRUEBA</R0>\r\n".getBytes("ISO-8859-1"));
+        String prefijo = String.format("%-64s","BIZKAIKO FORU ALDUNDIA");
+        System.out.println("hash-prueba="+FileUtils.updateHashV2(contenidoHash.toFile(),prefijo,java.nio.charset.StandardCharsets.ISO_8859_1));
+        Files.write(contenidoHash,"<R0>PEÑA</R0>\r\n".getBytes("UTF-8"));
+        System.out.println("hash-enye="+FileUtils.updateHashV2(contenidoHash.toFile(),prefijo,java.nio.charset.StandardCharsets.UTF_8));
+        FormatoFichero<CampoXml> formatoXML = new FormatoFichero<CampoXml>();
+        java.util.Map<String,java.util.List<CampoXml>> campos = new java.util.HashMap<String,java.util.List<CampoXml>>();
+        for (String tipo : new String[]{"RC","R0","RI","RP"}) campos.put(tipo,new ArrayList<CampoXml>());
+        for (String nombre : new String[]{"HASH","NENVIO"}) {
+            CampoXml campo = new CampoXml(); campo.setNombre(nombre); campos.get("RC").add(campo);
+        }
+        CampoXml proc = new CampoXml(); proc.setNombre("PROC"); proc.setValorDefecto("H");
+        campos.get("R0").add(proc);
+        CampoXml rhost = new CampoXml(); rhost.setNombre("RHOST"); rhost.setValorDefecto("V");
+        campos.get("RI").add(rhost);
+        CampoXml nifd = new CampoXml(); nifd.setNombre("NIFD"); nifd.setValorDefecto("00000000T");
+        nifd.setImprimible(true); nifd.setTratable(true); campos.get("RP").add(nifd);
+        formatoXML.setCampos(campos);
+        Files.createDirectories(Paths.get(ConstantesLib.CARPETA_BASE,"Temp"));
+        GestorXMLMI.inicializar();
+        GestorXMLMI.generarCabecera(new java.util.HashMap<String,Object>(),formatoXML,false,1);
+        GestorXMLMI.generarDECLAR(new java.util.HashMap<String,Object>(),formatoXML,false,1);
+        GestorXMLMI.anadirSeccionImpresos(java.util.Arrays.asList("<PAGINA />"));
+        GestorXMLMI.finalizar(salida.resolve("oraculo-simple.xml").toString(),formatoXML);
+        System.out.println("xml-simple="+Files.size(salida.resolve("oraculo-simple.xml")));
+        DeclaracionCompleta349 completa = new DeclaracionCompleta349();
+        completa.setCabeceraDeclaracion(cabecera);
+        completa.setDeclaracionModelo(modelo);
+        completa.setDatosPresentacion(new DatosPresentacion());
+        ArrayList<DeclaracionCompleta> declaraciones = new ArrayList<DeclaracionCompleta>();
+        declaraciones.add(completa);
+        boolean ok = new DeclaracionModeloNegocioImp().generarFicheroDatos(declaraciones, salida.toString());
+        System.out.println("generarFicheroDatos=" + ok + " BFADAT=" + Files.exists(salida.resolve("BFADAT.txt")));
+    }
+}

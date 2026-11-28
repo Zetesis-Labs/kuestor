@@ -1,0 +1,57 @@
+# Instalación de Kuestor en una máquina con Docker: el producto, su PostgreSQL y su almacén de objetos.
+# Guía paso a paso en docs/instalacion.md. Las claves van en un fichero .env junto a este (ver .env.ejemplo).
+name: kuestor
+
+services:
+  kuestor:
+    image: ${KUESTOR_IMAGEN:-ghcr.io/zetesis-labs/kuestor:latest}
+    platform: ${KUESTOR_PLATAFORMA:-linux/amd64}
+    restart: unless-stopped
+    environment:
+      KUESTOR_BD_URL: postgres://kuestor:${KUESTOR_BD_CLAVE:?falta KUESTOR_BD_CLAVE en .env}@postgres:5432/kuestor?sslmode=disable
+      KUESTOR_S3_ENDPOINT: http://rustfs:9000
+      KUESTOR_S3_CLAVE: kuestor
+      KUESTOR_S3_SECRETO: ${KUESTOR_S3_SECRETO:?falta KUESTOR_S3_SECRETO en .env}
+      KUESTOR_CLAVE_SECRETOS: ${KUESTOR_CLAVE_SECRETOS:?falta KUESTOR_CLAVE_SECRETOS en .env}
+      KUESTOR_COOKIE_SEGURA: ${KUESTOR_COOKIE_SEGURA:-0}
+      TZ: Europe/Madrid
+    volumes:
+      - trabajo:/trabajo
+    ports:
+      - "127.0.0.1:${KUESTOR_PUERTO:-5180}:5180"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kuestor
+      POSTGRES_PASSWORD: ${KUESTOR_BD_CLAVE:?falta KUESTOR_BD_CLAVE en .env}
+      POSTGRES_DB: kuestor
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kuestor -d kuestor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rustfs:
+    image: rustfs/rustfs:1.0.3
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: kuestor
+      RUSTFS_SECRET_KEY: ${KUESTOR_S3_SECRETO:?falta KUESTOR_S3_SECRETO en .env}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+    volumes:
+      - rustfs:/data
+
+volumes:
+  postgres:
+  rustfs:
+  trabajo:

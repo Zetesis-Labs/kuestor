@@ -1,0 +1,19 @@
+{
+  "modelo": "303",
+  "ejercicio": "2026",
+  "periodo": "2T",
+  "estado": "pendiente",
+  "resuelto": false,
+  "id_solicitud": "48201",
+  "solicitado_en": "2026-07-15T10:00:01+02:00",
+  "disponible_desde": "2026-07-15T14:00:01",
+  "recogido_en": "",
+  "corte_lroe": "",
+  "fuente": "",
+  "comparaciones": [],
+  "calculo_incompleto": false,
+  "error_codigo": "",
+  "mensaje": "La solicitud quedó registrada sin respuesta confirmada. Comprueba su estado en Bizkaia antes de solicitar otra.",
+  "carpeta_local": "303-2026-2T-2026-07-15",
+  "original": ""
+}

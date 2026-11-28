@@ -1,0 +1,13 @@
+.DS_Store
+._*
+tmp/
+panel/node_modules/
+panel/dist/
+panel/playwright-report/
+panel/test-results/
+.pnpm-store/
+__pycache__/
+.env
+.devcontainer/.env
+.trabajo/
+SESSION.md

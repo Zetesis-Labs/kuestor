@@ -1,0 +1,10 @@
+modelos/modelo349/testdata/bfanet-*.xml -text whitespace=cr-at-eol
+modelos/modelo303/testdata/sede/*.txt -text whitespace=-blank-at-eol,cr-at-eol
+modelos/modelo390/testdata/sede/*.txt -text whitespace=-blank-at-eol,cr-at-eol
+modelos/modelo303/testdata/rim/*.txt -text
+modelos/modelo390/testdata/rim/*.txt -text
+modelos/modelo303/testdata/zip-bila/**/*.rim -text
+modelos/modelo390/testdata/zip-bila/**/*.rim -text
+modelos/internal/soporteiva/testdata/*.txt -text whitespace=-blank-at-eol,cr-at-eol
+modelos/modelo303/testdata/pago-bila/**/*.rim -text
+modelos/modelo390/testdata/pago-bila/**/*.rim -text

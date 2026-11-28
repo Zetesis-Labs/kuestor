@@ -1,0 +1,66 @@
+# R06: contrato público del borrador oficial de IVA de Bizkaia
+
+Consulta de fuentes primarias el 25/10/2026. Se leyó documentación pública; no se llamó al servicio de IVA ni se usó un certificado. Los contratos descargados para inspección están en `/tmp/kuestor-r06-contratos/` (PDF, texto y esquemas JSON extraídos). Las copias temporales no forman parte del producto.
+
+## Fuentes y vigencia
+
+El [catálogo técnico de Batuz](https://www.batuz.eus/es/documentacion-tecnica), consultado el 25/10/2026, sigue publicando el servicio de borradores IVA v1.0.0: [especificaciones](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf), [estructuras](https://www.batuz.eus/fitxategiak/batuz/ticketbai/batuz_iva_sw_peticion_borrador_estructura_operaciones_v1_0_0.pdf), [validaciones y errores](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_validaciones_errores_v1_0_0.pdf), [ejemplos](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_ejemplos_v1_0_0.pdf), [infraestructura común REST m2m](https://www.batuz.eus/fitxategiak/batuz/lroe/infraestructura_comun_descripcion_tecnica_llamada_v1_0_0.pdf) y [esquemas JSON, archivo 7z](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z). El catálogo fecha los PDF del servicio el 23/01/2026 y los esquemas el 26/02/2026; los PDF llevan versión interna 03/12/2025 o 24/02/2026. Las [reglas de cálculo del 303 v1.0.4](https://www.batuz.eus/es/documentacion-tecnica) y [390 v1.0.3](https://www.batuz.eus/es/documentacion-tecnica) figuran con fecha 05/02/2026 en el mismo catálogo.
+
+La vía obtiene un **borrador**, nunca presenta la autoliquidación. Cada solicitud corresponde a un trámite, ejercicio, período y contribuyente. No existe método masivo. El solicitante puede ser el contribuyente con certificado de persona física, representante de entidad o sello; si actúa un tercero, la representación debe estar inscrita en el registro de apoderamientos de Bizkaia. El certificado cliente se presenta en TLS y debe ser válido. No figura alta previa de la aplicación en el contrato público. [Especificaciones, §§4–5](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [infraestructura común, §§1–2](https://www.batuz.eus/fitxategiak/batuz/lroe/infraestructura_comun_descripcion_tecnica_llamada_v1_0_0.pdf).
+
+## Contrato de petición
+
+| Modelo | Segmento URL `xxx` | `procedimiento` | `formulario` | `periodo` admitido |
+| --- | --- | --- | --- | --- |
+| 303 | `individual` | `1681` | `5038` | `01`–`12`, `1T`, `2T`, `3T` |
+| 390 | `resumenAnual` | `1681` | `5039` | `AN` |
+| 322 | `grupos` | `1706` | `5290` | `01`–`12` |
+
+No figura `4T` en la lista oficial del 303: no inventarlo; para el alcance trimestral anual se usa 390. Las combinaciones y valores salen de [estructuras, tablas LC1–LC8, pp. 34–36](https://www.batuz.eus/fitxategiak/batuz/ticketbai/batuz_iva_sw_peticion_borrador_estructura_operaciones_v1_0_0.pdf).
+
+**Solicitud:** `POST https://api.bizkaia.eus/IVA/v1/xxx/borradores`. **Recogida:** `GET https://api.bizkaia.eus/IVA/v1/xxx/borradores/{idSolicitudBorrador}`. `GET` no lleva cuerpo. En ambos se envían `Content-Type: application/json` y `eus-bizkaia-m2m-data: <JSON compacto UTF-8>` con el mismo obligado, modelo, ejercicio y período. En `POST` también `Accept-Language: ES` o `EU`; otro valor devuelve castellano. `POST` admite cuerpo sin datos complementarios o las dos fechas opcionales de fraccionamiento concursal (`fechaFraccDesde`, `fechaFraccHasta`, `AAAA-MM-DD`) para 303/390; nunca para 322. Ambas fechas deben estar presentes juntas, dentro del período y en orden. No hay cuerpo de negocio necesario en el caso ordinario. [Especificaciones, §6](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [esquemas de cabecera y cuerpo](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z); [validaciones B3_00003/B3_00018](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_validaciones_errores_v1_0_0.pdf).
+
+Forma de la cabecera, usando marcadores sin datos personales:
+
+```json
+{"personaInteresada":{"nif":"<NIF>","nombreRazonSocial":"<nombre o razón social>","apellido1":"<primer apellido>"},"datosRelevantes":{"ejercicio":"2026","periodo":"3T"},"tramitacion":{"procedimiento":"1681","formulario":"5038"}}
+```
+
+El primer apellido es obligatorio para persona física según la infraestructura; segundo apellido es opcional según las especificaciones del servicio. Para persona jurídica se omiten ambos. El JSON Schema publicado exige NIF de nueve caracteres alfanuméricos, nombre de 1–120, apellidos de 1–40, ejercicio `YYYY`, y cadenas de cuatro dígitos para procedimiento/formulario; no admite propiedades adicionales. Las listas del período están en las estructuras y esquemas de respuesta. [Infraestructura común, §1.2](https://www.batuz.eus/fitxategiak/batuz/lroe/infraestructura_comun_descripcion_tecnica_llamada_v1_0_0.pdf); [especificaciones, §§6.1.1/6.2.1](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [esquemas JSON](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z).
+
+## Respuestas y estado asíncrono
+
+`POST` correcto: HTTP `200`, JSON ordinario con `schema` (URL), `idSolicitudBorrador` (entero) y `fechaHoraDisponibilidad` (`AAAA-MM-DDTHH:mm:ss`, **sin zona horaria en el contrato**). Persistir ID y fecha junto con identidad del trámite y respuesta cruda antes de ofrecer recogida. Ejemplo estructural: `{"schema":"…/respuestaSolicitud","idSolicitudBorrador":312,"fechaHoraDisponibilidad":"2025-03-28T09:20:35"}`. No interpretar esa hora como UTC sin evidencia. [Especificaciones, §6.1.3](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [esquemas de respuestaSolicitud](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z).
+
+`GET` correcto: HTTP `200`, `Content-Type: application/json`, `Content-Encoding: gzip`; el JSON descomprimido incluye `schema`, `datosEspecificosBorrador`, `identificacion`, `situacionTributaria`, `liquidacion`, `resultado` (303/390) y bloques adicionales según modelo. El esquema del 322 sitúa campos de resultado dentro de `liquidacion`. `datosEspecificosBorrador` incluye ID, recuentos de anotaciones LROE de facturas emitidas, recibidas, bienes, cobros y pagos, además de `fechaSolicitud`, `fechaCreacion` y `fechaLROE` (corte de datos del libro). `identificacion` contiene modelo, ejercicio, período y NIF. Los importes del esquema son números decimales (`multipleOf: 0.01`): en Kuestor deben decodificarse sin `float64` para cálculo o comparación, conservando además el JSON original. [Especificaciones, §6.2.2](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [estructuras, apartado B](https://www.batuz.eus/fitxategiak/batuz/ticketbai/batuz_iva_sw_peticion_borrador_estructura_operaciones_v1_0_0.pdf); [esquemas `iva-individual-esquema-respuestaRecogida.json`, `iva-resumenAnual-esquema-respuestaRecogida.json`](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z).
+
+El proveedor devuelve `400` con `{"errorCode":"B3_00016","descripcionEuskera":"…","descripcionCastellano":"…"}` para errores de validación o negocio, y `500` para fallos internos. Los ejemplos documentan ambos formatos correctos y erróneos; `200` significa operación correcta y `400` rechazo, aunque `B3_00016` expresa que aún no se ha generado y puede recogerse después. [Especificaciones, §7](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [ejemplos, §§3–4](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_ejemplos_v1_0_0.pdf); [validaciones](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_validaciones_errores_v1_0_0.pdf).
+
+| Código | Significado útil para el estado local |
+| --- | --- |
+| `B3_00001`, `B3_00017`, `B3_00020` | Dato obligatorio, desajuste URL/procedimiento/formulario, cuerpo fuera de esquema. |
+| `B3_00002`, `B3_00006` | Ejercicio distinto del actual o anterior; fuera del plazo de solicitud. |
+| `B3_00003`, `B3_00018` | Fraccionamiento incorrecto o prohibido para grupo. |
+| `B3_00004` | Falta apoderamiento entre interesado y representante. |
+| `B3_00005`, `B3_00012` | Mantenimiento temporal o fallo técnico al registrar la solicitud. |
+| `B3_00007`, `B3_00009` | No autorizado o exceso de anotaciones por «alta volumetría»; límite y trámite de autorización no se publican. |
+| `B3_00008` | Sin anotaciones en el LROE para ese ejercicio/período. |
+| `B3_00010`, `B3_00011` | Ya hay solicitud pendiente o ya se pidió un borrador ese día para el mismo obligado/trámite/ejercicio/período. |
+| `B3_00013`, `B3_00019` | Recogida con ID inexistente/no correspondiente al contexto o no numérico. |
+| `B3_00014` | Generación fallida o no realizada al llegar la hora estimada; no tratar como simple espera. |
+| `B3_00015` | Solicitud antigua invalidada por otra posterior. |
+| `B3_00016` | Aún no generado y todavía no alcanzada la hora estimada: puede intentarse después, sin hacer otro `POST`. |
+
+La tabla se resume de [validaciones, §§3.2–3.4](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_validaciones_errores_v1_0_0.pdf). La infraestructura común puede devolver además códigos `FK_*`, `EC_*` y `RW_*` por política del certificado, tramitación o representación; preservar el código y el cuerpo íntegro aun si no es `B3_*`. [Infraestructura común, §3](https://www.batuz.eus/fitxategiak/batuz/lroe/infraestructura_comun_descripcion_tecnica_llamada_v1_0_0.pdf).
+
+## Condiciones y límites de uso
+
+La solicitud requiere plazo de presentación abierto, excepto los **dos últimos días hábiles** antes del fin; ejercicio actual o anterior; y anotaciones en el LROE del ejercicio/período. Solo se admite una solicitud por día y clave obligado/trámite/ejercicio/período y no puede existir otra pendiente de generación. Si se solicita después una nueva, la anterior deja de estar vigente. La respuesta usa las anotaciones hasta `fechaLROE`, por lo que la comparación con el cálculo propio debe mostrar ese corte. No hay cadencia de sondeo ni plazo de conservación del borrador publicados. [Especificaciones, §§1.3 y 5](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf); [validaciones B3_00002–16](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_validaciones_errores_v1_0_0.pdf); [esquemas de respuesta](https://www.batuz.eus/fitxategiak/batuz/lroe/iva-sw-borradores-esquemas.7z).
+
+**Pruebas:** el catálogo publica un «Entorno de pruebas del LROE», claramente separado del bloque «Borradores de IVA». Ni las especificaciones, ni estructuras, ejemplos, validaciones o esquemas IVA leídos indican URL o credenciales de sandbox para este servicio. Por tanto no se debe apuntar el cliente IVA al sandbox del LROE ni afirmar que exista uno público. La incertidumbre queda abierta para el portal de empresas colaboradoras, que pide acceso. Tampoco constan límite cuantitativo de alta volumetría, caducidad del ID ni una zona horaria explícita. [Catálogo técnico](https://www.batuz.eus/es/documentacion-tecnica); [especificaciones, §8](https://www.batuz.eus/fitxategiak/batuz/lroe/batuz_iva_sw_peticion_borrador_especificaciones_v1_0_0.pdf).
+
+## Implicación para Kuestor R05/R06
+
+Implementar un cliente de transporte con URL base configurable y una máquina de estados local derivada de **hechos inmutables**: intento de solicitud registrado antes del `POST`, respuesta, recogidas y respuesta original comprimida o bytes del JSON con metadatos de compresión. Así se respeta el [ADR 0009](../../docs/adr/0009-expediente-de-envio-como-hechos-que-no-se-modifican.md) y se evita repetir `POST` ante un fallo de respuesta, especialmente por la regla de una solicitud diaria. El certificado y su contraseña siguen el [ADR 0006](../../docs/adr/0006-secretos-y-acciones-del-titular.md): el titular aporta la contraseña en cada operación y no se guarda. La solicitud obtiene un borrador; ninguna transición local puede llamarse «presentación verificada» sin justificante de presentación. La comparación R05 debe conservar claves de campo del esquema (por ejemplo `liquidacion.ivaDevengado.regimenGeneral.base2100`), valor oficial, valor propio, unidad/céntimos y fuente de ambos; indicar los campos oficiales sin paridad calculable y la fecha de corte LROE.
+
+El servicio público expone producción y las fechas de su disponibilidad no garantizan que se pueda probar una solicitud de un período arbitrario hoy. Las pruebas automáticas implementables sin certificado son de serialización, decodificación GZIP, errores, estados, conservación de bytes y comparación usando fixtures de los esquemas oficiales. Una prueba integrada contra Hacienda necesita aclarar antes un canal de pruebas específico o usar, bajo instrucción del titular, un período real permitido; esta investigación no la ejecutó.

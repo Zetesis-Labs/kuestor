@@ -1,0 +1,1277 @@
+{
+  "version": 1,
+  "base_rutas": "raiz_del_repositorio",
+  "fuentes": {
+    "src-bf550af49b6f02b1": {
+      "ruta": "inventarios/importaciones.json",
+      "tipo": "inventario_importaciones",
+      "sha256": "b37d9d11ed8ff1477cbaec259040fdefddf4f2beb5d145592cdb03e6b9e44499"
+    },
+    "src-0c916dae1c4465d4": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "36bbfc8d9b9cab2ae371a15b09b13edee30af4c6e30bbcfbfb67046a558fc8ed"
+    },
+    "src-9ba9281e20aeb282": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "e0fd7b2f4ea799b086b8798a143dbfed6ef745a58c443952644848d6bc56f326"
+    },
+    "src-0138acec24f2533b": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "85190c85a67449d28e5c4de76fd14184f503235abeaa790c5c2cdfe6a60391dd"
+    },
+    "src-dc28bc28b8593992": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "bba35fbe0ac34451ce972c2f044558781486fd0c69acda8698e67f28afd46f30"
+    },
+    "src-f1d99428d8ce16f9": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "84c7f043dc04afce66f185501cdc2a033f4cb5836e08509ea79e5053b5e8136d"
+    },
+    "src-2c519dc1fa1d98e0": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d9c7dd445d2f7f94ecf2603664c3bdeecc05b9c3c033dee18eeefe67eac623aa"
+    },
+    "src-874d8bb06d2f0808": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "038e4b2a932c11d4d09f157d949da71d5834ac8d07f38ac95eba07d6595ee914"
+    },
+    "src-21fe51936357c3fd": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "e7e10144bd1b1c3ee440c829542eb0d07fdf87b00d972d50f95703b8f4b285fc"
+    },
+    "src-e8a49a88124c9b51": {
+      "ruta": "originales/lroe/servicio/2025-12-31T100002/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d691c64565212e0e1aaccf0c289a151cc79eb9806afbd81a6756c42f55e03bb0"
+    },
+    "src-0aafe663411fdd65": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "8e7f289018eeb1b3a6d79fa6f9c7aaf7498605bd405503c373dcb48308715a50"
+    },
+    "src-b83813858e01d873": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "d42a47d355e36acf908827d8ec80058a81633d0a717e90d3cc91084265f0ed1e"
+    },
+    "src-be33e62d09caf546": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d03d15ac451e71c58aaf6b083dac1bebd22ed358475acd600f2fcce004549b46"
+    },
+    "src-f3e2f7fe16869780": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "379d607fdd743c8e987ce7e46490a497d7e541b397a68ab7240e1a30ae5784ba"
+    },
+    "src-b8bc092317be729b": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "7269a257cdb2cb36533cab8716491f7ef09efadd75ee82b39288a2a56fd113f0"
+    },
+    "src-ff29a2d7c7cc9342": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "4ff61940fd7c0b242f1422870efec078b4186a542339c0bbf065c19c9a7ac83a"
+    },
+    "src-0c50b8f422b5f72a": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d785bf05e6cf21e780853257582a4a1cf94a509afdff902c0a95643652d82369"
+    },
+    "src-2aa14e1960e7c627": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "f096cdc958a5d252ae75997d6f2c7f7224e9c4d1339616dc6d0fbf4d9271bd3f"
+    },
+    "src-3f566483c7112a5e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "aef1538420c3ab21424bd1932d4bc7e5be0cb58bd4e0d97ff3f7558e1e48bba7"
+    },
+    "src-3e368abe864f1b28": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "fe54abb121e1da1676a029fb0a227c3f0720e47c7cae6588d756fb259a9fcc50"
+    },
+    "src-4e2fc5076f234a3f": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "508237354b97ec5464029195a30c2a168445c9bd6d3c4756ab48c7dda5c90a37"
+    },
+    "src-40c91c5700f7720a": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "4b3129b958e9ee7810ac7317b4638452472c576f4de47593d6a4ba7e507e0dca"
+    },
+    "src-4dab35254ba1614b": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "ee0e43bf05b2be6e50b3bf17ab860941b2c53d1a81cbbafe5720f3cd1742ecb7"
+    },
+    "src-fefbd76e760bb026": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "475dd2df6889268389a261b398381c6771e1073975269e49c767b620752e952f"
+    },
+    "src-a8b7c7c82f7965da": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "83606f1edcd35539a769ed184795f155fb1ef01dd5385ae38f8aaac6d29a4184"
+    },
+    "src-5e97a579daf8eabc": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "efa64120beb967e2f1714f11cc81ec503f7958161f6f6a10f9628e2d0497c262"
+    },
+    "src-3ecae33578dbc07b": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100145/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "5e21198fd632b8447fa595a57880fe4aa5e6cb4b1f1065bc27b518649e523871"
+    },
+    "src-8288958c4d0ccb13": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "816b9aa5baf7328ca0cb58ffa4d8edf077fe7cd7a9851e416d105fbc7ac103b6"
+    },
+    "src-78db8156d99d3d15": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "a01dba1a2c05b75a21e8dfdd412dd9bb9a87f9bf48ba1db2580261acb6a61936"
+    },
+    "src-75c9d29675c4f237": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "b6ca2e33a20c0f4ddba401032b28b70d3329bd5b164351dd4f99ab005e075406"
+    },
+    "src-c1d2ed7247b55ab5": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "f29717ad0ccdbe6313aa2f09ad5717e03d256b7877655fdf3d00d4c89cc1ea73"
+    },
+    "src-6acdb99f6b2cb272": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "2c3f495cd94a8c134998d7e0cfb68b31dab2f8500fcc7899302ca4a63f9d411a"
+    },
+    "src-67bdd4c6f029cdea": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "8e63e8e1d5ff4ccf90f44eea6ced23bc4ae1cc7dd1bc4d885933e9e9a8b57e27"
+    },
+    "src-740529851439ae51": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "0e8ebf29590232f16a642c1ea718be1a8307d9db98b488b8a5c874f032c2518c"
+    },
+    "src-1ec0ffd836fa07f2": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "69543a827071445edaa64a31d1c3e717b243c57487161f164145afb5a7e179f1"
+    },
+    "src-baf8743096ce0480": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d67dec9cffa700f50e9021cf7341446b7db4daedd6c218f8eada2459a2da5922"
+    },
+    "src-833db5170ff574fd": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "c9c49df6ab8dfaa3ecaddeb6c7b2d962d38ac46edf8add33984d24af67908b50"
+    },
+    "src-1834480a20aec692": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "856365baeae2628d1ac68937146e16bc2e1769a2e22ce213a5812e6b0fd5b683"
+    },
+    "src-09e20f2c598fcc84": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "c71f9eabf309e93325ac3a79f68d4c34e4b73ab82e7d4756977c4f736ef9713c"
+    },
+    "src-e0fd75d97be29f31": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "24d919dc7367531efa871d7ad98d3567f3d460794a858c9b5af39e1238bff933"
+    },
+    "src-e8e29735aab921a0": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "ac008dcd3d0428c65e22b567997b6bacdb0d8aaeb06517fdc3129f96c7ec8527"
+    },
+    "src-bfa3661422a80d09": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "b5e77246eb91695982c1f6693e75771a12ddd70169aecb68b1ff8f79d7315e25"
+    },
+    "src-6be9484d6cb6515e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "3d4a188322ea9b739853e3931e8b8311a4fd716dcb0417bcc2be5a12c132064f"
+    },
+    "src-3e7d5537e6884392": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100212/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "b060b97143451d8f06813463e2a81668f9e9c16043ffe30949072a8fda21ebdb"
+    },
+    "src-66bd630c13156058": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "56fbd4fbf2014e996dc19e4b3ff88671ddee505b3f462979ccced5793dae1611"
+    },
+    "src-5859b6b63cda7612": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "31912d8587de36835206cf4755c169e65f708712a6947d6d3a8680dfd5057f73"
+    },
+    "src-66b9e3b33cd26229": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "cbfe2ccad8cfa388b291b1482662d276cc815ddd1d501fca8c12c85ab6801421"
+    },
+    "src-a9b0ade0366ccde3": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "6d60f0ba6b9ae85cc627cdf1bb2e801a1c6ace5a3e932d4ea3fa13d90b0a816b"
+    },
+    "src-50cdd258d2f9a79e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "85151b344fdb9153e8d13fc35e4efdcad48d682a89b11c8dc59a262831c5e645"
+    },
+    "src-36fc68033eabadd1": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "2525813ec8af67b52d69a4a34fd547cf9d031cb8dd90ad8101905648325b8a5f"
+    },
+    "src-ce1beee5aedf404d": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "36e4c9166278a8fe83cea9d358ad22c82122339039b933446c3cec5760bd65ce"
+    },
+    "src-aa7d05da92ddfec2": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d935ee75943e9df105f99c70ead942195e1479964ec3e650590e81e58b9d091b"
+    },
+    "src-4b5452a8ca75884c": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "53acc0b62542fa8a0b76772c94dc807c3b5a60eaa32b8c30dd7b0ef17d0c8b6b"
+    },
+    "src-1fc80afa298689eb": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "f3e1956ebb633aff4203435ef2db714b60591e113b5a966bd369aba7547bb57b"
+    },
+    "src-d513c3c4a17fda1d": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "cfe329640c0a51e5e8720102a8e6b67cab98a78dde58271c508884f55b3caa47"
+    },
+    "src-c4cf58e74b98f3bb": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "af3f88543b684bc99f5a6a2dd393950cec5d4db36712a87df1bffb739ecf69db"
+    },
+    "src-099960b52a7e99cb": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "9346409c2bec65983a354585d5bae4823d09689df19a9a45089fddc9df9aa936"
+    },
+    "src-8154eea3943ffad2": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "89b73253e0728075602ad635d4c23ead26780c9dd56f2695665db1f92ceafaf4"
+    },
+    "src-2868d8278167041f": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "70bc68c0e6bfe9b77934de49ad98bf87174a4aef6b28142ab20a5daccf3066f9"
+    },
+    "src-9f659a49261a5b1e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "e1e271d03e98e041230b621f336f44044aee63faed642760007941d5223ab14b"
+    },
+    "src-42174a3a77295d17": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100247/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "aa4218b2c208094b2933493536b71a1a001a27fcb0fa6b9e045107c70bc55565"
+    },
+    "src-b8a86942c620513b": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "80fb055de537fd3ae0e682d8e90d7855380ebe8be4dd662c1bb896de7bcec794"
+    },
+    "src-7ffdaade2fbf44d2": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "1d4f91759fb6310dd4ac1551502740bd4c02e55eb967c50bce684613f13ca03d"
+    },
+    "src-cda635db23611f7e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "df5f66d1a79dcb637463f26b77fa83d170d6eb4dad249621a077dcb020561229"
+    },
+    "src-098920f1d1517e18": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "98c33bfdf34c20fc9010ce3fd4baf302cc09db4f5ea0beed718c8c6c96475f1f"
+    },
+    "src-dd95950127287ccc": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "bed7a829aa42f5b0d932d956634338462df3b90db4e2327e824fbf3d855b2edc"
+    },
+    "src-35985592e81c4273": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "3f19cdc11b640aba61ea2f966b2588ed7d33796469d8a5b58151e92b639eb591"
+    },
+    "src-41fb3ee266858c0a": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "254c6eb17b75578320ab4ac33ff7f24493f5cfea73ec185064f4c9d3c0274f31"
+    },
+    "src-d55d93bf6eacdd84": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "27c5fbb0868e16c7caf3e91cc28ad0b98189e8ffb5a7aee71fc892e8a30e921f"
+    },
+    "src-05355388467c1ec5": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "92cd905460169266233ff267709ecaf0efda57c47397d3d7282cb0d7335029a4"
+    },
+    "src-bde3870f35dbc50b": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "2c0c99231a5e1264498fc936a69db6018bfacb7bd5caeaaa71867cc014cd36a2"
+    },
+    "src-72201aba44970fd8": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d283e973ec71de1af0c26b7d73474021622e37b4b58e086b72e5be3a81a58fee"
+    },
+    "src-b7db504f428564ad": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "3c4bde2e1ca15dc40affb2a7888f0ce2295d9ea6b2a5984a4543224519a5a324"
+    },
+    "src-5918f1ee46a031cc": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "121897a3b6a837fd023c38fec0ee3048d3ee36fb4eba4f7308c7f13bd1667d5b"
+    },
+    "src-3be152e8c7a2aeef": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "02534c5cb8b8efb590755b5075900e8986a2bffaebb5d6890b1ead675000adeb"
+    },
+    "src-c3cb7b3787c0b887": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "39765e0355c5b40b797b0557f12a5a1a4ac5363434efe82910eceb7e399f71c5"
+    },
+    "src-236e97ecdb6867a0": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "c84c50841b6ab47a231d5813b35a40570fd5d6d4b35a925de5266b3c4e71e91f"
+    },
+    "src-ad8e89ead9efbe11": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100315/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "041a85b19e8f312cd235e6241a1df2b491b2fadddc334966b3ed7ad11a483fdf"
+    },
+    "src-c60562f2173b9baa": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "596943abaa31c3c489b2add4189fe3171b4080a6905ff9b692b5d1cc86beadca"
+    },
+    "src-e5f711845e5896f6": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "51e75b402d77903206ca255b81d8346e7ec2ca22ac43d3a1f40b3bdb7dc66918"
+    },
+    "src-a97d62aa1e2a6655": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "58c63b9fdfecd6ce566881c556feac5eb52ea6d940a547f6471708bc019b6eab"
+    },
+    "src-b74f5febe5f36940": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "81b5a866700e6689965763541467406bf7028c9900a305b33f99bc65a783ab33"
+    },
+    "src-536e0bc714133b6a": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "8384f63453dad42ef1c119fb0f86e7a5cdef0dbb779a8b9407ee2fa528888ea7"
+    },
+    "src-67cf0200ae9c83d7": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "b988aa51cfc5af2f650f465392e2601d7cb12ade38e3c9ba65d2760cdf885c17"
+    },
+    "src-1e643ebcc44e8305": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "fc32f73514754191e0bd0a7d550bf72282f8676fc1788cfc2f4d74ae8afab559"
+    },
+    "src-84ea611ffa89f5b1": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "92a861fb1f5560a9db2143fd6f5f2f4c7f2568292cfc6c26e22a326f9b9722bc"
+    },
+    "src-fb92c4de5f0db0db": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "000610b5d234c6f923f7c04de30da4704247cc44456796c4ba2d568092742c5c"
+    },
+    "src-8716128a5ee90f92": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "069b9b2af64637e46dda47d71ee310b39ae9bfd1f84286effd0ed242754c7016"
+    },
+    "src-18629c30b46c8294": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "ca08ff581b345f5733de46e479c11cb085d50e85b20b7c4a3dbfa115307ae903"
+    },
+    "src-b9e10c4a8126c1a1": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "f4cd9416d92ec593ea30cf4865b4ad5766e2d7b7ec879da308bb225f49c38011"
+    },
+    "src-758a516622771f35": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "403fd4fc740b3337a32f25d01d0c47eed39fe39b021a38a6538310dad2195b08"
+    },
+    "src-503cef488149689c": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "39cd8c5aced2a2e369ddc67fb7e07988e9367d739d1bc00c1fdc98708942a27c"
+    },
+    "src-81cbfac637b3042f": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "4d749cb1b880de2c75439f8cffce5443c00e333ee757c0a1f7e3e827db0b38ce"
+    },
+    "src-96b3c07254b185a6": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d53c36e69e77ef49a0eadf150074be0d7e73054ab74ad3f42413ebc1382029cb"
+    },
+    "src-25f6efe89829ae4e": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100343/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "64c30ea1c429be74ae876f8e0fb0af0c27af4f9483644bd1b0fa67636a914935"
+    },
+    "src-54e6ba57e5ab1bf3": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "cc4c3ad3a9a02f589b3237ec5ed79062b4d9bc6d863f6c4e14c994a79c45fb80"
+    },
+    "src-3a54ad1ec7b8e6ca": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "4f6d91efa0ef38f77ad8e4e8d5038778062d92072d08b446ec83adf0bdad19ef"
+    },
+    "src-fe8d720cc04daee6": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "9562fe31e9c2f4dce4bbb087a7c96f41df302aeb8c56fb49d67babd10e7865f5"
+    },
+    "src-b3263d9f57b12d80": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-2.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "d12a27a03b6d5253a1525b621c9899daf24a34fea7da454ed6ce6413978de425"
+    },
+    "src-0af5e6127390aafd": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-2.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "68d67e4f5d11d9204420978bd4c5b713e4f3cc75f9fba9092f2f1db990bd6d4d"
+    },
+    "src-f36e8f6732c84008": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "65e4d5764cfcb4f2023ea6788d43faa439feec58331555b1fb6df06a3c32f402"
+    },
+    "src-f2eefd9633b606c8": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "cbc4017688a25c99ad2d65ac9afef17b79eae9920191873aed74c138813e6917"
+    },
+    "src-8825badea0759e57": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-1.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "dc7f3fb541a5bcfc3a9c48c10a07a70194b806700ce264079febb70c593b0ab0"
+    },
+    "src-898e935cc802fe52": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-1.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "f73d6e9f3b8e7b5a15718ae836bbd01f0c79b63b4879d5cc16591c8c4be8862b"
+    },
+    "src-5998998e982e353a": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "c7eb563a46dcdcd33dc8f4281ac03edb0882aa5c7dd00ed1588815daec78b5f0"
+    },
+    "src-acf27262f70bd0be": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "bdb909df0c534782eed98a817af1a68d312f0b110d86ac32732309d19badf499"
+    },
+    "src-368e880b5b6fe008": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "8df7e50237e761b32330f55e03e33b200196e09d57e38ec070d7283d61c0fc82"
+    },
+    "src-56ae007219628b74": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2025-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "9c08eabbb6e393f252c442d22da2b0b7d9fdf3126e9e0ea70d396dcd75dbd0ee"
+    },
+    "src-aa51f4546f693336": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-3.1-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "7beda1584da18a1209501eedcc91ce3dd1f495496fdd5c35fe4782bb039a9925"
+    },
+    "src-7657e228fe1578a5": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-3.2-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "6e6ed1a91d466839fc943ea31f57b8cb0003a457ee06b4a09d6ffd02d76e4157"
+    },
+    "src-15c8e3eefa5ff964": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-3.3-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "667ee75d7c22dd53b7242ae8de22f85674e27efd76e0a5740563c9c16b4d9ece"
+    },
+    "src-29d3c23e04355328": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100411/140-2026-3.4-p1.xml",
+      "tipo": "exportacion_anterior",
+      "sha256": "567c8aba18a373f871b3052cd78475fcf685879bc8af2695f0c0553cfde60371"
+    },
+    "src-882c8444726c3581": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/consulta.json",
+      "tipo": "traza_consulta_lroe",
+      "sha256": "9ac32cd523723d062874f11f299a535c8276fad1cd2c796a81a7aca2cbdbb6f3"
+    },
+    "src-5830958879fa9813": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "f9f23ec47bcd1fda5497b62f658975d59d48b1dd134fda7209b4bf6cd30fc648"
+    },
+    "src-465d41c9667b5f65": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "abf1929b8e836b74890f9e5e0777a6c87d398f06d9f228d7f600ea7ccdec5712"
+    },
+    "src-8c02503daabfc16a": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100207-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "13f4978901b44728aa923e4524baad347b3058b8671c015aeea7e6cb7af2ff5c"
+    },
+    "src-b9433653a96e12c1": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100210-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "170fcf7a978b285c1ecd87a1bf75e91306155f7c8498684a0acd98b9c7f7b141"
+    },
+    "src-71f674d8173cc31c": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100207-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "d8e2fae50c327b9785b6c4e451f0a0bf2de6ff6bab86675ab06c10b0df3b9c41"
+    },
+    "src-782967ff87037e18": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100207-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "d03d2dc66e682415c47f5652d4c29ed5d1ea71b2d59eb58787f369d0b8876a4b"
+    },
+    "src-49018610155baad4": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100207-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "fda4c3b41003c678c6c18a0f0dd53326a96836a142d96a641c559e7fff843fd5"
+    },
+    "src-36212b0a79e494e8": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100210-real-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "3f81ec56ea020961cfa42aba9c532450d9e5cef01666cd340e9e01e4b051006e"
+    },
+    "src-52bcfa75f6be1248": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/2026-11-25T100210-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "366ea013d0016148ab138d30d292893a200637f4d0f6b33f5638a6ca6b562a97"
+    },
+    "src-f06654d624a1c443": {
+      "ruta": "originales/lroe/envios/2026-11-25T100206-recibida-b04655c4b6ee/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "efa6c999f25449d95f0f3b1ab96c3ee6342a14d9caeafdc83fc5a11de2155949"
+    },
+    "src-92858d3456f8c021": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "6dbd201d72db8acac970eee76eec458ce6b9ba29b0724d6a2f1aaf660d07d961"
+    },
+    "src-3f1691441b3b4f5e": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "6d65a32491a5c585b254a6416cd1db13e5ee40b9611a1bd67855125e8315e94e"
+    },
+    "src-3668b01a3b930097": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/2026-11-25T100231-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "9991357d423ab8dc28d8470b5f5636a4b4ef512fae05db6f4ba0bb6adb34a490"
+    },
+    "src-01d2e064a205dc93": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/2026-11-25T100231-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "0a41b8f54679eb985884f6f04f3924facf1d22399cd81afc4b79f5f2b5a9d92c"
+    },
+    "src-254cf26b7c24d5b1": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/2026-11-25T100231-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "ff6ad20e08061b3901245f42842953865ce3f78d60fb2a14c1c01f6b397a9e5c"
+    },
+    "src-9cc2948e5d373ec9": {
+      "ruta": "originales/lroe/envios/2026-11-25T100230-recibida-35d9272bbc3b/2026-11-25T100231-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "fa5b053174e48bc4a9e7f404503c532468050c367866d70279c7618089f6f1f6"
+    },
+    "src-84a6a5046fdc283c": {
+      "ruta": "originales/lroe/envios/2026-11-25T100234-recibida-596af1cbe518/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "72ff86186e6f966d4ba5b1f73ae277102530a92bdc0f7f63c557202a121b55cc"
+    },
+    "src-5cbbdf0cdd85d806": {
+      "ruta": "originales/lroe/envios/2026-11-25T100234-recibida-596af1cbe518/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "0e4991481361b67c3280d5bf18da3f21f1fd437b5becd5aadfbc70bb8787c338"
+    },
+    "src-1feb103ce60279c5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "c92cc23c11847678af700f4c393a0d0f2078f3b3b4496f43f707d0aaf748a1a1"
+    },
+    "src-ee6d3ec7232bd597": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "1dc3ddd856b2ba2b74e17a4d4ade05eb7330fdb3362637369b924e20b24cb63a"
+    },
+    "src-212b346d1aa694b2": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/2026-11-25T100237-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "4e2cf7768dd20fd635fe1b1d9912cbdffd373e4b82472a95ba32786e477c094a"
+    },
+    "src-3d2ac0afaa011db3": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/2026-11-25T100237-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "fa9fb178e89de9940af70a85103e9f49bf7aace9c6c978309d4df04dba6765da"
+    },
+    "src-bfee12b29b6fd163": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/2026-11-25T100237-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "25365ff465e5dbadf7cdec8a2c6b769a037f03b6029eada071e6c4457b39261a"
+    },
+    "src-6903bb54db779d56": {
+      "ruta": "originales/lroe/envios/2026-11-25T100236-recibida-8336308bfab6/2026-11-25T100237-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "8aef0ac723e547ee8d98cecff24cf374d2a7f2020d46333567fd7be44af565ab"
+    },
+    "src-5234a4231f2a4452": {
+      "ruta": "originales/lroe/envios/2026-11-25T100240-recibida-f5c3aa8e20ae/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "e6b4a32317319f091eaaac73a3c411bd00fc4e65c65920f5d884dcbcaf138dd7"
+    },
+    "src-15ae89feef1ed9df": {
+      "ruta": "originales/lroe/envios/2026-11-25T100240-recibida-f5c3aa8e20ae/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "931366171814499d98027c7f9b4fd0bfcc939e71f27c1210c6b9311912081dcb"
+    },
+    "src-ed9c39f5c39448f9": {
+      "ruta": "originales/lroe/envios/2026-11-25T100240-recibida-f5c3aa8e20ae/retirada.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "c4062ca0627cceb7ba10a63536d0b8089435e003334fd5387c617ca34fab5540"
+    },
+    "src-0fc36eb0368d64a9": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "e07d44c2e2c29714f764ad9a632e8c6ed9445f46c96e95179ae6b6dad9ee2573"
+    },
+    "src-f5e333b66a150bef": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "01f9421ff200aa3049fd72ce0112616241dae6743ede53f9b4020695b9ee01eb"
+    },
+    "src-64a3d02065621948": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/2026-11-25T100243-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "ef5dbd88e60139a4a61ef026b694cdee4a370e899bec7685dbf138d59c524872"
+    },
+    "src-faa1776994124b8f": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/2026-11-25T100245-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "cdfda7389c22c76a1a9bd50b86462fae9b48d4ee0e531515833bacc0fb5eabd4"
+    },
+    "src-93395b815cee868b": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/2026-11-25T100243-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "d3125477dd123cd58cd9e189284ca9663525aa27c110e82dbdff3b7d5e77d378"
+    },
+    "src-867b26ffe79cd37f": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/2026-11-25T100245-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "697017d8d0d2d06fe7c6b493be4bf50208dfaba72cc4366ac69ce9fc34323ff3"
+    },
+    "src-c0c1f06f91f509a5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100242-sin-factura-20261103-631-1/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "50c4b85c9bc70bf2d557e0b9ef34ccf4396d4f895a5a0ad72b35dbe3dbcc5c35"
+    },
+    "src-74bda4c68851dccf": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "1213a5bfcd69af7747dab1f44eec85992b3cea632e72f8e6fba2d240fad08f8a"
+    },
+    "src-968c66061bb53a35": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "d01eedd4cebb3432b1d526710082282284544c83dc8194c8f6ed60e547a0c784"
+    },
+    "src-b2a58e048cb5c84e": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/2026-11-25T100306-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "e011fdd7302eac3f5e8410a52583d71d890e7e926f57b8e1a3af1ef20dc4fc22"
+    },
+    "src-dfe528fb4b14100b": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/2026-11-25T100306-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "e4ea0f1c37fd947f38beb70825dd7268d4a158a39ddd0e1cda1c9a425325709c"
+    },
+    "src-f714aad31d4b3e02": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/2026-11-25T100306-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "8494cb08714764a1ca5b9eb352b7011640bb757e721a7e020fb7f55046f4bd92"
+    },
+    "src-030080211d3765ca": {
+      "ruta": "originales/lroe/envios/2026-11-25T100305-ajuste-programas-semilla/2026-11-25T100306-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "062693e492897be014136d2fd1d656f683ffc7663b10cbd237ba309305aa3e43"
+    },
+    "src-842982dcac2ad737": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "97062a3046247b5a3c7f73f483e8a1ebb7552fb4318daec31e38bdc011b3b1e7"
+    },
+    "src-67f63c0df2a3942d": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "6e53baed5e717022d8559f3e64b84316e1bda638869e1f8b8a11e768505c54ad"
+    },
+    "src-64425ac0591e8da5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100309-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "d445527948c86351fb15d8e9fbf51fabab90ebc3684220586b961dbb4c93ace8"
+    },
+    "src-9bb43336578618c4": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100313-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "335210cb004b2088e23a30a135fca8f5b282e0a7bd0a69773b1bdae472f26598"
+    },
+    "src-605ad1a647208271": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100309-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "cbbdf385e0290d068795e542a004bb6c9434588c91db3c15e45acb85f3a7aefe"
+    },
+    "src-71602f49f114a1a8": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100309-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "12d7d3f90502d43db732692b4c3fb99ff1ec5d271e78c6324f4df08a6c6391a8"
+    },
+    "src-c813c04724893c16": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100309-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "414f4b7dc02113e5d5660a28f5919477eaa643a1b1baa2d3eff326684291401d"
+    },
+    "src-02c3160058a9c80b": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100313-real-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "be1c8813b66e68faa3158161d026608b8dbf637ec56d819989256a8253db78ac"
+    },
+    "src-0198773015e49e92": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/2026-11-25T100313-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "34dd8397ae50c894d212454673d9c61c3e1f4bdb36c8991567459c057a3805e3"
+    },
+    "src-00c5978930c2a23b": {
+      "ruta": "originales/lroe/envios/2026-11-25T100306-ajuste-programas/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "8e9731c7bb9bda5dcc25b6ff5929cdcd4f97ca2fc4721c93b386ffc00b90e409"
+    },
+    "src-89dc8ea36fa62284": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "ffc41d3469dab1c81b4e15e0cb1212f84f53bada4f131886f4a2d3711e178800"
+    },
+    "src-fb4b9c19bc8332d0": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "12849eef104da84883d94fa7fb9c7731eaadad5d4891266481ff6d807952306a"
+    },
+    "src-b42aef1352c3ed81": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/2026-11-25T100334-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "7cd3f5b8886e3f54d2288a6763f8453e6482009dad161377f47e7b0d1949788f"
+    },
+    "src-e27084f95e813cdc": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/2026-11-25T100334-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "6dafe25bdc482bb6dbfd7f29a8a5dd3e370a9bb68828561346af94ad20595466"
+    },
+    "src-a31dfe263ccfd034": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/2026-11-25T100334-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "1a3f07a4b6d0a9f1521a3301129d6ffe5e38e792a6e0dd18df71cf629b685f57"
+    },
+    "src-07729606c74716ea": {
+      "ruta": "originales/lroe/envios/2026-11-25T100333-lote-programas-semilla/2026-11-25T100334-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "1a7886d89addf127e9ff5e4bc8600f89d7790af4093d9c4db213a573e6481e20"
+    },
+    "src-9d8dd7e22216a314": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "05113988231d704abac0dd1c3825917cede78e1a3e7bb88a909c1de090b2ee41"
+    },
+    "src-dbfbdadf6d460b7c": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "c7684bcf2369c1fe44667a465b8c797692e4528e91766a9090a5f69b9d774ed2"
+    },
+    "src-d0b76bd75a8efcda": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100337-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "d642b9fd0773bd755bf1bf1ce0de359415e29c54cda4fc176bc7716951cec009"
+    },
+    "src-4663ba52c3bc45eb": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100341-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "82089ea18351bc3934fb451c2c99fb405929d9476269e5e694bc34f1f79534e2"
+    },
+    "src-39b71fda1b42698e": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100337-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "34cd0e421c444c06929993dc7fdcaff4a82f3f77dd110fe0303a0867824faa76"
+    },
+    "src-383feb50dc30c521": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100337-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "4469c1e869fe40f96faf62fcf86de775c2bc8c7d09fb8ce0b951171aa2a07ecf"
+    },
+    "src-45b7a29ae115d4b8": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100337-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "e71099a048515c534296f8b504e7d3b5868785a4c26da5638a09c186b166c739"
+    },
+    "src-884df92de3afa521": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100341-real-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "260cccde53621c265601c0b59f856ab0241ab51a958afcbc443d21f2093f8e8c"
+    },
+    "src-6ef1beb273425e03": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/2026-11-25T100341-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "7a65afb3db7b20c4bcda8e94d1c95644c7361253291d121a0be6d1bab2fab6a9"
+    },
+    "src-23e8c5c5c428fdf5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100334-lote-programas/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "e4f6ad1d884a6f75d71058d3ab1aca8941bd8fc471c544aeed10c517f504d455"
+    },
+    "src-75d5c10b93bd6f85": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "123e276cb7e35785ed04ccbc04a4a6eb5a3a7ce1ff4d53a7f5a358b8fd34ebaa"
+    },
+    "src-ce8f9c0c13eac87e": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "3e46193a3d84aad03631e187f985ebb83f15e497c7988041eb395d82e84fd298"
+    },
+    "src-1217bce949f826fe": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/2026-11-25T100402-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "7f60f661efbf42abf6292e9343c5ae62f3d62ab962c96531fc2dbb0385a17ee2"
+    },
+    "src-5fc773ab07491f3b": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/2026-11-25T100402-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "3507d7ffbd4ec24b411aafe1839dd95845f00a609297c011350de31d0373cbb8"
+    },
+    "src-c5fea3ac7c750ae7": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/2026-11-25T100402-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "6e78797ccf7d6c304436377fdd875693f87139cb3772c462bb6d631e51513ca3"
+    },
+    "src-eaf0e0b471edcab2": {
+      "ruta": "originales/lroe/envios/2026-11-25T100401-anulacion-programas-semilla/2026-11-25T100402-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "5fccfd342c5836a3da8c10a4eb60462132a6336a1854cbebf92f02e3c40ec5ae"
+    },
+    "src-c20c7235055086b9": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "8276f07d4d3e383131d833f2d93fcac1181dd817411ad44e511ff2064fe7df5e"
+    },
+    "src-7ef3a6e2b1294517": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "7f209754f5a5159fc4bc64da45781ced594d9951c415bfde5cdd94b3b5a4d582"
+    },
+    "src-f50e5ff0b1b17cb5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100405-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "e07b63ab44093bc397bc91cf8d0cda5a6cd4648cdaeec9bdc00a13c9cc9ee126"
+    },
+    "src-e061a916d9382665": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100409-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "388bf655811fc9cde0c92f36eacd6fcb337abdcae278e79e2f8e98bb0cae6f05"
+    },
+    "src-7f4126cbfb7118b5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100405-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "e1a2363e37d146478f6177228cd14b4c0c7ed54dc4cd5ffce944d015c53d7a27"
+    },
+    "src-3f15359a920f0fa5": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100405-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "d51e3204479238647e7164ca46f34cd7d51c870b9828ec29d4e30afa91e32f90"
+    },
+    "src-62741451a86237d4": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100405-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "748e584c348b922f3309aa3b20cf9515b88343c8da718fc6b17e15143d37b98b"
+    },
+    "src-48584c1c2e9137f1": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100409-real-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "0defcdd99bed918a777eb7dd0d9631db350cf129401039a9fd67f6f651ca7228"
+    },
+    "src-783533add40164ad": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/2026-11-25T100409-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "7740b978695b63c8fe40a38293720cc67862ce4163df2d7f06b9a1a96b9cb496"
+    },
+    "src-2e8732b5761f434f": {
+      "ruta": "originales/lroe/envios/2026-11-25T100402-anulacion-programas/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "09b2cc67763c160456fdb9b4c2d2c4bc01b4087e8695a788b5e4725691e27608"
+    },
+    "src-e32e96dbf257cf73": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/envio.json",
+      "tipo": "ficha_envio_lroe",
+      "sha256": "cb55a9f838f50eeba7be4dccd005ea919582058b34b9556eb68e36b99cadcd1e"
+    },
+    "src-6688489808733196": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/peticion.xml",
+      "tipo": "peticion_lroe",
+      "sha256": "e8effd38bc553791a8b3510f7d291f937b98a5c828634bf9ad0359f078700f66"
+    },
+    "src-b112904d4fa8c184": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100430-pruebas-respuesta.xml",
+      "tipo": "respuesta_lroe_pruebas",
+      "sha256": "43d4490088b4810db453fea8593306ec95f09572d77f735f94162b479eb46fce"
+    },
+    "src-beed36ec69ff0de6": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100437-real-respuesta.xml",
+      "tipo": "respuesta_lroe",
+      "sha256": "81cb68951b15418efc63f409c917f7177ed3e74f7bea74f710cd0774ebaf0fdc"
+    },
+    "src-8d3efbc0e1be2329": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100430-pruebas-consulta-p1.xml",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "ab5b60d396758d1b75ff62885eb55b33caacca6c406737594878802b2e8ae85b"
+    },
+    "src-09b1777fa8c85073": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100430-pruebas-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "9856ac4d3b91c264a30c7122d91ec068cf6ecb8851065fa1072911d1bab4ae8c"
+    },
+    "src-fd6ada47777bdc92": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100430-pruebas.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "3cff677911efec128495e72a576f5d29d60d7076ff330063589ffa7ebfbf408f"
+    },
+    "src-7fb025b15bb0fc17": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100437-real-verificacion.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "50ee4ee9167da438d3e7e5d559678477879e8d36f589f2546add7570badf90a8"
+    },
+    "src-350ec43ebf192246": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/2026-11-25T100437-real.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "a4b12dd8695b76b3f02ee4281a95eb14d71598a0bac4345987823ec9b1a7c1fe"
+    },
+    "src-46004192f00889ce": {
+      "ruta": "originales/lroe/envios/2026-11-25T100434-bien-monitor/real-inicio.json",
+      "tipo": "archivo_envio_lroe",
+      "sha256": "280855ffecc58c206e568abdf031ff94f5043d52dcc9322828a5c615561dbf32"
+    },
+    "src-f5ba8da27a170815": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-1.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "9eb71137068e3b4d75ca0334811d42b86baa2c7d500b838fc307a8af24a4eabb",
+      "columnas": [
+        "Tipo ID Destinatario",
+        "ID Destinatario",
+        "Apellidos y Nombre o Razón Social Destinatario",
+        "Fecha expedición",
+        "Serie factura",
+        "Número factura",
+        "Importe total",
+        "Retención soportada",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Importe ingreso IRPF/Ganancia patrimonial 1",
+        "D.Fact.: Sujeta no exenta.Tipo no exenta 1",
+        "D.Fact.: Sujeta no exenta.Base imponible 1",
+        "D.Fact.: Sujeta no exenta.Tipo impositivo 1",
+        "D.Fact.: Sujeta no exenta.Cuota impuesto 1",
+        "Software garante",
+        "Estado",
+        "Cod. país Destinatario",
+        "D.Prest.Servicios: No sujeta.Causa no sujeción 1",
+        "D.Prest.Servicios: No sujeta.Importe 1"
+      ]
+    },
+    "src-9b654f32cebf20a3": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-1.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "365dc6682e6cf6947f4e47bb076cfc9743be3d9558bc5f4da33210d4d8bf836a"
+    },
+    "src-2b9ead8096dc41f2": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-2.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "f4e74aa39b3258736b6068b2bc8bb515812002ea008bae8a4a2ff00a88f45226",
+      "columnas": [
+        "Tipo ID Emisor",
+        "ID Emisor",
+        "Apellidos y Nombre o Razón Social Emisor",
+        "Fecha expedición",
+        "Número factura",
+        "Importe total",
+        "Fecha operación",
+        "Fecha recepción",
+        "Tipo factura",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Adquisición o mejora de un bien de inversión IVA y/o bien afecto IRPF 1",
+        "Concepto 1",
+        "Referencia del bien/agrupación 1",
+        "Inversión sujeto pasivo 1",
+        "Base imponible 1",
+        "Tipo impositivo 1",
+        "Cuota IVA soportada 1",
+        "Cuota IVA deducible 1",
+        "Importe gasto IRPF 1",
+        "Estado"
+      ]
+    },
+    "src-f3a8f5d715036075": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-2.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "84f583e5289ea1dec4deda0f015c3772b26d346c3986827b79ef82577941bf5c",
+      "columnas": [
+        "Fecha operación",
+        "Actividad 1",
+        "Concepto 1",
+        "Línea 1",
+        "Importe gasto IRPF 1",
+        "Subcapítulo",
+        "Estado"
+      ]
+    },
+    "src-4b2e813712ab389c": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "2560599f7969237a5b2e55be5c9ce7df59ad6252bdd3122651da1d3d8ae3a937",
+      "columnas": [
+        "Referencia bien",
+        "Fecha operación",
+        "Tipo operación",
+        "Tipo bien",
+        "Descripción",
+        "Titularidad",
+        "Estado"
+      ]
+    },
+    "src-49a94e9a16b36718": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "5af8bbb69745cca66c8d01a34c3cafd3c1ce2d62b9151c1cb1097a34b64953da"
+    },
+    "src-62270a6277103679": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.3-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "271fbc3bd00985f5c4f56a1d437a8d27a871246c2bf7733aee577e198756f3f3"
+    },
+    "src-0c03c495e4988f5f": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2025-3.4-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "2a5976252e38c71a69d7023e334ced8057f63518ba0547e7c4e4eb0aa30d4bde"
+    },
+    "src-982990223c941ef8": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-1.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "417b9a6c502e7c38c5a15774ae58673dbeea2891d986f08c7c31ce24cae3c36a",
+      "columnas": [
+        "Tipo ID Destinatario",
+        "ID Destinatario",
+        "Apellidos y Nombre o Razón Social Destinatario",
+        "Fecha expedición",
+        "Serie factura",
+        "Número factura",
+        "Importe total",
+        "Retención soportada",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Importe ingreso IRPF/Ganancia patrimonial 1",
+        "D.Fact.: Sujeta no exenta.Tipo no exenta 1",
+        "D.Fact.: Sujeta no exenta.Base imponible 1",
+        "D.Fact.: Sujeta no exenta.Tipo impositivo 1",
+        "D.Fact.: Sujeta no exenta.Cuota impuesto 1",
+        "Software garante",
+        "Estado",
+        "Cod. país Destinatario",
+        "D.Prest.Servicios: No sujeta.Causa no sujeción 1",
+        "D.Prest.Servicios: No sujeta.Importe 1"
+      ]
+    },
+    "src-e6f675a42a78fd5d": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-1.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "707668f4e0d013a6b97b6d231084ce18d54978378ca77eec8ce8844d3b1da798"
+    },
+    "src-9acc3955da3d268c": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-2.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "fcb47c5788314dacd0c2df057783eb4b49b80049d0c22537d9ce416c9d55b69f",
+      "columnas": [
+        "Tipo ID Emisor",
+        "ID Emisor",
+        "Apellidos y Nombre o Razón Social Emisor",
+        "Fecha expedición",
+        "Número factura",
+        "Importe total",
+        "Fecha operación",
+        "Fecha recepción",
+        "Tipo factura",
+        "Clave régimen de IVA 1",
+        "Actividad 1",
+        "Adquisición o mejora de un bien de inversión IVA y/o bien afecto IRPF 1",
+        "Concepto 1",
+        "Referencia del bien/agrupación 1",
+        "Inversión sujeto pasivo 1",
+        "Base imponible 1",
+        "Tipo impositivo 1",
+        "Cuota IVA soportada 1",
+        "Cuota IVA deducible 1",
+        "Importe gasto IRPF 1",
+        "Estado"
+      ]
+    },
+    "src-1cf69dcacf69a555": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-2.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "c03f18aba2d197c62cf90ea82cb0a24b6638f1f52b977c6ef14606200e2d556d",
+      "columnas": [
+        "Fecha operación",
+        "Actividad 1",
+        "Concepto 1",
+        "Línea 1",
+        "Importe gasto IRPF 1",
+        "Subcapítulo",
+        "Estado"
+      ]
+    },
+    "src-1588584325b24cee": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.1-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "f3c82df7a130f07ad67fd6eb6333f80efb0740189cadee357fff3bc6a23e3a7e",
+      "columnas": [
+        "Referencia bien",
+        "Fecha operación",
+        "Tipo operación",
+        "Tipo bien",
+        "Descripción",
+        "Titularidad",
+        "Estado"
+      ]
+    },
+    "src-7ec9708f8ddea627": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.2-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "462eeb89b4be6bca4587ac3c9d1ada5a2d991e1518c3d38bba2aa4555dafda59"
+    },
+    "src-cf3cc6e3a41368ed": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.3-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "b29528206baf6ad2b1a2ac288ba76c016dcb5731230c08a04997d318553a1e78"
+    },
+    "src-a5a5ef636ce08f5f": {
+      "ruta": "originales/lroe/servicio/2026-11-25T100439/140-2026-3.4-p1.xml",
+      "tipo": "consulta_lroe",
+      "sha256": "b4395fc9e2963004b3973b338a9935a714cebd05d43b2d58cd9350ef5622350d"
+    },
+    "src-75505e1ef21c7914": {
+      "ruta": "originales/facturas-recibidas/papeleria-noviembre.pdf",
+      "tipo": "factura_pdf",
+      "sha256": "b04655c4b6ee50451fc7298d16d1ff6621571bc94a9e844fff4bb091282cf3f7"
+    },
+    "src-7e95120c3d586701": {
+      "ruta": "originales/facturas-recibidas/mantenimiento-noviembre.pdf",
+      "tipo": "factura_pdf",
+      "sha256": "35d9272bbc3b3ec824b3a47da4d269ee9b69fb9ad38797f6217e7795afb17a06"
+    },
+    "src-c4cb03b40e16eda7": {
+      "ruta": "originales/facturas-recibidas/gestoria-noviembre.pdf",
+      "tipo": "factura_pdf",
+      "sha256": "596af1cbe518c8063220bef321f82f9879430ddee15884f2d28062e4feafa641"
+    },
+    "src-bfce5e155e8cc5a7": {
+      "ruta": "originales/facturas-recibidas/programas-noviembre.pdf",
+      "tipo": "factura_pdf",
+      "sha256": "8336308bfab66c2a28787168594bffed757cc6bf53a697dcc1f1ca839a3824e9"
+    },
+    "src-a5ff3eed06c14871": {
+      "ruta": "originales/facturas-recibidas/telefono-noviembre.pdf",
+      "tipo": "factura_pdf",
+      "sha256": "f5c3aa8e20ae33a54f20c6d19c71abedfddab6cefaed629c64d0f73ae8c87668"
+    },
+    "src-17ab0924d0879519": {
+      "ruta": "originales/gastos-sin-factura/tasa-registro.pdf",
+      "tipo": "justificante_gasto_sin_factura",
+      "sha256": "65b32416b802f791592f79ca7fd47e348fff43dcd99af2687a2f515fc688e6d4"
+    },
+    "src-aa089c012267ab95": {
+      "ruta": "asistencia/fuentes.json",
+      "tipo": "indice_fuentes_asistencia",
+      "sha256": "d74e3d21da9c307bfd9759a0015761959ed08909474ce532b394af5fabc6097f"
+    },
+    "src-8c3532ec62be36a6": {
+      "ruta": "originales/configuracion-fiscal/283256182bf400a1903f66ff299fd0e04380e88ae3af5ccc643cf2f118b1d4f5.json",
+      "tipo": "obligaciones",
+      "sha256": "fe3bbd9822cddc6900d34860c73aeb2c50b52a79601b1d4e675310de8dc51862"
+    }
+  }
+}

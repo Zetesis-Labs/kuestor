@@ -1,0 +1,94 @@
+name: Pruebas de Kuestor
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  local:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: herschel-runners
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROJECT_NAME: kuestor_ci_${{ github.run_id }}_${{ github.run_attempt }}
+      COMPOSE_VERSION: v2.32.4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Resolver Docker Compose
+        shell: bash
+        run: |
+          if docker compose version >/dev/null 2>&1; then
+            echo 'COMPOSE=docker compose' >> "$GITHUB_ENV"
+          elif command -v docker-compose >/dev/null 2>&1; then
+            echo 'COMPOSE=docker-compose' >> "$GITHUB_ENV"
+          else
+            bin="$RUNNER_TEMP/docker-compose"
+            curl --fail --silent --show-error --location \
+              "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-linux-$(uname -m)" \
+              --output "$bin"
+            chmod +x "$bin"
+            echo "COMPOSE=$bin" >> "$GITHUB_ENV"
+          fi
+      - name: Entorno de pruebas aislado
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml up -d --build
+      - name: Dependencias del panel
+        run: |
+          $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T -u root app chown -R 1000:1000 /workspace
+          $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T app bash -lc 'cd /workspace/panel && pnpm install --frozen-lockfile'
+      - name: Suite local sin servicio fiscal
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T -e KUESTOR_TEST_REGISTROS=/workspace/tmp/pruebas app bash -lc 'cd /workspace && bash scripts/probar-local.sh --contenedor'
+      - name: Navegador local del panel
+        run: |
+          $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T -u root app bash -lc 'cd /workspace/panel && pnpm exec playwright install-deps chromium'
+          $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T app bash -lc 'cd /workspace/panel && pnpm exec playwright install chromium && pnpm test:ui'
+      - name: Historias del panel
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml exec -T app bash -lc 'cd /workspace/panel && pnpm historias:build && pnpm test:historias'
+      - name: Entregar las historias para publicarlas
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HISTORIAS_EN_PAGES == '1'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: panel/storybook-static
+      - name: Registros de servicios
+        if: failure() && env.COMPOSE != ''
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml logs --no-color
+      - name: Entregar resultados al runner
+        if: always()
+        run: |
+          if [ -d tmp/pruebas ]; then
+            sudo chown -R "$(id -u):$(id -g)" tmp/pruebas
+          fi
+      - name: Conservar resultados en los registros de CI
+        if: always()
+        run: |
+          shopt -s nullglob
+          for fichero in tmp/pruebas/*/*.json tmp/pruebas/*/*.log; do
+            echo "::group::$fichero"
+            cat "$fichero"
+            echo "::endgroup::"
+          done
+      - name: Retirar entorno de pruebas
+        if: always() && env.COMPOSE != ''
+        run: $COMPOSE -f .devcontainer/compose.pruebas.yaml down --volumes
+      - name: Restaurar permisos del workspace
+        if: always()
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/workspace" alpine:3.22 \
+            sh -c "chown -R $(id -u):$(id -g) /workspace"
+  historias:
+    needs: local
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.HISTORIAS_EN_PAGES == '1'
+    runs-on: herschel-runners
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v5

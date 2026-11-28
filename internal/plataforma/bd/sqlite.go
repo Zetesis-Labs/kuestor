@@ -1,0 +1,123 @@
+package bd
+
+import (
+	"context"
+	"database/sql"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+
+	sqlite "github.com/Zetesis-Labs/kuestor/internal/plataforma/bd/consultas_sqlite"
+	"github.com/jackc/pgx/v5/pgconn"
+	turso_libs "github.com/tursodatabase/turso-go-platform-libs"
+	turso "turso.tech/database/tursogo"
+)
+
+var inicializarTurso sync.Once
+var errorInicioTurso error
+
+// AbrirSQLite abre una base local; una clave de 32 bytes activa el cifrado experimental AEGIS-256.
+func AbrirSQLite(ctx context.Context, ruta string, clave []byte) (*BD, error) {
+	if len(clave) != 0 && len(clave) != 32 {
+		return nil, fmt.Errorf("la clave SQLite debe tener 32 bytes")
+	}
+	if ruta == "" {
+		return nil, fmt.Errorf("falta la ruta SQLite")
+	}
+	if strings.ContainsRune(ruta, '?') {
+		return nil, fmt.Errorf("la ruta SQLite no admite el carácter ?")
+	}
+	if err := prepararTurso(); err != nil {
+		return nil, err
+	}
+	absoluta, err := filepath.Abs(ruta)
+	if err != nil {
+		return nil, fmt.Errorf("resolver ruta SQLite: %w", err)
+	}
+	if err := os.MkdirAll(filepath.Dir(absoluta), 0o700); err != nil {
+		return nil, fmt.Errorf("crear carpeta SQLite: %w", err)
+	}
+	base, err := os.OpenFile(absoluta, os.O_RDWR|os.O_CREATE, 0o600)
+	if err != nil {
+		return nil, fmt.Errorf("preparar fichero SQLite: %w", err)
+	}
+	if err := base.Close(); err != nil {
+		return nil, fmt.Errorf("cerrar fichero SQLite: %w", err)
+	}
+	if err := os.Chmod(absoluta, 0o600); err != nil {
+		return nil, fmt.Errorf("proteger fichero SQLite: %w", err)
+	}
+	dsn := absoluta
+	if len(clave) == 32 {
+		dsn += "?experimental=encryption&encryption_cipher=aegis256&encryption_hexkey=" + hex.EncodeToString(clave)
+	}
+	db, err := sql.Open("turso", dsn)
+	if err != nil {
+		return nil, fmt.Errorf("iniciar controlador SQLite: %v", sinClave(err, clave))
+	}
+	db.SetMaxOpenConns(2)
+	db.SetMaxIdleConns(2)
+	conn, err := db.Conn(ctx)
+	if err != nil {
+		_ = db.Close()
+		return nil, fmt.Errorf("conectar con SQLite: fichero o clave no válidos: %v", sinClave(err, clave))
+	}
+	cerrar := func() { _ = conn.Close(); _ = db.Close() }
+	var version int
+	if err := conn.QueryRowContext(ctx, "PRAGMA schema_version").Scan(&version); err != nil {
+		cerrar()
+		return nil, fmt.Errorf("leer SQLite: fichero o clave no válidos: %v", sinClave(err, clave))
+	}
+	if _, err := conn.ExecContext(ctx, "PRAGMA foreign_keys=ON"); err != nil {
+		cerrar()
+		return nil, fmt.Errorf("activar claves foráneas SQLite: %w", err)
+	}
+	var activas int
+	if err := conn.QueryRowContext(ctx, "PRAGMA foreign_keys").Scan(&activas); err != nil || activas != 1 {
+		cerrar()
+		return nil, fmt.Errorf("SQLite no confirmó las claves foráneas")
+	}
+	b := &BD{sqlite: db, conexionSQLite: conn}
+	b.Consultas = nuevasConsultasSQLite(sqlite.New(conn), &b.cerrojoSQLite)
+	return b, nil
+}
+
+func prepararTurso() error {
+	inicializarTurso.Do(func() {
+		errorInicioTurso = cargarTurso()
+	})
+	return errorInicioTurso
+}
+
+func cargarTurso() (err error) {
+	defer func() {
+		if recover() != nil {
+			if runtime.GOOS == "windows" {
+				err = fmt.Errorf("no se pudo cargar Turso: comprueba que está instalado Microsoft Visual C++ Redistributable v14 x64")
+			} else {
+				err = fmt.Errorf("no se pudo cargar Turso en este equipo")
+			}
+		}
+	}()
+	turso.InitLibrary(turso_libs.LoadTursoLibraryConfig{})
+	return nil
+}
+
+// EsConflictoUnico reconoce el conflicto que impide repetir una identidad de obligado.
+func EsConflictoUnico(err error) bool {
+	var pg *pgconn.PgError
+	return errors.Is(err, turso.ErrTursoConstraint) || (errors.As(err, &pg) && pg.Code == "23505")
+}
+
+func sinClave(err error, clave []byte) string {
+	texto := err.Error()
+	if len(clave) > 0 {
+		texto = strings.ReplaceAll(texto, hex.EncodeToString(clave), "***")
+	}
+	return texto
+}

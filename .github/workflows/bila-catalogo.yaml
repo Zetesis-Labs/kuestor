@@ -1,0 +1,87 @@
+name: Catálogo BILA
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/bila/catalogo.py'
+      - 'scripts/bila/manifest.json'
+      - 'scripts/bila/test_catalogo.py'
+      - '.github/workflows/bila-catalogo.yaml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/bila/catalogo.py'
+      - 'scripts/bila/manifest.json'
+      - 'scripts/bila/test_catalogo.py'
+      - '.github/workflows/bila-catalogo.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  catalogo:
+    name: Catálogo BILA
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: herschel-runners
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      ALERTMANAGER_URL: http://10.0.120.131:9093
+      ENLACE_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Probar el vigilante sin red
+        run: python3 -m unittest discover -s scripts/bila -p 'test_catalogo.py' -v
+      - name: Comprobar el catálogo vigente contra los paquetes contrastados
+        run: python3 scripts/bila/catalogo.py --informe "$RUNNER_TEMP/informe.md"
+      - name: Informe al resumen del job
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/informe.md" ]; then
+            cat "$RUNNER_TEMP/informe.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Sin informe: el job falló antes de comprobar el catálogo." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Completar el informe si el job falló antes de generarlo
+        if: failure() && github.event_name != 'pull_request'
+        run: |
+          if [ ! -f "$RUNNER_TEMP/informe.md" ]; then
+            printf '# Catálogo BILA: el job falló antes de comprobar el catálogo\n\nRevisar la ejecución: %s\n' "$ENLACE_EJECUCION" > "$RUNNER_TEMP/informe.md"
+          fi
+      - name: Avisar al Alertmanager central
+        if: failure() && github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          python3 scripts/bila/catalogo.py --alerta "$RUNNER_TEMP/informe.md" --imprimir-json --enlace "$ENLACE_EJECUCION" > "$RUNNER_TEMP/alerta.json"
+          if curl --fail --silent --show-error --max-time 15 -X POST -H 'Content-Type: application/json' \
+               --data-binary @"$RUNNER_TEMP/alerta.json" "$ALERTMANAGER_URL/api/v2/alerts"; then
+            echo "alerta enviada a $ALERTMANAGER_URL"
+          else
+            echo "::warning::no se pudo enviar la alerta a $ALERTMANAGER_URL; el issue se registra igualmente"
+          fi
+      - name: Registrar el aviso en un issue
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf '\n\nEjecución: %s\n' "$ENLACE_EJECUCION" >> "$RUNNER_TEMP/informe.md"
+          gh label create bila-catalogo --force --color D93F0B --description 'Cambio en el catálogo oficial de BILA'
+          abierto="$(gh issue list --label bila-catalogo --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body-file "$RUNNER_TEMP/informe.md"
+            echo "comentario añadido al issue #$abierto"
+          else
+            gh issue create --label bila-catalogo \
+              --title "Catálogo BILA: cambio detectado el $(date -u +%Y-%m-%d)" \
+              --body-file "$RUNNER_TEMP/informe.md"
+          fi

@@ -1,0 +1,23 @@
+:root { color: #202020; background: #f8f8f8; }
+body { margin: 0; min-height: 100vh; }
+.marco { width: min(100% - 48px, 560px); margin: 0 auto; padding: 72px 0 40px; }
+h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+.intro { max-width: 460px; margin: 12px 0 32px; color: #686868; font-size: 14px; line-height: 1.6; }
+.opciones { display: grid; gap: 10px; }
+.opcion { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid #dedede; border-radius: 10px; background: #fff; cursor: pointer; }
+.opcion:hover { border-color: #999; }
+.opcion.activa { border-color: #303030; box-shadow: 0 0 0 1px #303030; }
+.opcion input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: #303030; flex: none; }
+.texto { display: grid; gap: 5px; }
+.texto strong { font-size: 14px; font-weight: 600; }
+.texto small { font-size: 12px; line-height: 1.5; color: #6d6d6d; }
+.cifrado { display: flex; align-items: flex-start; gap: 12px; margin-top: 23px; font-size: 13px; cursor: pointer; }
+.cifrado input { width: 16px; height: 16px; margin-top: 2px; accent-color: #303030; }
+.cifrado span { display: grid; gap: 4px; }
+.cifrado small { color: #6d6d6d; font-size: 12px; line-height: 1.5; }
+.campo { display: grid; gap: 8px; margin-top: 25px; font-size: 13px; font-weight: 600; }
+.campo input { height: 39px; background: #fff; }
+.continuar { width: 100%; height: 40px; margin-top: 27px; }
+.error { margin: 18px 0 -9px; color: #a43434; font-size: 13px; line-height: 1.5; }
+.reintentar { display: block; margin-top: 5px; color: inherit; text-decoration: underline; cursor: pointer; }
+.pie { margin-top: 19px; color: #888; font-size: 11px; text-align: center; }

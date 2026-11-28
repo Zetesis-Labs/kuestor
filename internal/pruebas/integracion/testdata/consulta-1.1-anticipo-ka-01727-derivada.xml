@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LROEPF140IngresosConFacturaConSGConsultaRespuesta>
+  <Cabecera><Modelo>140</Modelo><Capitulo>1</Capitulo><Subcapitulo>1.1</Subcapitulo><Operacion>C00</Operacion><Version>1.0</Version><Ejercicio>2022</Ejercicio><ObligadoTributario><NIF>79732487C</NIF><ApellidosNombreRazonSocial>ANE ARRIOLA LEJARDI</ApellidosNombreRazonSocial></ObligadoTributario></Cabecera>
+  <ResultadoConsulta><NumPaginaConsulta>1</NumPaginaConsulta><ExistenRegistros>S</ExistenRegistros><Paginacion><NumPaginasTotales>1</NumPaginasTotales><ExistenMasRegistros>N</ExistenMasRegistros><NumRegistrosTotales>2</NumRegistrosTotales></Paginacion></ResultadoConsulta>
+  <Ingresos>
+    <Ingreso>
+      <TicketBai>
+        <Sujetos><Destinatarios><IDDestinatario><NIF>B00000034</NIF><ApellidosNombreRazonSocial>CLIENTE DE PRUEBA</ApellidosNombreRazonSocial></IDDestinatario></Destinatarios></Sujetos>
+        <Factura>
+          <CabeceraFactura><SerieFactura>PRUEBA</SerieFactura><NumFactura>ANT-1</NumFactura><FechaExpedicionFactura>15-03-2022</FechaExpedicionFactura></CabeceraFactura>
+          <DatosFactura><DescripcionFactura>Anticipo de proyecto de arquitectura</DescripcionFactura><ImporteTotalFactura>8470.00</ImporteTotalFactura><RetencionSoportada>1050.00</RetencionSoportada><Claves><IDClave><ClaveRegimenIvaOpTrascendencia>01</ClaveRegimenIvaOpTrascendencia></IDClave></Claves></DatosFactura>
+          <TipoDesglose><DesgloseFactura><Sujeta><NoExenta><DetalleNoExenta><TipoNoExenta>S1</TipoNoExenta><DesgloseIVA><DetalleIVA><BaseImponible>7000.00</BaseImponible><TipoImpositivo>21.00</TipoImpositivo><CuotaImpuesto>1470.00</CuotaImpuesto></DetalleIVA></DesgloseIVA></DetalleNoExenta></NoExenta></Sujeta></DesgloseFactura></TipoDesglose>
+        </Factura>
+      </TicketBai>
+      <Renta><DetalleRenta><Epigrafe>197330</Epigrafe><ImporteIngresoIRPF>0.00</ImporteIngresoIRPF></DetalleRenta></Renta>
+      <SituacionRegistro><EstadoRegistro>Correcto</EstadoRegistro></SituacionRegistro>
+    </Ingreso>
+    <Ingreso>
+      <TicketBai>
+        <Sujetos><Destinatarios><IDDestinatario><NIF>B00000034</NIF><ApellidosNombreRazonSocial>CLIENTE DE PRUEBA</ApellidosNombreRazonSocial></IDDestinatario></Destinatarios></Sujetos>
+        <Factura>
+          <CabeceraFactura><SerieFactura>PRUEBA</SerieFactura><NumFactura>FIN-2</NumFactura><FechaExpedicionFactura>15-04-2022</FechaExpedicionFactura></CabeceraFactura>
+          <DatosFactura><DescripcionFactura>Resto del proyecto tras el anticipo</DescripcionFactura><ImporteTotalFactura>3630.00</ImporteTotalFactura><Claves><IDClave><ClaveRegimenIvaOpTrascendencia>01</ClaveRegimenIvaOpTrascendencia></IDClave></Claves></DatosFactura>
+          <TipoDesglose><DesgloseFactura><Sujeta><NoExenta><DetalleNoExenta><TipoNoExenta>S1</TipoNoExenta><DesgloseIVA><DetalleIVA><BaseImponible>3000.00</BaseImponible><TipoImpositivo>21.00</TipoImpositivo><CuotaImpuesto>630.00</CuotaImpuesto></DetalleIVA></DesgloseIVA></DetalleNoExenta></NoExenta></Sujeta></DesgloseFactura></TipoDesglose>
+        </Factura>
+      </TicketBai>
+      <Renta><DetalleRenta><Epigrafe>197330</Epigrafe><ImporteIngresoIRPF>10000.00</ImporteIngresoIRPF></DetalleRenta></Renta>
+      <SituacionRegistro><EstadoRegistro>Correcto</EstadoRegistro></SituacionRegistro>
+    </Ingreso>
+  </Ingresos>
+</LROEPF140IngresosConFacturaConSGConsultaRespuesta>

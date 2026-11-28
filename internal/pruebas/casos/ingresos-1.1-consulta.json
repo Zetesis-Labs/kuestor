@@ -1,0 +1,25 @@
+{
+  "id": "ingresos-1.1-consulta",
+  "subcapitulo": "1.1",
+  "fuente": {
+    "entidad": "Diputación Foral de Bizkaia",
+    "paquete": "ejemplos.7z",
+    "url": "https://www.batuz.eus/fitxategiak/batuz/lroe/ejemplos.7z",
+    "sha256_paquete": "11b89ea9a31cabc11418cfc76fbd11ccc601b0225c4a4b91e80c91f0dcec4cae",
+    "archivo_paquete": "Ejemplos/Ejemplo_Consulta_1_LROE_PF_140_IngresosConFacturaConSG_79732487C_Con_Resultados_Resp.gz",
+    "referencia_local": "internal/nucleo/lroe/testdata/consulta-1.1-ejemplo-batuz.xml",
+    "sha256_fixture": "0cb93780d964c7c58b4da291a18d65c3c39407e31df7061328ce6849587117e7",
+    "consultado": "2026-10-24"
+  },
+  "publicado": {
+    "ejercicio": "2022",
+    "obligado_nif": "79732487C",
+    "numero_registros": 2,
+    "estados": ["Anulado", "Anulado"]
+  },
+  "adaptacion_vertical": {
+    "destino": "pruebas",
+    "cambio_permitido": "Solo se puede adaptar la Cabecera.ObligadoTributario para un obligado sintético aislado; la firma TicketBAI de las anotaciones queda intacta y por ello no se presenta como TicketBAI válido de ese nuevo obligado.",
+    "uso": "consulta prefijada, sin presentación ni recálculo de ingresos"
+  }
+}

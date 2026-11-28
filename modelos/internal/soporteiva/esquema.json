@@ -1,0 +1,1577 @@
+{
+  "catalogos": {
+    "iva": {
+      "fuente": "YB25BEZD 1.1.1 MI_FORMATO_ENTRADA",
+      "jar_sha256": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+      "registros": {
+        "D01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 2200,
+            "defecto": "D01"
+          },
+          {
+            "nombre": "ORIGEN",
+            "longitud": 1,
+            "tipo": "NUM",
+            "orden": 2205,
+            "defecto": ""
+          },
+          {
+            "nombre": "POSICION",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 2210,
+            "defecto": ""
+          },
+          {
+            "nombre": "PARTIDA_BASE",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 2215,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO_BASE",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 2220,
+            "defecto": ""
+          },
+          {
+            "nombre": "BASE",
+            "longitud": 15,
+            "tipo": "NUM",
+            "orden": 2225,
+            "defecto": ""
+          },
+          {
+            "nombre": "PARTIDA_TIPO",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 2230,
+            "defecto": ""
+          },
+          {
+            "nombre": "TIPO",
+            "longitud": 5,
+            "tipo": "NUM",
+            "orden": 2235,
+            "defecto": ""
+          },
+          {
+            "nombre": "PARTIDA_CUOTA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 2240,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO_CUOTA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 2245,
+            "defecto": ""
+          },
+          {
+            "nombre": "CUOTA",
+            "longitud": 15,
+            "tipo": "NUM",
+            "orden": 2250,
+            "defecto": ""
+          }
+        ],
+        "E01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 2100,
+            "defecto": "E01"
+          },
+          {
+            "nombre": "TIPO_ENT",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 2105,
+            "defecto": ""
+          },
+          {
+            "nombre": "NIF",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 2110,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO_RDO_322",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 2112,
+            "defecto": ""
+          },
+          {
+            "nombre": "RDO_322",
+            "longitud": 15,
+            "tipo": "NUM",
+            "orden": 2115,
+            "defecto": ""
+          },
+          {
+            "nombre": "PARTICIP",
+            "longitud": 6,
+            "tipo": "NUM",
+            "orden": 2120,
+            "defecto": ""
+          },
+          {
+            "nombre": "NUM_LIQ_322",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 2125,
+            "defecto": ""
+          }
+        ],
+        "F01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 500,
+            "defecto": "F01"
+          },
+          {
+            "nombre": "TIPO_FAC",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 510,
+            "defecto": ""
+          },
+          {
+            "nombre": "SERIE",
+            "longitud": 8,
+            "tipo": "TXT",
+            "orden": 520,
+            "defecto": ""
+          },
+          {
+            "nombre": "INICIO",
+            "longitud": 9,
+            "tipo": "NUM",
+            "orden": 530,
+            "defecto": ""
+          },
+          {
+            "nombre": "FIN",
+            "longitud": 9,
+            "tipo": "NUM",
+            "orden": 540,
+            "defecto": ""
+          }
+        ],
+        "P00D2": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 780,
+            "defecto": "P00D2"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 790,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 800,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 10,
+            "tipo": "NUM",
+            "orden": 810,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 820,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 830,
+            "defecto": ""
+          }
+        ],
+        "P00D3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 840,
+            "defecto": "P00D3"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 850,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 860,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 10,
+            "tipo": "NUM",
+            "orden": 870,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 880,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 890,
+            "defecto": ""
+          }
+        ],
+        "P00D6": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 1000,
+            "defecto": "P00D6"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1005,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 1010,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 9,
+            "tipo": "NUM",
+            "orden": 1015,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 1020,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 6,
+            "tipo": "NUM",
+            "orden": 1025,
+            "defecto": ""
+          }
+        ],
+        "P00EP": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 580,
+            "defecto": "P00EP"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 590,
+            "defecto": ""
+          },
+          {
+            "nombre": "EPIGRAFE",
+            "longitud": 7,
+            "tipo": "TXT",
+            "orden": 600,
+            "defecto": ""
+          }
+        ],
+        "P00FE": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 710,
+            "defecto": "P00FE"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 720,
+            "defecto": ""
+          },
+          {
+            "nombre": "FECHA",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 730,
+            "defecto": ""
+          }
+        ],
+        "P00IM": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 930,
+            "defecto": "P00IM"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 940,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 950,
+            "defecto": ""
+          },
+          {
+            "nombre": "VALOR",
+            "longitud": 15,
+            "tipo": "NUM",
+            "orden": 960,
+            "defecto": ""
+          }
+        ],
+        "P00MR": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 550,
+            "defecto": "P00MR"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 560,
+            "defecto": ""
+          },
+          {
+            "nombre": "MARCA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 570,
+            "defecto": ""
+          }
+        ],
+        "P00N0": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 740,
+            "defecto": "P00N0"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 750,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 760,
+            "defecto": ""
+          },
+          {
+            "nombre": "VALOR",
+            "longitud": 14,
+            "tipo": "NUM",
+            "orden": 770,
+            "defecto": ""
+          }
+        ],
+        "P00P2": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 610,
+            "defecto": "P00P2"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 620,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 630,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 640,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 650,
+            "defecto": ""
+          }
+        ],
+        "P00P3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 660,
+            "defecto": "P00P3"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 670,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 680,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 690,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 700,
+            "defecto": ""
+          }
+        ],
+        "P00TX": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 900,
+            "defecto": "P00TX"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 910,
+            "defecto": ""
+          },
+          {
+            "nombre": "DESC_PARTIDA",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 920,
+            "defecto": ""
+          }
+        ],
+        "R01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "R01"
+          },
+          {
+            "nombre": "MODELO",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "EJERCICIO",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "PERIODO",
+            "longitud": 25,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "IDIOMA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": ""
+          },
+          {
+            "nombre": "LOCALIDAD",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 60,
+            "defecto": ""
+          },
+          {
+            "nombre": "DIA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 70,
+            "defecto": ""
+          },
+          {
+            "nombre": "MES",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 80,
+            "defecto": ""
+          },
+          {
+            "nombre": "ANYO",
+            "longitud": 4,
+            "tipo": "TXT",
+            "orden": 90,
+            "defecto": ""
+          },
+          {
+            "nombre": "FRAC_DESDE",
+            "longitud": 8,
+            "tipo": "TXT",
+            "orden": 100,
+            "defecto": ""
+          },
+          {
+            "nombre": "FRAC_HASTA",
+            "longitud": 8,
+            "tipo": "TXT",
+            "orden": 105,
+            "defecto": ""
+          }
+        ],
+        "R04": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 230,
+            "defecto": "R04"
+          },
+          {
+            "nombre": "REFERENCIA",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 240,
+            "defecto": ""
+          },
+          {
+            "nombre": "PIE_PAG",
+            "longitud": 100,
+            "tipo": "TXT",
+            "orden": 250,
+            "defecto": ""
+          },
+          {
+            "nombre": "EMPRESA",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 260,
+            "defecto": ""
+          }
+        ],
+        "R05": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 270,
+            "defecto": "R05"
+          },
+          {
+            "nombre": "NIF",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 280,
+            "defecto": ""
+          },
+          {
+            "nombre": "NOMBRE",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 290,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGLAS",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 300,
+            "defecto": ""
+          },
+          {
+            "nombre": "CALLE",
+            "longitud": 33,
+            "tipo": "TXT",
+            "orden": 310,
+            "defecto": ""
+          },
+          {
+            "nombre": "PORTAL",
+            "longitud": 6,
+            "tipo": "TXT",
+            "orden": 320,
+            "defecto": ""
+          },
+          {
+            "nombre": "LETRA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 330,
+            "defecto": ""
+          },
+          {
+            "nombre": "ESCALERA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 340,
+            "defecto": ""
+          },
+          {
+            "nombre": "PISO",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 350,
+            "defecto": ""
+          },
+          {
+            "nombre": "MANO",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 360,
+            "defecto": ""
+          },
+          {
+            "nombre": "TELEFONO",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 370,
+            "defecto": ""
+          },
+          {
+            "nombre": "FAX",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 380,
+            "defecto": ""
+          },
+          {
+            "nombre": "PRO_COD",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 390,
+            "defecto": "00"
+          },
+          {
+            "nombre": "PRO_DES",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 400,
+            "defecto": ""
+          },
+          {
+            "nombre": "MUN_COD",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 410,
+            "defecto": "000"
+          },
+          {
+            "nombre": "MUNICIPIO",
+            "longitud": 12,
+            "tipo": "TXT",
+            "orden": 420,
+            "defecto": ""
+          },
+          {
+            "nombre": "CP",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 430,
+            "defecto": "00000"
+          },
+          {
+            "nombre": "PAIS_COD",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 440,
+            "defecto": "00000"
+          },
+          {
+            "nombre": "PAIS_DES",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 450,
+            "defecto": ""
+          },
+          {
+            "nombre": "EMAIL",
+            "longitud": 70,
+            "tipo": "TXT",
+            "orden": 455,
+            "defecto": ""
+          }
+        ],
+        "R06": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 460,
+            "defecto": "R06"
+          },
+          {
+            "nombre": "TIPO_ACT",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 470,
+            "defecto": ""
+          },
+          {
+            "nombre": "ACT_EPI",
+            "longitud": 7,
+            "tipo": "TXT",
+            "orden": 480,
+            "defecto": ""
+          },
+          {
+            "nombre": "ACT_DES",
+            "longitud": 25,
+            "tipo": "TXT",
+            "orden": 490,
+            "defecto": ""
+          }
+        ],
+        "RA3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 1050,
+            "defecto": "RA3"
+          },
+          {
+            "nombre": "IBAN_NOM_ENTIDAD",
+            "longitud": 25,
+            "tipo": "TXT",
+            "orden": 1055,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_PAIS",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 1060,
+            "defecto": "ES"
+          },
+          {
+            "nombre": "CODIBAN_1",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 1065,
+            "defecto": ""
+          },
+          {
+            "nombre": "CODIBAN_2",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1070,
+            "defecto": ""
+          },
+          {
+            "nombre": "CODIBAN_3",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1075,
+            "defecto": ""
+          },
+          {
+            "nombre": "CODIBAN_4",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1080,
+            "defecto": ""
+          },
+          {
+            "nombre": "CODIBAN_5",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1085,
+            "defecto": ""
+          },
+          {
+            "nombre": "CODIBAN_6",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 1090,
+            "defecto": ""
+          }
+        ],
+        "T01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 2000,
+            "defecto": "T01"
+          },
+          {
+            "nombre": "CNAE",
+            "longitud": 7,
+            "tipo": "TXT",
+            "orden": 2001,
+            "defecto": ""
+          },
+          {
+            "nombre": "TOT_OPER",
+            "longitud": 15,
+            "tipo": "IMP",
+            "orden": 2002,
+            "defecto": ""
+          },
+          {
+            "nombre": "DER_DED",
+            "longitud": 15,
+            "tipo": "IMP",
+            "orden": 2003,
+            "defecto": ""
+          },
+          {
+            "nombre": "TIPO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 2004,
+            "defecto": ""
+          },
+          {
+            "nombre": "PORC",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 2005,
+            "defecto": ""
+          },
+          {
+            "nombre": "OBS",
+            "longitud": 30,
+            "tipo": "TXT",
+            "orden": 2006,
+            "defecto": ""
+          }
+        ]
+      }
+    },
+    "110": {
+      "fuente": "YT19110D 1.1.3 MI_FORMATO_ENTRADA",
+      "jar_sha256": "8b3dda7e0c9c4efb1e626612e9b69926116d7470ac7de626a9d46927c28cee66",
+      "registros": {
+        "P00D2": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00D2"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 10,
+            "tipo": "NUM",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 60,
+            "defecto": ""
+          }
+        ],
+        "P00D3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00D3"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 10,
+            "tipo": "NUM",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 60,
+            "defecto": ""
+          }
+        ],
+        "P00EP": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00EP"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "EPIGRAFE",
+            "longitud": 7,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          }
+        ],
+        "P00FE": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00FE"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "FECHA",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          }
+        ],
+        "P00IM": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00IM"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "VALOR",
+            "longitud": 15,
+            "tipo": "NUM",
+            "orden": 40,
+            "defecto": ""
+          }
+        ],
+        "P00MR": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00MR"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "MARCA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          }
+        ],
+        "P00N0": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00N0"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGNO",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "VALOR",
+            "longitud": 14,
+            "tipo": "NUM",
+            "orden": 40,
+            "defecto": ""
+          }
+        ],
+        "P00P2": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00P2"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 50,
+            "defecto": ""
+          }
+        ],
+        "P00P3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00P3"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "PENTERA",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "SEPARADOR",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": "."
+          },
+          {
+            "nombre": "PDECIMAL",
+            "longitud": 3,
+            "tipo": "NUM",
+            "orden": 50,
+            "defecto": ""
+          }
+        ],
+        "P00TX": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "P00TX"
+          },
+          {
+            "nombre": "PARTIDA",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "DESC_PARTIDA",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          }
+        ],
+        "R01": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "R01"
+          },
+          {
+            "nombre": "MODELO",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "EJERCICIO",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 30,
+            "defecto": "2017"
+          },
+          {
+            "nombre": "PERIODO",
+            "longitud": 25,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "IDIOMA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": ""
+          },
+          {
+            "nombre": "LOCALIDAD",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 60,
+            "defecto": ""
+          },
+          {
+            "nombre": "DIA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 70,
+            "defecto": ""
+          },
+          {
+            "nombre": "MES",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 80,
+            "defecto": ""
+          },
+          {
+            "nombre": "ANYO",
+            "longitud": 4,
+            "tipo": "TXT",
+            "orden": 90,
+            "defecto": ""
+          }
+        ],
+        "R02": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "R02"
+          },
+          {
+            "nombre": "COMPLEM",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "APLAZAM",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "DEUDA",
+            "longitud": 1,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "FILLER",
+            "longitud": 14,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": ""
+          }
+        ],
+        "R04": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "R04"
+          },
+          {
+            "nombre": "REFERENCIA",
+            "longitud": 10,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "PIE_PAG",
+            "longitud": 100,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "EMPRESA",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": ""
+          }
+        ],
+        "R05": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "R05"
+          },
+          {
+            "nombre": "NIF",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "NOMBRE",
+            "longitud": 40,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": ""
+          },
+          {
+            "nombre": "SIGLAS",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "CALLE",
+            "longitud": 33,
+            "tipo": "TXT",
+            "orden": 50,
+            "defecto": ""
+          },
+          {
+            "nombre": "PORTAL",
+            "longitud": 6,
+            "tipo": "TXT",
+            "orden": 60,
+            "defecto": ""
+          },
+          {
+            "nombre": "LETRA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 70,
+            "defecto": ""
+          },
+          {
+            "nombre": "ESCALERA",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 80,
+            "defecto": ""
+          },
+          {
+            "nombre": "PISO",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 90,
+            "defecto": ""
+          },
+          {
+            "nombre": "MANO",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 100,
+            "defecto": ""
+          },
+          {
+            "nombre": "TELEFONO",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 110,
+            "defecto": ""
+          },
+          {
+            "nombre": "FAX",
+            "longitud": 9,
+            "tipo": "TXT",
+            "orden": 120,
+            "defecto": ""
+          },
+          {
+            "nombre": "PRO_COD",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 130,
+            "defecto": ""
+          },
+          {
+            "nombre": "PRO_DES",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 140,
+            "defecto": ""
+          },
+          {
+            "nombre": "MUN_COD",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 150,
+            "defecto": ""
+          },
+          {
+            "nombre": "MUNICIPIO",
+            "longitud": 12,
+            "tipo": "TXT",
+            "orden": 160,
+            "defecto": ""
+          },
+          {
+            "nombre": "CP",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 170,
+            "defecto": ""
+          },
+          {
+            "nombre": "PAIS_COD",
+            "longitud": 5,
+            "tipo": "TXT",
+            "orden": 180,
+            "defecto": ""
+          },
+          {
+            "nombre": "PAIS_DES",
+            "longitud": 15,
+            "tipo": "TXT",
+            "orden": 190,
+            "defecto": ""
+          }
+        ],
+        "RA3": [
+          {
+            "nombre": "TIPO_REG",
+            "longitud": 3,
+            "tipo": "TXT",
+            "orden": 10,
+            "defecto": "RA3"
+          },
+          {
+            "nombre": "IBAN_NOM_ENTIDAD",
+            "longitud": 25,
+            "tipo": "TXT",
+            "orden": 20,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_PAIS",
+            "longitud": 2,
+            "tipo": "TXT",
+            "orden": 30,
+            "defecto": "ES"
+          },
+          {
+            "nombre": "IBAN_DC",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 40,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_CCC_ENTIDAD",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 50,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_CCC_SUCURSAL",
+            "longitud": 4,
+            "tipo": "NUM",
+            "orden": 60,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_CCC_DC",
+            "longitud": 2,
+            "tipo": "NUM",
+            "orden": 70,
+            "defecto": ""
+          },
+          {
+            "nombre": "IBAN_CCC_CUENTA",
+            "longitud": 10,
+            "tipo": "NUM",
+            "orden": 80,
+            "defecto": ""
+          }
+        ]
+      }
+    }
+  }
+}

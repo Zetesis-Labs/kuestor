@@ -1,0 +1,729 @@
+{
+  "ejercicio": "2026",
+  "consulta": "originales/lroe/servicio/2026-11-25T100439",
+  "anotaciones": [
+    {
+      "subcapitulo": "3.1",
+      "clave": "3.1|PUESTO-26",
+      "referencia": "PUESTO-26",
+      "estado": "Correcto",
+      "huella": "2a2e0e4cef3b5be543b3460a9c229cf97a603acc834443fd922af2900e809681",
+      "campos": {
+        "DatosBien/Otro/DescripcionAdicional": "Puesto de coworking en alquiler",
+        "Epigrafe": "276300",
+        "FechaOperacion": "2026-01-01",
+        "MarcaBienInversionEfectosIVA": "N",
+        "ReferenciaBien": "PUESTO-26",
+        "TipoBien": "G",
+        "Titulo": "A"
+      },
+      "facturas": [
+        {
+          "clave": "2.1|B00000012||C-2601|2026-01-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2601",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2602|2026-02-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2602",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2603|2026-03-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2603",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2604|2026-04-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2604",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2605|2026-05-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2605",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2606|2026-06-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2606",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2607|2026-07-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2607",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2608|2026-08-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2608",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2609|2026-09-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2609",
+          "ejercicio": "2026"
+        },
+        {
+          "clave": "2.1|B00000012||C-2610|2026-10-01",
+          "titulo": "ESPACIO COMPARTIDO SL · C-2610",
+          "ejercicio": "2026"
+        }
+      ]
+    },
+    {
+      "subcapitulo": "3.1",
+      "clave": "3.1|PORTATIL26",
+      "referencia": "PORTATIL26",
+      "estado": "Correcto",
+      "huella": "815d41aa246f44a8ccfdbf4801cc933cacbd91b6e2527b0b34f87ef535d2643e",
+      "campos": {
+        "DatosBien/Otro/DescripcionAdicional": "Ordenador portátil",
+        "Epigrafe": "276300",
+        "FechaInicioUtilizacion": "2026-04-09",
+        "FechaOperacion": "2026-04-09",
+        "MarcaBienInversionEfectosIVA": "N",
+        "PorcentajeAfectacion": "100.00",
+        "ReferenciaBien": "PORTATIL26",
+        "SistemaAmortizacion": "1",
+        "TipoBien": "I",
+        "Titulo": "P",
+        "ValorAmortizableInicial": "1420.00"
+      },
+      "facturas": [
+        {
+          "clave": "2.1|B00000014||INF-2026-0311|2026-04-09",
+          "titulo": "INFORMÁTICA DE MUESTRA SL · INF-2026-0311",
+          "ejercicio": "2026"
+        }
+      ]
+    },
+    {
+      "subcapitulo": "3.1",
+      "clave": "3.1|MONITOR-26",
+      "referencia": "MONITOR-26",
+      "estado": "Correcto",
+      "huella": "4e2d6ce7c4c8ae5938280e68ad787cf79b3094b9cd387927753e921d0b4256d9",
+      "campos": {
+        "DatosBien/Otro/DescripcionAdicional": "Segundo monitor",
+        "Epigrafe": "276300",
+        "FechaInicioUtilizacion": "2026-10-20",
+        "FechaOperacion": "2026-10-20",
+        "MarcaBienInversionEfectosIVA": "N",
+        "PorcentajeAfectacion": "100.00",
+        "ReferenciaBien": "MONITOR-26",
+        "SistemaAmortizacion": "1",
+        "TipoBien": "I",
+        "Titulo": "P",
+        "ValorAmortizableInicial": "329.00"
+      },
+      "facturas": []
+    }
+  ],
+  "campos": {
+    "3.1": [
+      {
+        "nombre": "ReferenciaBien",
+        "etiqueta": "Referencia del bien",
+        "tipo": "texto",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": false
+      },
+      {
+        "nombre": "MarcaBienInversionEfectosIVA",
+        "etiqueta": "Bien de inversión a efectos del IVA",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "N": "No",
+          "S": "Sí"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "FechaOperacion",
+        "etiqueta": "Fecha de operación",
+        "tipo": "fecha",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "FechaInicioUtilizacion",
+        "etiqueta": "Fecha de inicio de utilización",
+        "tipo": "fecha",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Titulo",
+        "etiqueta": "Título de posesión",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "A": "Alquiler",
+          "F": "Arrendamiento financiero",
+          "O": "Otros",
+          "P": "Propiedad"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "TipoBien",
+        "etiqueta": "Tipo de bien",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "A": "Local",
+          "B": "Otros inmuebles",
+          "C": "Medios de transporte",
+          "D": "Teléfono fijo",
+          "E": "Teléfono móvil",
+          "G": "Mobiliario",
+          "H": "Maquinaria",
+          "I": "Equipo informático",
+          "J": "Instalaciones",
+          "K": "Inmovilizaciones intangibles",
+          "L": "Otros inmovilizados materiales",
+          "M": "Inmovilizaciones materiales en curso",
+          "N": "Solar",
+          "O": "Moldes, modelos, troqueles, matrices, útiles y herramientas"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "SubTipoBien",
+        "etiqueta": "Subtipo de bien",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "A1": "Local de uso comercial o servicios",
+          "A2": "Local de uso industrial",
+          "B1": "Inmueble de uso comercial o servicios",
+          "B2": "Inmueble de uso industrial",
+          "H1": "Maquinaria de uso industrial",
+          "H2": "Maquinaria de otros usos"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/CodigoPais",
+        "etiqueta": "Inmueble: país",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Siglas",
+        "etiqueta": "Inmueble: tipo de vía",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Via",
+        "etiqueta": "Inmueble: vía",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Numero",
+        "etiqueta": "Inmueble: número",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Letra",
+        "etiqueta": "Inmueble: letra",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Piso",
+        "etiqueta": "Inmueble: piso",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Mano",
+        "etiqueta": "Inmueble: mano",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/Municipio",
+        "etiqueta": "Inmueble: municipio",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/CodigoPostal",
+        "etiqueta": "Inmueble: código postal",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/Direccion/CodigoProvincia",
+        "etiqueta": "Inmueble: código de provincia",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/MarcaReferenciaCatastralInexistente",
+        "etiqueta": "Inmueble: sin referencia catastral",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "N": "No",
+          "S": "Sí"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/ReferenciaCatastral",
+        "etiqueta": "Inmueble: referencia catastral",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/ImporteValorSuelo",
+        "etiqueta": "Inmueble: valor del suelo",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Inmueble/ImporteValorConstruccion",
+        "etiqueta": "Inmueble: valor de la construcción",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Vehiculo/TipoVehiculo",
+        "etiqueta": "Vehículo: tipo",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "C": "Camión",
+          "O": "Otros",
+          "T": "Turismo"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Vehiculo/Matricula",
+        "etiqueta": "Vehículo: matrícula",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Telefono/NumeroTelefono",
+        "etiqueta": "Teléfono: número",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "DatosBien/Otro/DescripcionAdicional",
+        "etiqueta": "Otro bien: descripción",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "TerritorioAltaActividad",
+        "etiqueta": "Territorio de alta de la actividad",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "1": "Araba",
+          "2": "Bizkaia",
+          "3": "Gipuzkoa",
+          "4": "Navarra",
+          "5": "Estado"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "Epigrafe",
+        "etiqueta": "Epígrafe de la actividad",
+        "tipo": "texto",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacion",
+        "etiqueta": "Porcentaje de afectación",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacionIVAeIRPF/PorcentajeAfectacionIVA",
+        "etiqueta": "Porcentaje de afectación en IVA",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacionIVAeIRPF/PorcentajeAfectacionIRPF",
+        "etiqueta": "Porcentaje de afectación en IRPF",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "ValorAmortizableInicial",
+        "etiqueta": "Valor amortizable inicial",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "SistemaAmortizacion",
+        "etiqueta": "Sistema de amortización",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "1": "Tablas: coeficiente máximo",
+          "2": "Libertad de amortización",
+          "3": "Amortización conjunta",
+          "4": "Amortización decreciente",
+          "5": "Bienes usados",
+          "6": "Por turnos",
+          "7": "Otros"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "AmortizacionAcumulada31DiciEjercicioAnt",
+        "etiqueta": "Amortización acumulada a 31 de diciembre del ejercicio anterior",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      }
+    ],
+    "3.2": [
+      {
+        "nombre": "ReferenciaBien",
+        "etiqueta": "Referencia de la mejora",
+        "tipo": "texto",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": false
+      },
+      {
+        "nombre": "ReferenciaBienOriginal",
+        "etiqueta": "Referencia del bien original",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "MONITOR-26": "MONITOR-26 · alta 2026",
+          "PORTATIL26": "PORTATIL26 · alta 2026",
+          "PUESTO-26": "PUESTO-26 · alta 2026"
+        },
+        "editable": false
+      },
+      {
+        "nombre": "FechaOperacion",
+        "etiqueta": "Fecha de operación",
+        "tipo": "fecha",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "FechaInicioUtilizacion",
+        "etiqueta": "Fecha de inicio de utilización",
+        "tipo": "fecha",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Titulo",
+        "etiqueta": "Título de posesión",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "A": "Alquiler",
+          "F": "Arrendamiento financiero",
+          "O": "Otros",
+          "P": "Propiedad"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacion",
+        "etiqueta": "Porcentaje de afectación",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacionIVAeIRPF/PorcentajeAfectacionIVA",
+        "etiqueta": "Porcentaje de afectación en IVA",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "PorcentajeAfectacionIVAeIRPF/PorcentajeAfectacionIRPF",
+        "etiqueta": "Porcentaje de afectación en IRPF",
+        "tipo": "porcentaje",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "ValorAmortizableInicial",
+        "etiqueta": "Valor amortizable inicial",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "SistemaAmortizacion",
+        "etiqueta": "Sistema de amortización",
+        "tipo": "opcion",
+        "obligatorio": false,
+        "opciones": {
+          "1": "Tablas: coeficiente máximo",
+          "2": "Libertad de amortización",
+          "3": "Amortización conjunta",
+          "4": "Amortización decreciente",
+          "5": "Bienes usados",
+          "6": "Por turnos",
+          "7": "Otros"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "AmortizacionAcumulada31DiciEjercicioAnt",
+        "etiqueta": "Amortización acumulada a 31 de diciembre del ejercicio anterior",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      }
+    ],
+    "3.3": [
+      {
+        "nombre": "ReferenciaBien",
+        "etiqueta": "Referencia del bien",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "MONITOR-26": "MONITOR-26 · alta 2026",
+          "PORTATIL26": "PORTATIL26 · alta 2026",
+          "PUESTO-26": "PUESTO-26 · alta 2026"
+        },
+        "editable": false
+      },
+      {
+        "nombre": "FechaOperacion",
+        "etiqueta": "Fecha de la baja",
+        "tipo": "fecha",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Motivo",
+        "etiqueta": "Motivo de la baja",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "O": "Otros",
+          "T": "Transmisión"
+        },
+        "editable": null
+      },
+      {
+        "nombre": "DescripcionMotivoBaja",
+        "etiqueta": "Descripción de otro motivo",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IdentiFacturaJustificante",
+        "etiqueta": "Identificador de factura o justificante",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IDFacturaJustificante/IDJustificante",
+        "etiqueta": "Identificador del justificante",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IDFacturaJustificante/IDFactura/SerieFactura",
+        "etiqueta": "Factura justificante: serie",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IDFacturaJustificante/IDFactura/NumFactura",
+        "etiqueta": "Factura justificante: número",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IDFacturaJustificante/IDFactura/FechaExpedicionFactura",
+        "etiqueta": "Factura justificante: fecha de expedición",
+        "tipo": "fecha",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Renta/Ganancia/GananciaTransmision",
+        "etiqueta": "Ganancia de la transmisión",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Renta/Ganancia/GananciaExentaReinversion",
+        "etiqueta": "Ganancia exenta por reinversión",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "Renta/Perdida",
+        "etiqueta": "Pérdida de la transmisión",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IVA/ProrrataAnoInicio",
+        "etiqueta": "Prorrata del año de inicio (%)",
+        "tipo": "texto",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "IVA/RegularizacionTransmisionOtros",
+        "etiqueta": "Regularización de IVA por transmisión u otros",
+        "tipo": "importe",
+        "obligatorio": false,
+        "opciones": {},
+        "editable": null
+      }
+    ],
+    "3.4": [
+      {
+        "nombre": "ReferenciaBien",
+        "etiqueta": "Referencia del bien",
+        "tipo": "opcion",
+        "obligatorio": true,
+        "opciones": {
+          "MONITOR-26": "MONITOR-26 · alta 2026",
+          "PORTATIL26": "PORTATIL26 · alta 2026",
+          "PUESTO-26": "PUESTO-26 · alta 2026"
+        },
+        "editable": false
+      },
+      {
+        "nombre": "ProrrataAnoInicio",
+        "etiqueta": "Prorrata del año de inicio (%)",
+        "tipo": "texto",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "ProrrataAnualDefinitiva",
+        "etiqueta": "Prorrata anual definitiva (%)",
+        "tipo": "texto",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      },
+      {
+        "nombre": "RegularizacionAnualDeduccion",
+        "etiqueta": "Regularización anual de la deducción",
+        "tipo": "importe",
+        "obligatorio": true,
+        "opciones": {},
+        "editable": null
+      }
+    ]
+  },
+  "operaciones": {
+    "3.1": [
+      "A00",
+      "M00",
+      "AN0"
+    ],
+    "3.2": [
+      "A00",
+      "M00",
+      "AN0"
+    ],
+    "3.3": [
+      "A00",
+      "M00",
+      "AN0"
+    ],
+    "3.4": [
+      "A00",
+      "M00",
+      "AN0"
+    ]
+  }
+}

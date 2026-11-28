@@ -1,0 +1,19 @@
+{
+  "modelo": "303",
+  "ejercicio": "2025",
+  "periodo": "1T",
+  "estado": "sin_solicitud",
+  "resuelto": false,
+  "id_solicitud": "",
+  "solicitado_en": "",
+  "disponible_desde": "",
+  "recogido_en": "",
+  "corte_lroe": "",
+  "fuente": "",
+  "comparaciones": [],
+  "calculo_incompleto": false,
+  "error_codigo": "",
+  "mensaje": "",
+  "carpeta_local": "",
+  "original": ""
+}

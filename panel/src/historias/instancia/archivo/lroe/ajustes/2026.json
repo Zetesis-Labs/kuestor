@@ -1,0 +1,1373 @@
+{
+  "ejercicio": "2026",
+  "consulta": "originales/lroe/servicio/2026-11-25T100439",
+  "fichero": "asistencia/lroe-gastos-2026.json",
+  "facturas": [
+    {
+      "clave": "2.1|B00000012||C-2601|2026-01-01",
+      "huella": "14bf137908abc7c806709e8c799d934b511a4a38c04cdb97033dbc1f299bffbf",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2601",
+        "expedicion": "2026-01-01",
+        "operacion": "2026-01-01",
+        "recepcion": "2026-01-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26010417|2026-01-05",
+      "huella": "ab9d5facdea395e234c7b4537d6b7250a16efc37ee85b536f42b8cd46284238b",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26010417",
+        "expedicion": "2026-01-05",
+        "operacion": "2026-01-05",
+        "recepcion": "2026-01-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-01|2026-01-12",
+      "huella": "3d18b478279ea0dfb1a150e26fe3ed335e31d9281dcf3a1545f109161c949e7e",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-01",
+        "expedicion": "2026-01-12",
+        "operacion": "2026-01-12",
+        "recepcion": "2026-01-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": {
+        "clave": "2.1|B00000016||PM-2026-01|2026-01-12",
+        "fecha_recepcion": "",
+        "fecha_operacion": null,
+        "lineas": [
+          {
+            "linea": 1,
+            "campos": {
+              "Concepto": "623"
+            }
+          }
+        ],
+        "nota": "Reclasificada como servicio profesional."
+      },
+      "estado": "aplicado",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2602|2026-02-01",
+      "huella": "5f4b91964c10c9fa6a385152a72f4d9a676f18d3493600625e03ec0962d338dd",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2602",
+        "expedicion": "2026-02-01",
+        "operacion": "2026-02-01",
+        "recepcion": "2026-02-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26020417|2026-02-05",
+      "huella": "b1b0147d063ef8e1d6f7080c941a99b857f61ed01edfc7010d41f6137d5b01c7",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26020417",
+        "expedicion": "2026-02-05",
+        "operacion": "2026-02-05",
+        "recepcion": "2026-02-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-02|2026-02-12",
+      "huella": "d564752ec1450ed167c95d5d55bb1cbc8b35608fbae4def710ac44052fb220da",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-02",
+        "expedicion": "2026-02-12",
+        "operacion": "2026-02-12",
+        "recepcion": "2026-02-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": {
+        "clave": "2.1|B00000016||PM-2026-02|2026-02-12",
+        "fecha_recepcion": "",
+        "fecha_operacion": null,
+        "lineas": [
+          {
+            "linea": 1,
+            "campos": {
+              "Concepto": "623"
+            }
+          }
+        ],
+        "nota": "Reclasificada como servicio profesional."
+      },
+      "estado": "aplicado",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000015||P-26-0092|2026-02-18",
+      "huella": "43a5e1ef0038150c62ae2edb76df01d5e7de6d79990d1f416866fa6133b2ed29",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PAPELERÍA EJEMPLO SL",
+        "id": "B00000015",
+        "serie": "",
+        "numero": "P-26-0092",
+        "expedicion": "2026-02-18",
+        "operacion": "2026-02-18",
+        "recepcion": "2026-02-18",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PAPELERÍA EJEMPLO SL",
+        "total": "75.50"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "62.40",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "602",
+          "CuotaIVADeducible": "13.10",
+          "CuotaIVASoportada": "13.10",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "62.40",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2603|2026-03-01",
+      "huella": "7b1c86259a97e41322450567cfcbb2633dd5accfb5a7a6255fc08de8be572dfc",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2603",
+        "expedicion": "2026-03-01",
+        "operacion": "2026-03-01",
+        "recepcion": "2026-03-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26030417|2026-03-05",
+      "huella": "faa07facf079adc7fd75105dc8b03d0f443b1c951c3762168f4c10b9f172f78e",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26030417",
+        "expedicion": "2026-03-05",
+        "operacion": "2026-03-05",
+        "recepcion": "2026-03-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-03|2026-03-12",
+      "huella": "431ce4e1983b9eadafb0b58833042994b3e3144281154eed71abb28069d13276",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-03",
+        "expedicion": "2026-03-12",
+        "operacion": "2026-03-12",
+        "recepcion": "2026-03-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": {
+        "clave": "2.1|B00000016||PM-2026-03|2026-03-12",
+        "fecha_recepcion": "",
+        "fecha_operacion": null,
+        "lineas": [
+          {
+            "linea": 1,
+            "campos": {
+              "Concepto": "623"
+            }
+          }
+        ],
+        "nota": "Reclasificada como servicio profesional."
+      },
+      "estado": "aplicado",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000011||G/26/03|2026-03-30",
+      "huella": "9e1cca205ea40ed7ed6fd121fc37b258953b3ff3dc1451800780f2e751e58f81",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "GESTORÍA MODELO SL",
+        "id": "B00000011",
+        "serie": "",
+        "numero": "G/26/03",
+        "expedicion": "2026-03-30",
+        "operacion": "2026-03-30",
+        "recepcion": "2026-03-30",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por GESTORÍA MODELO SL",
+        "total": "217.80"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "180.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "37.80",
+          "CuotaIVASoportada": "37.80",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "180.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2604|2026-04-01",
+      "huella": "cf61802eda9ba7fe2475e98c8eeb585f6761ff93f390c25acdbc03b932a14e11",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2604",
+        "expedicion": "2026-04-01",
+        "operacion": "2026-04-01",
+        "recepcion": "2026-04-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26040417|2026-04-05",
+      "huella": "53649bf809adb93a63813f82583918429dce3b7510e48b2e9437a0397dfe8773",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26040417",
+        "expedicion": "2026-04-05",
+        "operacion": "2026-04-05",
+        "recepcion": "2026-04-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000014||INF-2026-0311|2026-04-09",
+      "huella": "d868b717abb5b78911c566c3eeea481ec444dad02c41d106e72cb4445a4b115f",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "INFORMÁTICA DE MUESTRA SL",
+        "id": "B00000014",
+        "serie": "",
+        "numero": "INF-2026-0311",
+        "expedicion": "2026-04-09",
+        "operacion": "2026-04-09",
+        "recepcion": "2026-04-09",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por INFORMÁTICA DE MUESTRA SL",
+        "total": "1718.20"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "1420.00",
+          "BienAfectoIRPFYOIVA": "R",
+          "CuotaIVADeducible": "298.20",
+          "CuotaIVASoportada": "298.20",
+          "Epigrafe": "276300",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PORTATIL26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-04|2026-04-12",
+      "huella": "eb82e64709eef06da181955367101992160f8627808430a27d58bb1c8886ef12",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-04",
+        "expedicion": "2026-04-12",
+        "operacion": "2026-04-12",
+        "recepcion": "2026-04-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": {
+        "clave": "2.1|B00000016||PM-2026-04|2026-04-12",
+        "fecha_recepcion": "",
+        "fecha_operacion": null,
+        "lineas": [
+          {
+            "linea": 1,
+            "campos": {
+              "Concepto": "623"
+            }
+          }
+        ],
+        "nota": "Reclasificada como servicio profesional."
+      },
+      "estado": "aplicado",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2605|2026-05-01",
+      "huella": "bc8a529548f180647e576dc37a3d47619e6889d08dbe0ccb56c0cb60cf36926f",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2605",
+        "expedicion": "2026-05-01",
+        "operacion": "2026-05-01",
+        "recepcion": "2026-05-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26050417|2026-05-05",
+      "huella": "5f3f10f1b51dda450601d355359872e8edacd72382f4432d82571cc775ea5d5d",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26050417",
+        "expedicion": "2026-05-05",
+        "operacion": "2026-05-05",
+        "recepcion": "2026-05-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-05|2026-05-12",
+      "huella": "2d2984af010a411d6cb8c12cb4af8fbb2ddcb513533047e7c4e45dd44e9f46c0",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-05",
+        "expedicion": "2026-05-12",
+        "operacion": "2026-05-12",
+        "recepcion": "2026-05-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "629",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": {
+        "clave": "2.1|B00000016||PM-2026-05|2026-05-12",
+        "fecha_recepcion": "",
+        "fecha_operacion": null,
+        "lineas": [
+          {
+            "linea": 1,
+            "campos": {
+              "Concepto": "623"
+            }
+          }
+        ],
+        "nota": "Pendiente de confirmar con el proveedor."
+      },
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "campo": "Línea 1 · Concepto",
+          "antes": "629",
+          "despues": "623"
+        }
+      ],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2606|2026-06-01",
+      "huella": "eda3953a6bb3ce1335dc6ea8380c137b5510dc01988a2179e6304811d079b617",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2606",
+        "expedicion": "2026-06-01",
+        "operacion": "2026-06-01",
+        "recepcion": "2026-06-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26060417|2026-06-05",
+      "huella": "0390f5aff754d481b38c6b60998df134451b93b48b06832db03a8daf693a2e6c",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26060417",
+        "expedicion": "2026-06-05",
+        "operacion": "2026-06-05",
+        "recepcion": "2026-06-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-06|2026-06-12",
+      "huella": "bdc903f5cd05b3e4af092bd79ae2dd7cb7e163aa07a51a71864ec584b9420d50",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-06",
+        "expedicion": "2026-06-12",
+        "operacion": "2026-06-12",
+        "recepcion": "2026-06-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "629",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000011||G/26/06|2026-06-30",
+      "huella": "d2bcfa32ea9c0d0f30f1a8b859805635a0becfb0336b38c05b1baeef091cc4d4",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "GESTORÍA MODELO SL",
+        "id": "B00000011",
+        "serie": "",
+        "numero": "G/26/06",
+        "expedicion": "2026-06-30",
+        "operacion": "2026-06-30",
+        "recepcion": "2026-06-30",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por GESTORÍA MODELO SL",
+        "total": "217.80"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "180.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "37.80",
+          "CuotaIVASoportada": "37.80",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "180.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2607|2026-07-01",
+      "huella": "e9c28a37345e449c9ad34cf216fc5a1309086cd87ccbfe67f343b83f4928a38e",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2607",
+        "expedicion": "2026-07-01",
+        "operacion": "2026-07-01",
+        "recepcion": "2026-07-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26070417|2026-07-05",
+      "huella": "bf501f76e9bbd024cc9d435848071780866a0aac22a5b01c07abb9fe430e233d",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26070417",
+        "expedicion": "2026-07-05",
+        "operacion": "2026-07-05",
+        "recepcion": "2026-07-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-07|2026-07-12",
+      "huella": "219dd412dd71ce9d63e744538fe9ab21ebff9a2e45e96bd46838a983c7a388b8",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-07",
+        "expedicion": "2026-07-12",
+        "operacion": "2026-07-12",
+        "recepcion": "2026-07-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "629",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2608|2026-08-01",
+      "huella": "194a2a1be60a7ff42afd1188fbf0500514a1d834b4cd4418115d92421a0562b3",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2608",
+        "expedicion": "2026-08-01",
+        "operacion": "2026-08-01",
+        "recepcion": "2026-08-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26080417|2026-08-05",
+      "huella": "ddd823344bbee8405b52fd4d861237832364d8dc4c58d8ebaf744511a990763b",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26080417",
+        "expedicion": "2026-08-05",
+        "operacion": "2026-08-05",
+        "recepcion": "2026-08-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-08|2026-08-12",
+      "huella": "e64446a42fe482b9d9ca310a051da9c929e8072c484c748337ecd2e5be2fd568",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-08",
+        "expedicion": "2026-08-12",
+        "operacion": "2026-08-12",
+        "recepcion": "2026-08-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "629",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2609|2026-09-01",
+      "huella": "c06b215b4ad8077323a9438b4fa3f1c460a227eb9260c5edd763bf3b8c8579fe",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2609",
+        "expedicion": "2026-09-01",
+        "operacion": "2026-09-01",
+        "recepcion": "2026-09-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26090417|2026-09-05",
+      "huella": "164f7fede88a4db8cbe09281339e16fa12cafc065b791f28cb630f4a1151756d",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26090417",
+        "expedicion": "2026-09-05",
+        "operacion": "2026-09-05",
+        "recepcion": "2026-09-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000011||G/26/09|2026-09-30",
+      "huella": "9821088e22d3322eb6f57e42a6a86a2f509a205056b3560717ae6536747f9360",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "GESTORÍA MODELO SL",
+        "id": "B00000011",
+        "serie": "",
+        "numero": "G/26/09",
+        "expedicion": "2026-09-30",
+        "operacion": "2026-09-30",
+        "recepcion": "2026-09-30",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por GESTORÍA MODELO SL",
+        "total": "217.80"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "180.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "623",
+          "CuotaIVADeducible": "37.80",
+          "CuotaIVASoportada": "37.80",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "180.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000012||C-2610|2026-10-01",
+      "huella": "83baa7d5598e7ff036e7f4f3361e9f2d9550d863b12ab246e6a6b90ce301c7f4",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "ESPACIO COMPARTIDO SL",
+        "id": "B00000012",
+        "serie": "",
+        "numero": "C-2610",
+        "expedicion": "2026-10-01",
+        "operacion": "2026-10-01",
+        "recepcion": "2026-10-01",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por ESPACIO COMPARTIDO SL",
+        "total": "199.65"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "165.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "621",
+          "CuotaIVADeducible": "34.65",
+          "CuotaIVASoportada": "34.65",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "165.00",
+          "InversionSujetoPasivo": "N",
+          "ReferenciaBien": "PUESTO-26",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|A00000013||T26100417|2026-10-05",
+      "huella": "5723839dfa5df01f33b84da691928f07d5a99127ef298b263e3cb2aefb5b5e82",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "TELEFONÍA INVENTADA SA",
+        "id": "A00000013",
+        "serie": "",
+        "numero": "T26100417",
+        "expedicion": "2026-10-05",
+        "operacion": "2026-10-05",
+        "recepcion": "2026-10-05",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por TELEFONÍA INVENTADA SA",
+        "total": "41.99"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "34.70",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "628",
+          "CuotaIVADeducible": "3.65",
+          "CuotaIVASoportada": "7.29",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "34.70",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000016||PM-2026-10|2026-10-12",
+      "huella": "7dafd2ed5997f53044c745ee683576245b490c0a89933533715ec47949ffd214",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PROGRAMAS DE MUESTRA SL",
+        "id": "B00000016",
+        "serie": "",
+        "numero": "PM-2026-10",
+        "expedicion": "2026-10-12",
+        "operacion": "2026-10-12",
+        "recepcion": "2026-10-12",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PROGRAMAS DE MUESTRA SL",
+        "total": "35.09"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "29.00",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "629",
+          "CuotaIVADeducible": "6.09",
+          "CuotaIVASoportada": "6.09",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "29.00",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    },
+    {
+      "clave": "2.1|B00000015||P-26-0231|2026-11-04",
+      "huella": "1c1b2dcf817140e37ddbb71e8ff6e93658477ca4c99168853ca6560c4903908d",
+      "estado_lroe": "Correcto",
+      "factura": {
+        "emisor": "PAPELERÍA EJEMPLO SL",
+        "id": "B00000015",
+        "serie": "",
+        "numero": "P-26-0231",
+        "expedicion": "2026-11-04",
+        "operacion": "2026-11-04",
+        "recepcion": "2026-11-04",
+        "tipo": "F1",
+        "clave": "01",
+        "descripcion": "Servicio facturado por PAPELERÍA EJEMPLO SL",
+        "total": "259.55"
+      },
+      "lineas": [
+        {
+          "BaseImponible": "214.50",
+          "BienAfectoIRPFYOIVA": "N",
+          "Concepto": "602",
+          "CuotaIVADeducible": "45.05",
+          "CuotaIVASoportada": "45.05",
+          "Epigrafe": "276300",
+          "ImporteGastoIRPF": "214.50",
+          "InversionSujetoPasivo": "N",
+          "TipoImpositivo": "21.00"
+        }
+      ],
+      "ajuste": null,
+      "estado": "sin_ajuste",
+      "cambios": [],
+      "avisos": []
+    }
+  ],
+  "ajustables": [
+    "Epigrafe",
+    "BienAfectoIRPFYOIVA",
+    "Concepto",
+    "ReferenciaBien",
+    "OperacionEnRecargoDeEquivalenciaORegimenSimplificado",
+    "CuotaIVADeducible",
+    "ImporteGastoIRPF"
+  ],
+  "completables": [
+    "TipoImpositivo",
+    "CuotaIVASoportada"
+  ],
+  "opciones": {
+    "BienAfectoIRPFYOIVA": {
+      "I": "Adquisición de un bien de inversión a efectos del IVA y afecto a la actividad en el IRPF",
+      "N": "Adquisición de un bien que no se considera ni bien de inversión a efectos del IVA ni bien afecto a la actividad en el IRPF",
+      "R": "Adquisición de un bien afecto a la actividad en el IRPF, pero que no es bien de inversión a efectos del IVA"
+    },
+    "Concepto": {
+      "65": "Otros gastos de gestión",
+      "66": "Gastos financieros",
+      "67": "Gastos excepcionales",
+      "69": "Pérdidas por deterioro y otras dotaciones",
+      "600": "Compras de mercaderías",
+      "601": "Compras de materias primas",
+      "602": "Compras de otros aprovisionamientos",
+      "606": "Descuentos sobre compras por pronto pago",
+      "607": "Trabajos realizados por otras empresas",
+      "608": "Devoluciones de compras y operaciones similares",
+      "609": "Rappels por compras",
+      "620": "Gastos en investigación y desarrollo del ejercicio",
+      "621": "Arrendamientos y cánones",
+      "622": "Reparaciones y conservación",
+      "623": "Servicios de profesionales independientes",
+      "624": "Transportes",
+      "625": "Primas de seguros",
+      "626": "Servicios bancarios y similares",
+      "627": "Publicidad, propaganda y relaciones públicas",
+      "628": "Suministros",
+      "629": "Otros servicios",
+      "631": "Otros servicios",
+      "634": "Ajustes negativos en la imposición indirecta",
+      "639": "Ajustes positivos en la imposición indirecta",
+      "640": "Sueldos y salarios",
+      "641": "Indemnizaciones",
+      "643": "Retribuciones a largo plazo mediante sistemas de aportación definida",
+      "644": "Retribuciones a largo plazo mediante sistemas de prestación definida",
+      "649": "Otros gastos sociales",
+      "680": "Amortización del inmovilizado intangible",
+      "681": "Amortización del inmovilizado material",
+      "682": "Amortización de las inversiones inmobiliarias",
+      "64201": "Seguridad social a cargo de la empresa: autónomos",
+      "64202": "Seguridad social a cargo de la empresa: empleados"
+    },
+    "OperacionEnRecargoDeEquivalenciaORegimenSimplificado": {
+      "E": "Operación en recargo de equivalencia",
+      "N": "Operación que no está ni en recargo de equivalencia ni en régimen simplificado",
+      "S": "Operación en régimen simplificado"
+    }
+  }
+}

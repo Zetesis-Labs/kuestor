@@ -1,0 +1,64 @@
+name: kuestor_devcontainer
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    env_file: .env
+    environment:
+      KUESTOR_BD_URL: postgres://kuestor:kuestor@postgres:5432/kuestor?sslmode=disable
+      KUESTOR_S3_ENDPOINT: http://rustfs:9000
+      KUESTOR_S3_REGION: us-east-1
+      KUESTOR_S3_CUBO: kuestor
+      KUESTOR_S3_CLAVE: kuestor
+      KUESTOR_S3_SECRETO: kuestor-secreto
+      KUESTOR_TRABAJO: /workspace/.trabajo
+      KUESTOR_DIRECCION: 0.0.0.0:5180
+      KUESTOR_PANEL: /workspace/panel/dist
+      KUESTOR_COOKIE_SEGURA: "0"
+      TZ: Europe/Madrid
+    volumes:
+      - ..:/workspace:cached
+    ports:
+      - "127.0.0.1:5180:5180"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: kuestor
+      POSTGRES_PASSWORD: kuestor
+      POSTGRES_DB: kuestor
+    volumes:
+      - kuestor_postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kuestor -d kuestor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rustfs:
+    image: rustfs/rustfs:1.0.3
+    environment:
+      RUSTFS_ACCESS_KEY: kuestor
+      RUSTFS_SECRET_KEY: kuestor-secreto
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+    volumes:
+      - kuestor_rustfs:/data
+    ports:
+      - "127.0.0.1:9400:9000"
+      - "127.0.0.1:9401:9001"
+
+volumes:
+  kuestor_postgres:
+  kuestor_rustfs:

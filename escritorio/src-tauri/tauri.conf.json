@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kuestor",
+  "version": "0.7.1",
+  "identifier": "dev.zetesis.kuestor",
+  "build": {
+    "beforeBuildCommand": "node scripts/verificar-recursos.mjs",
+    "frontendDist": "../../panel/dist"
+  },
+  "app": {
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost" },
+    "windows": [
+      {
+        "label": "selector",
+        "title": "Kuestor · Elegir instancia",
+        "url": "selector.html",
+        "width": 660,
+        "height": 680,
+        "resizable": true,
+        "center": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "externalBin": ["binaries/kuestor"],
+    "resources": {
+      "../../panel/dist/": "panel/",
+      "recursos/plantillas/": "plantillas/",
+      "../../LICENSE": "licencias/kuestor/LICENSE",
+      "../../modelos/LICENSE": "licencias/kuestor/modelos/LICENSE",
+      "../../third_party/licencias/": "licencias/terceros/",
+      "../../modelos/modelo349/internal/pdf417/LICENSE": "licencias/pdf417/LICENSE"
+    }
+  }
+}

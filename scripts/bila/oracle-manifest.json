@@ -1,0 +1,12 @@
+{
+  "version_manifiesto": 1,
+  "proposito": "Decodificador independiente de c\u00f3digos PDF417 para el laboratorio; no es un artefacto BILA",
+  "artefactos": [
+    {
+      "archivo": "zxing-core-3.5.3.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.3/core-3.5.3.jar",
+      "sha256": "8d8064c1636fdaef7189dd9055c7d59950a8940a12f2293956446ec3c109fd82",
+      "tamano": 607650
+    }
+  ]
+}

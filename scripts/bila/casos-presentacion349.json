@@ -1,0 +1,20 @@
+[
+  {"nombre":"colectivo-reloj","flag":"-colectivo","periodo":"2M","idioma":"C"},
+  {"nombre":"internet","flag":"","periodo":"2M","idioma":"C"},
+  {"nombre":"colectivo","flag":"-colectivo","periodo":"2M","idioma":"C"},
+  {"nombre":"colectivo-70","flag":"-colectivo-70","periodo":"2M","idioma":"C"},
+  {"nombre":"euskera","flag":"","periodo":"2M","idioma":"E"},
+  {"nombre":"rectificacion","flag":"-rectificacion","periodo":"2M","idioma":"C"},
+  {"nombre":"rectificacion-euskera","flag":"-rectificacion","periodo":"2M","idioma":"E"},
+  {"nombre":"rectificacion-datos","flag":"-rectificacion-datos","periodo":"2M","idioma":"C"},
+  {"nombre":"rectificacion-ambas","flag":"-rectificacion-ambas","periodo":"2M","idioma":"C"},
+  {"nombre":"oficial-adquisiciones","flag":"-oficial-adquisiciones","periodo":"2M","idioma":"C"},
+  {"nombre":"oficial-rectificacion","flag":"-oficial-rectificacion","periodo":"2M","idioma":"C"},
+  {"nombre":"oficial-cambio-nif","flag":"-oficial-cambio-nif","periodo":"2T","idioma":"C"},
+  {"nombre":"claves-bienes","flag":"-claves-bienes","periodo":"2M","idioma":"C"},
+  {"nombre":"servicios-consigna","flag":"-servicios-consigna","periodo":"2M","idioma":"C"},
+  {"nombre":"clave-c-sustituto","flag":"-clave-c-sustituto","periodo":"2M","idioma":"C"},
+  {"nombre":"periodo-trimestral","flag":"-periodo-trimestral","periodo":"1T","idioma":"C"},
+  {"nombre":"periodo-bimestral","flag":"-periodo-bimestral","periodo":"2B","idioma":"C"},
+  {"nombre":"representante-acentos","flag":"-representante-acentos","periodo":"2M","idioma":"E"}
+]

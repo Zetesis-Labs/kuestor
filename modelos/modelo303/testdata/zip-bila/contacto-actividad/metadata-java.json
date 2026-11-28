@@ -1,0 +1,98 @@
+{
+  "ensayo": "EnsayoPDFIVA",
+  "modelo": "303",
+  "ejercicio": "2026",
+  "paquete": "YB25BEZD",
+  "version": "1.1.1",
+  "java": "1.8.0_66",
+  "inicio_utc": "2026-10-26T02:36:06.890669+00:00",
+  "fin_utc": "2026-10-26T02:36:10.692321+00:00",
+  "sha256_jar": "18974b7bcc8ebf4c3bf9df6523e7cc5680ba4b1aac7902310c97cb402291c8f6",
+  "artefactos": {
+    "BFADAT.txt": {
+      "bytes": 962,
+      "sha256": "e71821f41ef5f31d302173cebeababb1fb81910210f2e5392b1f979a81af7bb5"
+    },
+    "BFAIMP.pdf": {
+      "bytes": 32070,
+      "sha256": "5a56b246ddb2456c450fce397770f8f3314912b506c96670b9ac6572317f44a4"
+    },
+    "BFAINFO.txt": {
+      "bytes": 19,
+      "sha256": "a18f5150211243c8d0e8a4acedd0b69be6f5001ab8b383f702e43a938c2fd6b4"
+    },
+    "BFANET.txt": {
+      "bytes": 21998,
+      "sha256": "69b6ed5e1900e587289e43273d9591d7e701dd0ea7250a80e0d7a4704c3cf3e1"
+    },
+    "BFANET.zip": {
+      "bytes": 2618,
+      "sha256": "c8121819e618b2109124d36da8bdaed922f33f2b6a574f5dfc65fde4ae52a088"
+    },
+    "BFAPDF.txt": {
+      "bytes": 5451,
+      "sha256": "c8e39e820e071ea1871aaffa80a9b0099d7fee57771ca0253e66c48846a406af"
+    },
+    "RIM-01-NET_IMPRESO.txt": {
+      "bytes": 8491,
+      "sha256": "8557b447c3b1f18aff1b06bdecff61ce78aa1f99d8dabf5c73483673db0466bd"
+    },
+    "RIM-02-NET_INS_IND.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RIM-NET_IMPRESO.txt": {
+      "bytes": 8491,
+      "sha256": "8557b447c3b1f18aff1b06bdecff61ce78aa1f99d8dabf5c73483673db0466bd"
+    },
+    "RIM-NET_INS_IND.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bila-iva-sin-borrador.pdf": {
+      "bytes": 32070,
+      "sha256": "5a56b246ddb2456c450fce397770f8f3314912b506c96670b9ac6572317f44a4"
+    },
+    "bila-iva.zip": {
+      "bytes": 2618,
+      "sha256": "c8121819e618b2109124d36da8bdaed922f33f2b6a574f5dfc65fde4ae52a088"
+    },
+    "ejecucion.log": {
+      "bytes": 1562,
+      "sha256": "4e5a3be60252be9eeb10e22a92b85dc8bcddd0318d796c71c1a351561bb46e18"
+    },
+    "entrada.properties": {
+      "bytes": 386,
+      "sha256": "5e79e0722b60d3670df795689bbcc66c461244335837f2f5c0ae232fdde03652"
+    },
+    "fichSoporte00000000T.tmp": {
+      "bytes": 463,
+      "sha256": "db3d3ffcfa5b5b5cdbd60acc0fc1e875c69d7fb742edfbaef4849c7010352f90"
+    },
+    "fichSoporte00000000T.tmp0.jpg": {
+      "bytes": 21160,
+      "sha256": "8411f5b0de54512775ed303a50761f67fe345fa41a32ae631eb272c81ad0c4f5"
+    },
+    "impresion.log": {
+      "bytes": 8241,
+      "sha256": "e8a6285470efb0b308c3d72bb4eb7d1b592f9218b75fd7f3ca56c844dac6d465"
+    },
+    "incidencias.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sin-borrador": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "telematico": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tipos-publicos.tsv": {
+      "bytes": 13802,
+      "sha256": "858cbf003b7a8de9860e040dd3992109fc2326c99c435740f7308daf79f2339d"
+    }
+  },
+  "alcance": "Laboratorio local con identidades sintéticas y casos sintéticos o ejemplos públicos adaptados; sin firma ni envío"
+}

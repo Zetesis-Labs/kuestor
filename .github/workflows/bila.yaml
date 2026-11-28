@@ -1,0 +1,280 @@
+name: Contraste con BILA vigente
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'modelos/**'
+      - 'scripts/bila/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/bila.yaml'
+  push:
+    branches: [main]
+    paths:
+      - 'modelos/**'
+      - 'scripts/bila/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/bila.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  modelo349:
+    name: BILA · 349/2026
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: herschel-runners
+    timeout-minutes: 90
+    env:
+      KUESTOR_BILA_CONTENEDOR: kuestor_bila_go_349_${{ github.run_id }}_${{ github.run_attempt }}
+      KUESTOR_BILA_REPO_CONTENEDOR: /workspace
+      KUESTOR_BILA_IMAGEN: kuestor-bila-lab:349-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preparar directorio efímero
+        run: |
+          destino="$RUNNER_TEMP/bila-349-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$destino"
+          echo "BILA_WORK=$destino" >> "$GITHUB_ENV"
+      - name: Probar el descargador sin red
+        run: python3 -m unittest discover -s scripts/bila -p 'test_vigente.py' -v
+      - name: Contenedor Go aislado del runner
+        run: |
+          docker pull golang:1.26-bookworm
+          docker run -d --name "$KUESTOR_BILA_CONTENEDOR" \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            -e CGO_ENABLED=0 golang:1.26-bookworm sleep infinity
+          docker exec "$KUESTOR_BILA_CONTENEDOR" sh -c \
+            'apt-get update && apt-get install -y --no-install-recommends python3 poppler-utils && rm -rf /var/lib/apt/lists/*'
+          docker exec "$KUESTOR_BILA_CONTENEDOR" go version
+      - name: Contrastar módulo 349/2026 con el JAR vigente
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/bila/verificar-paquete349.sh "$BILA_WORK" --vigente 2>&1 | tee "$BILA_WORK/contraste.log"
+      - name: Recuperar permisos de los resultados
+        if: always()
+        run: |
+          if [ -n "${BILA_WORK:-}" ] && [ -d "$BILA_WORK" ]; then
+            docker run --rm --network none -v "$BILA_WORK:/resultados" \
+              --entrypoint sh golang:1.26-bookworm \
+              -c "chown -R $(id -u):$(id -g) /resultados"
+          fi
+      - name: Conservar versiones y huellas en los logs
+        if: always()
+        shell: bash
+        run: |
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          shopt -s nullglob
+          for fichero in "$BILA_WORK/vigente.json" "$BILA_WORK"/paquete349.*/huellas.json "$BILA_WORK"/paquete349.*/casos.txt "$BILA_WORK"/paquete349.*/runtime-manifest.json "$BILA_WORK"/paquete349.*/oracle-manifest.json; do
+            if [ -f "$fichero" ]; then
+              echo "::group::${fichero#"$BILA_WORK/"}"
+              cat "$fichero"
+              echo '::endgroup::'
+            fi
+          done
+      - name: Retirar contenedores y directorio efímero
+        if: always()
+        run: |
+          docker rm -f "$KUESTOR_BILA_CONTENEDOR" 2>/dev/null || true
+          docker image rm "$KUESTOR_BILA_IMAGEN" 2>/dev/null || true
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+          destino = Path(os.environ['BILA_WORK']).resolve()
+          temporal = Path(os.environ['RUNNER_TEMP']).resolve()
+          if destino.parent != temporal or not destino.name.startswith('bila-'):
+              raise SystemExit(f'directorio temporal inseguro: {destino}')
+          if destino.exists():
+              shutil.rmtree(destino)
+          PY
+
+  modelo110:
+    name: BILA · 110/2026
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: herschel-runners
+    timeout-minutes: 60
+    env:
+      KUESTOR_BILA_CONTENEDOR: kuestor_bila_go_110_${{ github.run_id }}_${{ github.run_attempt }}
+      KUESTOR_BILA_REPO_CONTENEDOR: /workspace
+      KUESTOR_BILA_IMAGEN: kuestor-bila-lab:110-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preparar directorio efímero
+        run: |
+          destino="$RUNNER_TEMP/bila-110-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$destino"
+          echo "BILA_WORK=$destino" >> "$GITHUB_ENV"
+      - name: Probar el descargador sin red
+        run: python3 -m unittest discover -s scripts/bila -p 'test_vigente.py' -v
+      - name: Contenedor Go aislado del runner
+        run: |
+          docker pull golang:1.26-bookworm
+          docker run -d --name "$KUESTOR_BILA_CONTENEDOR" \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            -e CGO_ENABLED=0 golang:1.26-bookworm sleep infinity
+          docker exec "$KUESTOR_BILA_CONTENEDOR" sh -c \
+            'apt-get update && apt-get install -y --no-install-recommends python3 poppler-utils && rm -rf /var/lib/apt/lists/*'
+          docker exec "$KUESTOR_BILA_CONTENEDOR" go version
+      - name: Contrastar módulo 110 con el JAR vigente
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/bila/verificar-paquete110.sh "$BILA_WORK" --vigente 2>&1 | tee "$BILA_WORK/contraste.log"
+      - name: Conservar versiones y huellas en los logs
+        if: always()
+        shell: bash
+        run: |
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          shopt -s nullglob
+          for fichero in "$BILA_WORK/vigente.json" "$BILA_WORK"/paquete110.*/casos.txt "$BILA_WORK"/paquete110.*/imagen.txt "$BILA_WORK"/paquete110.*/runtime-manifest.json "$BILA_WORK"/paquete110.*/*/Ensayo110-metadata.json; do
+            if [ -f "$fichero" ]; then
+              echo "::group::${fichero#"$BILA_WORK/"}"
+              cat "$fichero"
+              echo '::endgroup::'
+            fi
+          done
+      - name: Retirar contenedores y directorio efímero
+        if: always()
+        run: |
+          docker rm -f "$KUESTOR_BILA_CONTENEDOR" 2>/dev/null || true
+          docker image rm "$KUESTOR_BILA_IMAGEN" 2>/dev/null || true
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          python3 - <<'PY2'
+          import os
+          from pathlib import Path
+          import shutil
+          destino = Path(os.environ['BILA_WORK']).resolve()
+          temporal = Path(os.environ['RUNNER_TEMP']).resolve()
+          if destino.parent != temporal or not destino.name.startswith('bila-'):
+              raise SystemExit(f'directorio temporal inseguro: {destino}')
+          if destino.exists():
+              shutil.rmtree(destino)
+          PY2
+
+  modelos-iva:
+    name: BILA · ${{ matrix.modelo }}
+    strategy:
+      fail-fast: false
+      matrix:
+        modelo: [303, 390]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: herschel-runners
+    timeout-minutes: 90
+    env:
+      KUESTOR_BILA_CONTENEDOR: kuestor_bila_go_${{ matrix.modelo }}_${{ github.run_id }}_${{ github.run_attempt }}
+      KUESTOR_BILA_REPO_CONTENEDOR: /workspace
+      KUESTOR_BILA_IMAGEN: kuestor-bila-lab:${{ matrix.modelo }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preparar directorio efímero
+        run: |
+          destino="$RUNNER_TEMP/bila-${{ matrix.modelo }}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$destino"
+          echo "BILA_WORK=$destino" >> "$GITHUB_ENV"
+      - name: Probar el descargador sin red
+        run: python3 -m unittest discover -s scripts/bila -p 'test_vigente.py' -v
+      - name: Contenedor Go aislado del runner
+        run: |
+          docker pull golang:1.26-bookworm
+          docker run -d --name "$KUESTOR_BILA_CONTENEDOR" \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            -e CGO_ENABLED=0 golang:1.26-bookworm sleep infinity
+          docker exec "$KUESTOR_BILA_CONTENEDOR" sh -c \
+            'apt-get update && apt-get install -y --no-install-recommends python3 poppler-utils && rm -rf /var/lib/apt/lists/*'
+          docker exec "$KUESTOR_BILA_CONTENEDOR" go version
+      - name: Contrastar módulo ${{ matrix.modelo }} con el JAR vigente
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/bila/verificar-paquetes-iva.sh "$BILA_WORK" "${{ matrix.modelo }}" --vigente 2>&1 | tee "$BILA_WORK/contraste.log"
+      - name: Recuperar permisos de los resultados
+        if: always()
+        run: |
+          if [ -n "${BILA_WORK:-}" ] && [ -d "$BILA_WORK" ]; then
+            docker run --rm --network none -v "$BILA_WORK:/resultados" \
+              --entrypoint sh golang:1.26-bookworm \
+              -c "chown -R $(id -u):$(id -g) /resultados"
+          fi
+      - name: Conservar versiones y huellas en los logs
+        if: always()
+        shell: bash
+        run: |
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          shopt -s nullglob
+          for fichero in "$BILA_WORK/vigente.json" "$BILA_WORK"/paquete${{ matrix.modelo }}.*/*/*-metadata.json "$BILA_WORK"/paquete${{ matrix.modelo }}.*/casos.txt "$BILA_WORK"/paquete${{ matrix.modelo }}.*/runtime-manifest.json "$BILA_WORK"/paquete${{ matrix.modelo }}.*/casos.json; do
+            if [ -f "$fichero" ]; then
+              echo "::group::${fichero#"$BILA_WORK/"}"
+              cat "$fichero"
+              echo '::endgroup::'
+            fi
+          done
+      - name: Retirar contenedores y directorio efímero
+        if: always()
+        run: |
+          docker rm -f "$KUESTOR_BILA_CONTENEDOR" 2>/dev/null || true
+          docker image rm "$KUESTOR_BILA_IMAGEN" 2>/dev/null || true
+          if [ -z "${BILA_WORK:-}" ]; then exit 0; fi
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+          destino = Path(os.environ['BILA_WORK']).resolve()
+          temporal = Path(os.environ['RUNNER_TEMP']).resolve()
+          if destino.parent != temporal or not destino.name.startswith('bila-'):
+              raise SystemExit(f'directorio temporal inseguro: {destino}')
+          if destino.exists():
+              shutil.rmtree(destino)
+          PY
+
+  aviso:
+    name: Aviso del contraste en main
+    needs: [modelo349, modelo110, modelos-iva]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: herschel-runners
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        with:
+          script: |
+            const titulo = 'El contraste con BILA vigente está en rojo';
+            const resultados = Object.entries(JSON.parse(process.env.RESULTADOS)).map(([job, n]) => [job, n.result]);
+            const fallidos = resultados.filter(([, r]) => r === 'failure').map(([job]) => job);
+            const verde = resultados.every(([, r]) => r === 'success' || r === 'skipped');
+            const ejecucion = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const abiertas = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'open', per_page: 100 });
+            const abierta = abiertas.find((i) => i.title === titulo && !i.pull_request);
+            if (fallidos.length > 0) {
+              const cuerpo = `Falla en ${ejecucion} (${context.eventName}, ${context.sha.slice(0, 8)}):\n\n${fallidos.map((j) => `- ${j}`).join('\n')}`;
+              if (abierta) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: abierta.number, body: cuerpo });
+              } else {
+                await github.rest.issues.create({ ...context.repo, title: titulo, body: cuerpo });
+              }
+            } else if (verde && abierta) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: abierta.number, body: `Vuelve a verde en ${ejecucion}.` });
+              await github.rest.issues.update({ ...context.repo, issue_number: abierta.number, state: 'closed', state_reason: 'completed' });
+            }

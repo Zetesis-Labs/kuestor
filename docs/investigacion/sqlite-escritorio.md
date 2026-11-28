@@ -1,0 +1,45 @@
+# Controlador SQLite para el escritorio: Turso y alternativas
+
+El 26/11/2026 se evaluaron tres controladores para la base del escritorio. Tras la prueba, el titular eligió Turso con cifrado opcional de la base y clave en el llavero del sistema. [Decisión adoptada](../adr/0020-escritorio-con-sqlite-y-ficheros-en-carpeta.md)
+
+## Comparación
+
+| Opción | Fichero local y construcción | Windows x64, macOS x64/arm64 | Cifrado y copia | Riesgo relevante |
+| --- | --- | --- | --- | --- |
+| `turso.tech/database/tursogo` **v0.8.4** | `database/sql`, `sql.Open("turso", "sqlite.db")`, sin servidor ni red en uso local. Go llama mediante `purego` a una biblioteca Rust nativa incluida en el módulo. [Guía Go](https://docs.turso.tech/connect/go), [código del driver](https://github.com/tursodatabase/turso/tree/main/bindings/go), [bibliotecas empaquetadas](https://github.com/tursodatabase/turso-go-platform-libs). | El paquete v0.8.4 incluye DLL Windows amd64 y dylib Darwin amd64/arm64. El prototipo cruzó la compilación para las tres plataformas; **no se ejecutó allí**. La biblioteca se extrae al caché del usuario al iniciar. [Código de carga](https://github.com/tursodatabase/turso-go-platform-libs/blob/main/load_turso.go). | Cifrado de páginas y WAL disponible como función **experimental**. En la prueba Go una base cifrada rechazó abrirse sin clave, pero `VACUUM INTO` produjo una copia legible sin clave. La [Backup API C](https://github.com/tursodatabase/turso/blob/main/COMPAT.md) figura sin implementar; `VACUUM INTO` sí está soportado. [Cifrado](https://docs.turso.tech/tursodb/encryption). | Motor aún con huecos de compatibilidad SQLite y limitación de un proceso por fichero salvo modo multiproceso experimental. [Matriz oficial](https://github.com/tursodatabase/turso/blob/main/COMPAT.md), [acceso multiproceso](https://docs.turso.tech/sql-reference/multiprocess-access). |
+| `github.com/tursodatabase/go-libsql` | Fichero local y réplicas embebidas, pero requiere CGO y bibliotecas precompiladas. [README oficial](https://github.com/tursodatabase/go-libsql/blob/main/README.md). | El README oficial enumera Linux amd64/arm64 y macOS amd64/arm64; **no Windows**. | No se probó; sus ventajas de replicación remota no son requisito del escritorio local. | Descartable para R21 por ausencia de Windows x64 en el paquete oficial. |
+| `modernc.org/sqlite` **v1.63.0** | Port de SQLite sin CGO, controlador `database/sql`; no requiere biblioteca nativa extraída. [Documentación oficial](https://pkg.go.dev/modernc.org/sqlite@v1.63.0). | Su matriz oficial incluye Windows amd64 y macOS amd64/arm64. **No se compiló ni ejecutó aquí**. | Expone la API de copia en línea de SQLite y admite `VACUUM INTO`; no trae cifrado en reposo integrado. [API](https://pkg.go.dev/modernc.org/sqlite@v1.63.0), [copia SQLite](https://www.sqlite.org/backup.html). | La documentación advierte que debe fijarse la misma versión de `modernc.org/libc` que usa el controlador; también describe coste adicional de CPU frente a SQLite C. [Documentación](https://pkg.go.dev/modernc.org/sqlite@v1.63.0). |
+
+Las tres opciones comparten una migración necesaria del SQL de PostgreSQL. En particular, el `numeric(14,2)` de [`0001_esquema.sql`](../../internal/plataforma/bd/migraciones/0001_esquema.sql) no daría la misma garantía en SQLite: `NUMERIC` tiene afinidad dinámica y un decimal puede almacenarse como `REAL` aproximado. Para el adaptador SQLite hay que decidir una representación exacta, por ejemplo céntimos `INTEGER` comprobados frente a desbordamiento o decimal canónico `TEXT` con operaciones exactas fuera de SQL. Fechas y marcas de tiempo necesitan una codificación textual explícita y estable. [Tipos de SQLite](https://www.sqlite.org/datatype3.html), [punto flotante](https://www.sqlite.org/floatingpoint.html), [tipos Turso](https://docs.turso.tech/sql-reference/data-types).
+
+## Prototipo desechable de Turso
+
+En `kuestor_pruebas-app-1` se creó exclusivamente `/tmp/kuestor-turso-prototipo` con su propio `go.mod` y `tursogo@v0.8.4`. Tras descargar el módulo, todas las ejecuciones y compilaciones cruzadas se hicieron con `GOPROXY=off GOSUMDB=off`. No hubo red durante la prueba. El programa y las bases `PROTOTIPO-*` se quedan en ese `/tmp`; no se usan datos de ningún obligado.
+
+El esquema sintético reproduce las relaciones `obligado` → `regla_recurrente` de la migración 0001, pero traduce `uuid` a `TEXT`, `numeric` a céntimos `INTEGER`, fecha/hora a `TEXT` ISO 8601 y JSON a `TEXT`. No equivale a ejecutar todas las migraciones ni consultas de Kuestor.
+
+| Comprobación | Resultado observado en Linux amd64 |
+| --- | --- |
+| Base local persistente con `database/sql` | Creada y reabierta sin servidor. |
+| `PRAGMA foreign_keys=ON` | Inserción con `obligado_id` inexistente rechazada. El `PRAGMA` es por conexión: el adaptador tendrá que garantizarlo en cada una. |
+| Transacción | Inserción seguida de `Rollback` dejó 0 obligados; otra transacción confirmó dos importes. |
+| Importes y fechas | `1001 + (-2) = 999` céntimos como `int64`; `primer_mes` volvió como `2026-11`. No se probó aritmética decimal SQL. |
+| Integridad y copia | `PRAGMA integrity_check` devolvió `ok`; `VACUUM INTO` generó otra base que se reabrió y conservó los 999 céntimos. SQLite describe esta operación como copia coherente, pero debe verificarse su durabilidad y restauración en los sistemas destino. [VACUUM INTO](https://www.sqlite.org/lang_vacuum.html). |
+| Cifrado experimental | DSN con `experimental=encryption`, `encryption_cipher=aegis256` y clave de prueba: escritura correcta y lectura sin clave rechazada. `VACUUM INTO` de esa base fue **legible sin clave**. Por ello no se debe usar esa copia como backup de una instalación cifrada. La clave en el DSN tampoco debe aparecer en registros ni diagnósticos. [Cifrado Turso](https://docs.turso.tech/tursodb/encryption), [DSN del driver](https://github.com/tursodatabase/turso/blob/main/bindings/go/driver_db.go). |
+| Empaquetado | `go build` cruzado pasó para `windows/amd64`, `darwin/amd64` y `darwin/arm64`. Ejecutables de prueba: aproximadamente 22, 24 y 21 MiB; bibliotecas embebidas: aproximadamente 16, 18 y 16 MiB. El driver extrae la DLL/dylib al caché al iniciar; hacen falta permisos de escritura y carga allí. No se probó firma, notarización, antivirus ni ejecución nativa. [Cargador](https://github.com/tursodatabase/turso-go-platform-libs/blob/main/load_turso.go). |
+
+## Recomendación previa a la decisión
+
+**Recomiendo `modernc.org/sqlite` para la primera versión de escritorio**, sin cifrado en reposo, que el ADR 0020 permite. Usa el motor SQLite establecido, cubre las tres plataformas requeridas sin biblioteca dinámica adicional y ofrece mecanismos de copia en línea. Su coste de CPU y la compatibilidad con la versión de `modernc.org/libc` se deben validar con pruebas de las consultas reales.
+
+**Turso Go es una alternativa técnicamente viable para un prototipo local**, incluso con fichero y compilación cruzada, pero no lo adoptaría todavía como fuente fiscal de verdad: su motor tiene funciones SQLite pendientes, exige empaquetar y extraer una biblioteca Rust, no admite acceso ordinario desde otro proceso y la ruta de backup ensayada pierde el cifrado. El cifrado experimental no debe condicionar la elección, conforme al ADR. Si se prefiere Turso, exigiría primero pruebas de todas las migraciones y consultas, ejecución nativa en Windows/macOS y backup/restauración con claves y ficheros.
+
+Quedan fuera de esta prueba: concurrencia real, fallos de alimentación, recuperación WAL, migración de datos, apertura por otro proceso, rendimiento con volumen fiscal, compatibilidad de los ficheros con SQLite estándar y protección de los ficheros originales de la carpeta. Ninguna de las tres bibliotecas cifra por sí sola esos ficheros.
+
+## Comprobación tras la elección de Turso
+
+El adaptador integrado usa `tursogo` v0.8.4 con fichero local y clave AEGIS-256 opcional de 32 bytes. Las migraciones Goose sobre Turso y las consultas generadas por sqlc pasaron en el devcontainer Linux. La prueba de instancia vacía recorrió alta, documentos, importación y cálculos fiscales con SQLite y carpeta. El adaptador representa `numeric(14,2)` como `INTEGER` de céntimos, rechaza fracciones y desbordamientos y fija una codificación UTC de nueve decimales para comparar caducidades. También se verificaron claves foráneas, rollback y reapertura cifrada solo con la clave correcta.
+
+La apertura y migración en el devcontainer Linux tardó 0,324 s con el caché de la biblioteca Turso frío y 0,050 s con el caché caliente.
+
+Los binarios Go compilaron para Windows x64 y macOS Intel y Apple Silicon. En un Mac con Apple Silicon se ejecutó el servidor incluido en `Kuestor.app` con una carpeta temporal. Creó una base cifrada, dio de alta al titular, cerró al recibir EOF y permitió iniciar sesión tras abrir de nuevo la base con las claves del Llavero de macOS. Quedan por comprobar la ejecución en Windows e Intel y la distribución firmada. Los documentos y las copias quedan pendientes de una decisión específica. En la prueba con `VACUUM INTO`, la copia se abrió sin clave.

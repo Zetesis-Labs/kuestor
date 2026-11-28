@@ -1,0 +1,18 @@
+# Borradores oficiales de IVA
+
+En **Impuestos → IVA · 303 y 390**, la sección «Borrador oficial de IVA» permite al titular solicitar y recoger un borrador de Bizkaia. El selector ofrece 303 de 1T, 2T y 3T y 390 anual (`AN`). El servicio oficial no admite 303 de 4T. El rol de lectura puede ver los estados y las respuestas conservadas, pero no accionar el servicio.
+
+Antes de solicitar, revisar en las tarjetas del modelo si Kuestor marca el cálculo como incompleto y leer sus avisos. El resultado mostrado por Kuestor solo cubre los supuestos que puede recomponer; el [alcance por operación y ejercicio](investigacion/r05-matriz-iva.md) explica los límites. El borrador oficial puede incorporar un corte del LROE distinto del libro que se consulta después.
+
+## Solicitud y recogida
+
+1. Elegir el modelo, período y ejercicio. Si no hay solicitud local, introducir la contraseña del certificado y pulsar **Solicitar borrador a Bizkaia**. Se trata de una petición real al servicio de producción. Kuestor conserva el intento, su autor y una copia del cálculo de ese momento en PostgreSQL y S3 antes de enviarla; la contraseña se usa durante la petición y se descarta.
+2. Si Bizkaia acepta la solicitud, el panel muestra el identificador, el momento de solicitud y la hora «disponible a partir de». La hora comunicada por el servicio no trae zona horaria; Kuestor la presenta como tal, sin convertirla. No hay sondeo ni recogida automática.
+3. Cuando corresponda, introducir de nuevo la contraseña y pulsar **Recoger borrador de Bizkaia**. Si sigue pendiente, se muestra el código del servicio y se puede intentar otra recogida del mismo identificador. Si la generación falla o el servicio rechaza la operación, se conserva la respuesta y su código.
+4. Tras recogerlo, abrir **Respuesta oficial conservada** para descargar el JSON original. El panel muestra el corte del LROE y compara las casillas oficiales con el cálculo de Kuestor **guardado al solicitar**, no con un recálculo posterior. La diferencia es «Bizkaia menos Kuestor». Una casilla ausente se indica como «Sin dato oficial» o «Sin cálculo propio», nunca como cero; se advierte si el cálculo guardado era incompleto.
+
+Las casillas de porcentaje muestran `%` y su diferencia en puntos porcentuales (`pp`); las de importe, euros. Tras un borrador recogido o un error oficial puede pedirse otro en un día posterior si el plazo sigue abierto. El intento anterior no se sustituye.
+
+Una solicitud **sin respuesta confirmada** puede haber llegado a Bizkaia. Kuestor no repite automáticamente el envío. El titular debe comprobar si quedó registrada y usar «Resolver solicitud sin respuesta»: aportar una nota y el identificador recuperado, o confirmar explícitamente que no existe solicitud registrada. Esta resolución conserva el intento anterior y no llama al servicio. Con un identificador recuperado se podrá recoger el mismo borrador; sin identificador solo se permitirá una nueva solicitud otro día, si cumple las condiciones oficiales. Bizkaia limita la solicitud al ejercicio actual o anterior, al plazo de presentación salvo los dos últimos días hábiles, a períodos con anotaciones en el LROE y a una solicitud diaria por obligado y período; otra solicitud pendiente también bloquea una nueva. La disponibilidad comunicada no acredita que el borrador ya esté generado.
+
+El borrador **no es una presentación ni un justificante**. Esta función no presenta ni paga el 303 o el 390. Para acreditar una presentación hace falta el documento y justificante emitidos por Hacienda, con período, registro y resultado contrastados. El [contrato oficial y sus límites de pruebas](investigacion/r05-r06-borrador-oficial.md) documentan la vía utilizada.

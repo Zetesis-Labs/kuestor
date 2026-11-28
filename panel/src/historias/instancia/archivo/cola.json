@@ -1,0 +1,4064 @@
+{
+  "criterio": "Cada tratamiento se refiere a un aviso de los modelos recompuestos (ejercicio|periodo|modelo|codigo|casilla), a una anotación del LROE (tipo|emisor|destinatario|serie|numero|referencia del bien|fecha) sin PDF enlazado (justificante), cuyo número de factura figura en otra anotación del mismo emisor (numero) o que el titular marca a mano (anotacion; solo entra en la cola cuando se marca), a una factura PDF del archivo que no consta en el LROE (factura, por su ruta) o a una anotación que una regla recurrente espera en el LROE y falta, está anulada o difiere en importe (clave del gasto: subcapítulo|fecha|epígrafe|concepto|línea), donde aceptada significa que no se anotará, o a una declaración presentada sin justificante en el archivo o fuera de plazo (presentacion: modelo|ejercicio|periodo|motivo). Las anuladas no cuentan como repetidas ni como faltas de PDF, ni una factura anulada por la rectificativa que la anula entera (importe opuesto, mismo emisor y número que empieza por el suyo), que tampoco necesita PDF propio. Estados: corregir (hay que arreglarlo en el LROE o en el archivo), pendiente (revisar o esperar) y aceptada (se asume y no se tocará). El historial nunca se borra. La huella resume el fondo del elemento tratado: de un aviso, su código, su casilla y sus cifras, no el texto con que se explica; de una factura del LROE, su estado y su IVA, no los campos del IRPF ni el nombre de la contraparte. Si el fondo cambia, el tratamiento queda desfasado y hay que confirmarlo de nuevo. Un elemento que desaparece sale de la cola y su tratamiento pasa a resueltas; así pasan las discrepancias con Holded tratadas antes del 23/10/2026. Marcar no modifica el LROE: lo hace el titular.",
+  "resumen": {
+    "sin_tratar": 14,
+    "corregir": 0,
+    "pendiente": 0,
+    "aceptada": 113,
+    "desfasadas": 0,
+    "cubiertos_por_cierre": 0
+  },
+  "elementos": [
+    {
+      "objeto": "aviso",
+      "clave": "2025|2T|303|operacion_no_recompuesta|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "2T",
+      "modelo": "303",
+      "titulo": "303 2025 · 2T",
+      "detalle": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2025 009. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan.",
+      "fecha": "",
+      "estado": "operacion_no_recompuesta",
+      "desde": "",
+      "huella": "bc27ec8ea4770dde",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2025|4T|303|operacion_no_recompuesta|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "4T",
+      "modelo": "303",
+      "titulo": "303 2025 · 4T",
+      "detalle": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2025 021. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan.",
+      "fecha": "",
+      "estado": "operacion_no_recompuesta",
+      "desde": "",
+      "huella": "8bacdc98ceb5e10c",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2025|390|390|operacion_no_recompuesta|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "390",
+      "modelo": "390",
+      "titulo": "390 2025",
+      "detalle": "El 390 arrastra operaciones que el 303 no recompone: sus casillas y el resultado anual requieren revisión.",
+      "fecha": "",
+      "estado": "operacion_no_recompuesta",
+      "desde": "",
+      "huella": "d90e2c01d1742437",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2026|1T|303|sin_declaracion|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "modelo": "303",
+      "titulo": "303 2026 · 1T",
+      "detalle": "El plazo terminó el 27/04/2026 y no hay 303 en el archivo.",
+      "fecha": "",
+      "estado": "sin_declaracion",
+      "desde": "",
+      "huella": "40d8d855805a8997",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2026|2T|303|sin_declaracion|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "modelo": "303",
+      "titulo": "303 2026 · 2T",
+      "detalle": "El plazo terminó el 27/07/2026 y no hay 303 en el archivo.",
+      "fecha": "",
+      "estado": "sin_declaracion",
+      "desde": "",
+      "huella": "40d8d855805a8997",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2026|3T|303|sin_declaracion|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "3T",
+      "modelo": "303",
+      "titulo": "303 2026 · 3T",
+      "detalle": "El plazo terminó el 26/10/2026 y no hay 303 en el archivo.",
+      "fecha": "",
+      "estado": "sin_declaracion",
+      "desde": "",
+      "huella": "40d8d855805a8997",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2026|4T|303|operacion_no_recompuesta|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "4T",
+      "modelo": "303",
+      "titulo": "303 2026 · 4T",
+      "detalle": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2026 019. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan.",
+      "fecha": "",
+      "estado": "operacion_no_recompuesta",
+      "desde": "",
+      "huella": "c30f93a08c65f576",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "aviso",
+      "clave": "2026|390|390|operacion_no_recompuesta|",
+      "gravedad": "alta",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "390",
+      "modelo": "390",
+      "titulo": "390 2026",
+      "detalle": "El 390 arrastra operaciones que el 303 no recompone: sus casillas y el resultado anual requieren revisión.",
+      "fecha": "",
+      "estado": "operacion_no_recompuesta",
+      "desde": "",
+      "huella": "c30f93a08c65f576",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|001||2025-01-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 001 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-01-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "14099c4560cca0ce",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|001||2025-01-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "14099c4560cca0ce",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|002||2025-02-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 002 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "a054410fc2787063",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|002||2025-02-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "a054410fc2787063",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|003||2025-02-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 003 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6d71d7159ed89075",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|003||2025-02-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6d71d7159ed89075",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|004||2025-03-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 004 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "0ba2f646e6a1a55d",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|004||2025-03-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "0ba2f646e6a1a55d",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2025|005||2025-03-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 005 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "01ad8d9e9c4a6640",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2025|005||2025-03-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "01ad8d9e9c4a6640",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|006||2025-04-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 006 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-04-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "581b203c46bf4bc8",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|006||2025-04-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "581b203c46bf4bc8",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|007||2025-04-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 007 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-04-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e3401949bb342c6b",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|007||2025-04-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e3401949bb342c6b",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|008||2025-05-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 008 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-05-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "2e3bc67a41a05012",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|008||2025-05-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "2e3bc67a41a05012",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||DE111111117|F2025|009||2025-05-10",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 009 · BEISPIEL GMBH",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-05-10",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "b89a5a3892075b93",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||DE111111117|F2025|009||2025-05-10",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "b89a5a3892075b93",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|010||2025-06-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 010 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "2a705cd66702350f",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|010||2025-06-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "2a705cd66702350f",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|011||2025-06-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 011 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "b2e1dec4bd9151a0",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|011||2025-06-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "b2e1dec4bd9151a0",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2025|012||2025-06-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 012 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "ba102389ee287b8d",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2025|012||2025-06-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "ba102389ee287b8d",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|013||2025-07-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 013 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-07-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f0369ad8fdbb042e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|013||2025-07-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f0369ad8fdbb042e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|014||2025-08-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 014 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-08-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "4de6376d7c8aa2f5",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|014||2025-08-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "4de6376d7c8aa2f5",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|015||2025-08-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 015 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-08-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6af318bb5581c1b6",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|015||2025-08-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6af318bb5581c1b6",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|016||2025-09-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 016 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "8369f3d4668a3ef0",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|016||2025-09-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "8369f3d4668a3ef0",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2025|017||2025-09-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 017 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "26518ac9e1fbe0fc",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2025|017||2025-09-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "26518ac9e1fbe0fc",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|018||2025-10-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 018 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-10-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "1f2a9a8d09664479",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|018||2025-10-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "1f2a9a8d09664479",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|019||2025-10-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 019 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-10-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "55abd75ceb62d498",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|019||2025-10-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "55abd75ceb62d498",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|020||2025-11-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 020 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-11-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "a72a38cc0b08ae35",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|020||2025-11-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "a72a38cc0b08ae35",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||DE111111117|F2025|021||2025-11-10",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 021 · BEISPIEL GMBH",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-11-10",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "8442141df32f847f",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||DE111111117|F2025|021||2025-11-10",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "8442141df32f847f",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2025|022||2025-12-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 022 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "ff8e4dee6a518db2",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2025|022||2025-12-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "ff8e4dee6a518db2",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2025|023||2025-12-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 023 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "9d6752609c584f94",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2025|023||2025-12-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "9d6752609c584f94",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2025|024||2025-12-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2025 024 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "aee5cb0633a5bac4",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2025|024||2025-12-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "aee5cb0633a5bac4",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2501||2025-01-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2501 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-01-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "b2014115109fbc72",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2501||2025-01-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "b2014115109fbc72",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25010417||2025-01-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25010417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-01-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6a66bc89525abf23",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25010417||2025-01-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6a66bc89525abf23",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-01||2025-01-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-01 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-01-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "110273317ea1671b",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-01||2025-01-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "110273317ea1671b",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2502||2025-02-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2502 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "9b0ec8954d816503",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2502||2025-02-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "9b0ec8954d816503",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25020417||2025-02-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25020417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6b9e05bb6861f295",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25020417||2025-02-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6b9e05bb6861f295",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-02||2025-02-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-02 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "d2145d12d5e47191",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-02||2025-02-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "d2145d12d5e47191",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2503||2025-03-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2503 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "4b1490e724c6cd3a",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2503||2025-03-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "4b1490e724c6cd3a",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25030417||2025-03-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25030417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f3a0c1899f46e8b3",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25030417||2025-03-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f3a0c1899f46e8b3",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-03||2025-03-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-03 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "0aec68a27845e74f",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-03||2025-03-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "0aec68a27845e74f",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/25/03||2025-03-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/25/03 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-03-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "fb6ef416e19668ff",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/25/03||2025-03-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "fb6ef416e19668ff",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2504||2025-04-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2504 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-04-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "fedd5ddaa03a0154",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2504||2025-04-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "fedd5ddaa03a0154",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25040417||2025-04-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25040417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-04-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "c594eb8b8e1edbda",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25040417||2025-04-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "c594eb8b8e1edbda",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-04||2025-04-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-04 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-04-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5b262278ce139b88",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-04||2025-04-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5b262278ce139b88",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2505||2025-05-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2505 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-05-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "7a7a9a156a76ebef",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2505||2025-05-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "7a7a9a156a76ebef",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25050417||2025-05-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25050417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-05-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "bdfdd9ada8fb7c37",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25050417||2025-05-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "bdfdd9ada8fb7c37",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-05||2025-05-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-05 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-05-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "da5d118643815e2f",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-05||2025-05-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "da5d118643815e2f",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2506||2025-06-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2506 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "dc4bf1797ec014d0",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2506||2025-06-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "dc4bf1797ec014d0",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25060417||2025-06-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25060417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "9cf47e317f51d813",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25060417||2025-06-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "9cf47e317f51d813",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-06||2025-06-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-06 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "86d62f381e10b976",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-06||2025-06-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "86d62f381e10b976",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/25/06||2025-06-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/25/06 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-06-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "9d4d9193f968365e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/25/06||2025-06-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "9d4d9193f968365e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2507||2025-07-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2507 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-07-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "4c487a60128e0f20",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2507||2025-07-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "4c487a60128e0f20",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25070417||2025-07-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25070417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-07-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "d4aed06ab6b0a6cd",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25070417||2025-07-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "d4aed06ab6b0a6cd",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-07||2025-07-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-07 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-07-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "c680185ab1d3d9fc",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-07||2025-07-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "c680185ab1d3d9fc",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2508||2025-08-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2508 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-08-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e61fcac8b50db71e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2508||2025-08-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e61fcac8b50db71e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25080417||2025-08-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25080417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-08-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "47e52dfffe68815b",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25080417||2025-08-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "47e52dfffe68815b",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-08||2025-08-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-08 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-08-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "200f2bc72358b304",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-08||2025-08-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "200f2bc72358b304",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2509||2025-09-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2509 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6df29ff77afb457d",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2509||2025-09-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6df29ff77afb457d",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25090417||2025-09-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25090417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "1ffab38686dc64fc",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25090417||2025-09-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "1ffab38686dc64fc",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-09||2025-09-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-09 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "c9e4a78eefd585d4",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-09||2025-09-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "c9e4a78eefd585d4",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/25/09||2025-09-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/25/09 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "92a89c510f33e87a",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/25/09||2025-09-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "92a89c510f33e87a",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2510||2025-10-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2510 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-10-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5980e7f119c4a9c7",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2510||2025-10-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5980e7f119c4a9c7",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25100417||2025-10-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25100417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-10-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "dc51fc0f38c60f4e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25100417||2025-10-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "dc51fc0f38c60f4e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-10||2025-10-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-10 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-10-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "67ed7e4df77ca7b5",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-10||2025-10-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "67ed7e4df77ca7b5",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2511||2025-11-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2511 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-11-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "92e8cbbe55cc3b78",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2511||2025-11-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "92e8cbbe55cc3b78",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25110417||2025-11-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25110417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-11-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f12f1c5920c84390",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25110417||2025-11-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f12f1c5920c84390",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-11||2025-11-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-11 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-11-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5f30a9beaaabb07f",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-11||2025-11-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5f30a9beaaabb07f",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2512||2025-12-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2512 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "d6ab9106422bc811",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2512||2025-12-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "d6ab9106422bc811",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T25120417||2025-12-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T25120417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "11eb2274cd584de4",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T25120417||2025-12-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "11eb2274cd584de4",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2025-12||2025-12-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2025-12 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "25d467d8b8aeafc8",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2025-12||2025-12-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "25d467d8b8aeafc8",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/25/12||2025-12-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/25/12 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-12-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "358a117c45ba25a6",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/25/12||2025-12-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "358a117c45ba25a6",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000015|||P-25-0092||2025-02-18",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto P-25-0092 · PAPELERÍA EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-02-18",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5d5d63302792f40a",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000015|||P-25-0092||2025-02-18",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5d5d63302792f40a",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000014|||INF-2025-0780||2025-09-22",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2025,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto INF-2025-0780 · INFORMÁTICA DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2025-09-22",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "2ad935693862ca67",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000014|||INF-2025-0780||2025-09-22",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "2ad935693862ca67",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|001||2026-01-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 001 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-01-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5c39aed3c4d55e2e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|001||2026-01-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5c39aed3c4d55e2e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|002||2026-02-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 002 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "2cbc32c8fbccd9bb",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|002||2026-02-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "2cbc32c8fbccd9bb",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2026|003||2026-02-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 003 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f5dad3f3114a1084",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2026|003||2026-02-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f5dad3f3114a1084",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|004||2026-03-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 004 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e32f45f2e5052ac7",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|004||2026-03-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e32f45f2e5052ac7",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2026|005||2026-03-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 005 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "8966524296426e2e",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2026|005||2026-03-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "8966524296426e2e",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|006||2026-04-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 006 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "4d437de6561aaa65",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|006||2026-04-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "4d437de6561aaa65",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2026|007||2026-04-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 007 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "b3efdcfe515ee3af",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2026|007||2026-04-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "b3efdcfe515ee3af",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|008||2026-05-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 008 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-05-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "8f05a196fcf251d3",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|008||2026-05-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "8f05a196fcf251d3",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|009||2026-06-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 009 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "28f8b44861881262",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|009||2026-06-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "28f8b44861881262",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2026|010||2026-06-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 010 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "177214c7254f74d4",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2026|010||2026-06-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "177214c7254f74d4",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2026|011||2026-06-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 011 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "d8877e9510d9272b",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2026|011||2026-06-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "d8877e9510d9272b",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|012||2026-07-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 012 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-07-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "0cb04d6ea716b244",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|012||2026-07-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "0cb04d6ea716b244",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|013||2026-08-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 013 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-08-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "3b687f39097a1d99",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|013||2026-08-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "3b687f39097a1d99",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2026|014||2026-08-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 014 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-08-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "66afedf7402c78fb",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000001|F2026|014||2026-08-15",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "66afedf7402c78fb",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|015||2026-09-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 015 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-09-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6737748ea14591d2",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||F00000003|F2026|015||2026-09-28",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6737748ea14591d2",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000002|F2026|016||2026-09-20",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 016 · ESTUDIO DEMO SLP",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-09-20",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "645c889d4fd0010d",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "ingreso||B00000002|F2026|016||2026-09-20",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "645c889d4fd0010d",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||F00000003|F2026|017||2026-10-28",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 017 · COOPERATIVA FICTICIA S.COOP.",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-28",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "75b95bc44676009e",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||B00000001|F2026|018||2026-10-15",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 018 · TALLERES EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-15",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e9a5473effc102c8",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "ingreso||DE111111117|F2026|019||2026-10-10",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Ingreso F2026 019 · BEISPIEL GMBH",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-10",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "ab42a0e9aebd3a51",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2601||2026-01-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2601 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-01-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "1a655048629402de",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2601||2026-01-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "1a655048629402de",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26010417||2026-01-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26010417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-01-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "7d8b632789c5366a",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26010417||2026-01-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "7d8b632789c5366a",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-01||2026-01-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-01 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-01-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "c7a9f9c984cf76ca",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-01||2026-01-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "c7a9f9c984cf76ca",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2602||2026-02-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2602 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e7b60a2f5ffaeeea",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2602||2026-02-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e7b60a2f5ffaeeea",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26020417||2026-02-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26020417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "91cba4c7ba12fb66",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26020417||2026-02-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "91cba4c7ba12fb66",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-02||2026-02-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-02 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "4452bfa1832e7942",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-02||2026-02-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "4452bfa1832e7942",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2603||2026-03-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2603 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "06c7411b476dc264",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2603||2026-03-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "06c7411b476dc264",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26030417||2026-03-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26030417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5625a4c9622da61a",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26030417||2026-03-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5625a4c9622da61a",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-03||2026-03-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-03 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "ce51c298fd46ab46",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-03||2026-03-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "ce51c298fd46ab46",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/26/03||2026-03-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/26/03 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-03-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f77e89ff8a4b8617",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/26/03||2026-03-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f77e89ff8a4b8617",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2604||2026-04-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2604 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "3002a7f9b98820b8",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2604||2026-04-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "3002a7f9b98820b8",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26040417||2026-04-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26040417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "bc7e49bdbdf162b3",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26040417||2026-04-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "bc7e49bdbdf162b3",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-04||2026-04-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-04 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "3d9a14f11d5d57f9",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-04||2026-04-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "3d9a14f11d5d57f9",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2605||2026-05-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2605 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-05-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "3e56344e5137e4b6",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2605||2026-05-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "3e56344e5137e4b6",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26050417||2026-05-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26050417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-05-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "3988e8f4ec4835bf",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26050417||2026-05-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "3988e8f4ec4835bf",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-05||2026-05-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-05 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-05-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "a58f8b3bb1895462",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-05||2026-05-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "a58f8b3bb1895462",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2606||2026-06-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2606 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e957ae1c676cabdd",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2606||2026-06-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e957ae1c676cabdd",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26060417||2026-06-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26060417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "e90f3abeb13a43e1",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26060417||2026-06-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "e90f3abeb13a43e1",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-06||2026-06-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-06 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "6791b4385a53c974",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-06||2026-06-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "6791b4385a53c974",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/26/06||2026-06-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/26/06 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-06-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "a7cb829cae2d5c92",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/26/06||2026-06-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "a7cb829cae2d5c92",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2607||2026-07-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2607 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-07-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "b6905f3e01909675",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2607||2026-07-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "b6905f3e01909675",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26070417||2026-07-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26070417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-07-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "caa63cd3d32d8d28",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26070417||2026-07-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "caa63cd3d32d8d28",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-07||2026-07-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-07 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-07-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "0e59bd306c404e54",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-07||2026-07-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "0e59bd306c404e54",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2608||2026-08-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2608 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-08-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "98722eb5daa375b3",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2608||2026-08-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "98722eb5daa375b3",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26080417||2026-08-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26080417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-08-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "50d951c81b06a8e5",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26080417||2026-08-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "50d951c81b06a8e5",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-08||2026-08-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-08 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-08-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "5e98ad0ae6ba1a89",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000016|||PM-2026-08||2026-08-12",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "5e98ad0ae6ba1a89",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2609||2026-09-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2609 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-09-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "432b05835614e0f9",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000012|||C-2609||2026-09-01",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "432b05835614e0f9",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26090417||2026-09-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26090417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-09-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "55a2b8eb4ddc07a3",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|A00000013|||T26090417||2026-09-05",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "55a2b8eb4ddc07a3",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000011|||G/26/09||2026-09-30",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto G/26/09 · GESTORÍA MODELO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-09-30",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "98fa102767ebfb75",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000011|||G/26/09||2026-09-30",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "98fa102767ebfb75",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000012|||C-2610||2026-10-01",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto C-2610 · ESPACIO COMPARTIDO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-01",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "fe0099cc2de6b26d",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|A00000013|||T26100417||2026-10-05",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto T26100417 · TELEFONÍA INVENTADA SA",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-05",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "016a8ff5e1fb1604",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000016|||PM-2026-10||2026-10-12",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto PM-2026-10 · PROGRAMAS DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-10-12",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "de7788801acce5b7",
+      "tratamiento": null,
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000015|||P-26-0092||2026-02-18",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto P-26-0092 · PAPELERÍA EJEMPLO SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-02-18",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "f27f0e07213155a5",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000015|||P-26-0092||2026-02-18",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "f27f0e07213155a5",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    },
+    {
+      "objeto": "justificante",
+      "clave": "gasto|B00000014|||INF-2026-0311||2026-04-09",
+      "gravedad": "media",
+      "impacto": "",
+      "grupo_comparacion": "",
+      "ejercicio": 2026,
+      "periodo": "",
+      "modelo": "",
+      "titulo": "Gasto INF-2026-0311 · INFORMÁTICA DE MUESTRA SL",
+      "detalle": "Sin PDF: no hay justificante en el archivo para esta anotación.",
+      "fecha": "2026-04-09",
+      "estado": "sin_pdf",
+      "desde": "",
+      "huella": "48556b3d51a7400c",
+      "tratamiento": {
+        "objeto": "justificante",
+        "clave": "gasto|B00000014|||INF-2026-0311||2026-04-09",
+        "estado": "aceptada",
+        "nota": "Factura en papel, guardada en el archivador.",
+        "huella": "48556b3d51a7400c",
+        "actualizado_el": "2026-11-25",
+        "historial": [
+          {
+            "estado": "aceptada",
+            "nota": "Factura en papel, guardada en el archivador.",
+            "fecha": "2026-11-25"
+          }
+        ]
+      },
+      "desfasado": false
+    }
+  ],
+  "resueltas": [],
+  "periodos": [
+    {
+      "modelo": "349",
+      "ejercicio": 2025,
+      "periodo": "1T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2025,
+      "periodo": "2T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2025 009. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan."
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2025,
+      "periodo": "2T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2025,
+      "periodo": "3T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2025,
+      "periodo": "4T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2025 021. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan."
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2025,
+      "periodo": "4T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "390",
+      "ejercicio": 2025,
+      "periodo": "ANUAL",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "El 390 arrastra operaciones que el 303 no recompone: sus casillas y el resultado anual requieren revisión."
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "El plazo terminó el 27/04/2026 y no hay 303 en el archivo."
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2026,
+      "periodo": "1T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "El plazo terminó el 27/07/2026 y no hay 303 en el archivo."
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2026,
+      "periodo": "2T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2026,
+      "periodo": "3T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "El plazo terminó el 26/10/2026 y no hay 303 en el archivo."
+    },
+    {
+      "modelo": "349",
+      "ejercicio": 2026,
+      "periodo": "3T",
+      "pendientes": 0,
+      "altas": 0,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": true,
+      "primero": ""
+    },
+    {
+      "modelo": "303",
+      "ejercicio": 2026,
+      "periodo": "4T",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "1 operación fuera del alcance del régimen general o sin datos suficientes: F2026 019. Se excluyen de la liquidación; el resultado está incompleto. Revisar claves IVA, identidad, tipo de factura, inversión del sujeto pasivo, exenciones, recargos y criterio de caja. La prorrata y los cobros/pagos de caja no se calculan."
+    },
+    {
+      "modelo": "390",
+      "ejercicio": 2026,
+      "periodo": "ANUAL",
+      "pendientes": 1,
+      "altas": 1,
+      "medias": 0,
+      "aceptados": 0,
+      "cubiertos": 0,
+      "cerrado": false,
+      "primero": "El 390 arrastra operaciones que el 303 no recompone: sus casillas y el resultado anual requieren revisión."
+    }
+  ]
+}

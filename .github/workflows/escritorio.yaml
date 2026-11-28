@@ -1,0 +1,129 @@
+name: Escritorio de Kuestor
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión ya publicada a la que adjuntar los instaladores (vX.Y.Z)
+        required: true
+concurrency:
+  group: escritorio-${{ inputs.version }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  VERSION: ${{ inputs.version }}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: La versión existe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$VERSION no es vX.Y.Z"; exit 1; }
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null
+
+  instalador:
+    needs: comprobar
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sistema: macos-latest
+            objetivo: aarch64-apple-darwin
+            paquetes: dmg/*.dmg
+          - sistema: macos-latest
+            objetivo: x86_64-apple-darwin
+            paquetes: dmg/*.dmg
+          - sistema: windows-latest
+            objetivo: x86_64-pc-windows-msvc
+            paquetes: nsis/*.exe msi/*.msi
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.version }}
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.objetivo }}
+      - name: Dependencias
+        shell: bash
+        run: |
+          pnpm --dir panel install --frozen-lockfile
+          pnpm --dir escritorio install --frozen-lockfile
+      - name: Panel, plantillas y servidor
+        shell: bash
+        run: pnpm --dir escritorio preparar "${{ matrix.objetivo }}"
+      - name: Instalador
+        shell: bash
+        run: pnpm --dir escritorio tauri build --target "${{ matrix.objetivo }}"
+      - name: Adjuntar a la versión
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: escritorio/src-tauri/target/${{ matrix.objetivo }}/release/bundle
+        run: |
+          ficheros=()
+          for patron in ${{ matrix.paquetes }}; do
+            encontrados=()
+            while IFS= read -r fichero; do encontrados+=("$fichero"); done < <(compgen -G "$patron" || true)
+            [ ${#encontrados[@]} -eq 1 ] || { echo "::error::Se esperaba un fichero $patron y hay ${#encontrados[@]}"; exit 1; }
+            ficheros+=("${encontrados[@]}")
+          done
+          gh release upload "$VERSION" "${ficheros[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+
+  fuentes:
+    needs: comprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.version }}
+          persist-credentials: false
+      - name: Fuentes de Poppler y FreeType
+        env:
+          KUESTOR_RAIZ: ${{ github.workspace }}
+        run: sh tools/poppler-wasm/package-source.sh "$RUNNER_TEMP/fuentes"
+      - name: Adjuntar a la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$VERSION" "$RUNNER_TEMP/fuentes/kuestor-poppler-source-22.12.0.tar.gz" --clobber --repo "$GITHUB_REPOSITORY"
+
+  completa:
+    needs: [instalador, fuentes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: La versión tiene todos sus instaladores
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ficheros=$(gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          echo "$ficheros"
+          falta=0
+          for patron in '_aarch64\.dmg$' '_x64\.dmg$' '_x64-setup\.exe$' '_x64_.*\.msi$' '^kuestor-poppler-source-.*\.tar\.gz$'; do
+            grep -qE "$patron" <<<"$ficheros" || { echo "::error::Falta en $VERSION un fichero que encaje con $patron"; falta=1; }
+          done
+          exit $falta
