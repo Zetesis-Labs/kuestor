@@ -55,10 +55,10 @@ const NATIVE_SELECT =
 
 const VARIANTE: Record<
   EstadoAjuste,
-  "default" | "secondary" | "destructive" | "outline"
+  "aviso" | "exito" | "destructive" | "outline"
 > = {
-  pendiente: "default",
-  aplicado: "secondary",
+  pendiente: "aviso",
+  aplicado: "exito",
   sin_ajuste: "outline",
   no_vale: "destructive",
   sin_factura: "destructive",

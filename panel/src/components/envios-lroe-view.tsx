@@ -176,7 +176,7 @@ export function EnviosLroeView() {
           <Button
             type="button"
             variant="link"
-            className={`h-auto justify-start px-0 ${pending.pendientes.length ? "text-destructive" : ""}`}
+            className={`h-auto justify-start px-0 ${pending.pendientes.length ? "text-destructive" : "text-exito"}`}
             onClick={() => navigate("discrepancias", "cola")}
           >
             {pending.pendientes.length
@@ -245,10 +245,10 @@ export function EnviosLroeView() {
                         </Badge>
                       )}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-right font-mono tabular-nums">
                       {shipment.registros}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-right font-mono tabular-nums">
                       {shipment.cambios || "—"}
                     </TableCell>
                     <TableCell>
@@ -603,12 +603,35 @@ function FichaEnvio({
           Revisar bien rechazado
         </Button>
       )}
-      {reintentoAltaBien && data.reintentables && data.reintentables.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {data.peticion && <a href={fileUrl(`${carpeta}/${data.peticion}`)} target="_blank" rel="noreferrer" className="underline underline-offset-4">Abrir petición original rechazada</a>}
-          <Button type="button" variant="outline" onClick={() => ir({ ejercicio: Number(ejercicio), pagina: "libro", seccion: "bienes" })}>Preparar nueva alta del {subcapitulo}</Button>
-        </div>
-      )}
+      {reintentoAltaBien &&
+        data.reintentables &&
+        data.reintentables.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {data.peticion && (
+              <a
+                href={fileUrl(`${carpeta}/${data.peticion}`)}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
+                Abrir petición original rechazada
+              </a>
+            )}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                ir({
+                  ejercicio: Number(ejercicio),
+                  pagina: "libro",
+                  seccion: "bienes",
+                })
+              }
+            >
+              Preparar nueva alta del {subcapitulo}
+            </Button>
+          </div>
+        )}
       {historial.length > 0 && (
         <div className="flex flex-col gap-3 border-t pt-3">
           <h3 className="font-medium">Historial de consultas del resultado</h3>

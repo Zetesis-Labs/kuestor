@@ -26,7 +26,7 @@ import {
 
 const PROXIMAS_VISIBLES = 4
 
-const TONO_PLAZO = "border-amber-500/50 text-amber-700 dark:text-amber-400"
+const TONO_PLAZO = "border-aviso/50 text-aviso"
 
 export function CalendarioView() {
   const { data, error } = useLoad(
@@ -108,7 +108,7 @@ function Vencimientos({ calendario }: { calendario: Calendario }) {
             <Card
               key={clave(v)}
               size="sm"
-              className="border border-amber-500/50 bg-amber-500/5"
+              className="border border-aviso/50 bg-aviso-fondo"
             >
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
@@ -120,16 +120,16 @@ function Vencimientos({ calendario }: { calendario: Calendario }) {
                   </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">{v.nombre}</p>
-                <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
+                <p className="text-sm font-medium text-aviso">
                   {textoPlazo(v)}
                 </p>
                 {v.plazo_fuente && (
-                  <p className="break-all text-xs text-muted-foreground">
+                  <p className="text-xs break-all text-muted-foreground">
                     Fuente del plazo: {v.plazo_fuente}
                   </p>
                 )}
                 {v.calendario_fuente && (
-                  <p className="break-all text-xs text-muted-foreground">
+                  <p className="text-xs break-all text-muted-foreground">
                     Fuente de días inhábiles: {v.calendario_fuente}
                   </p>
                 )}
@@ -238,12 +238,12 @@ function Fila({ v }: { v: Vencimiento }) {
         </span>
       )}
       {v.plazo_fuente && (
-        <span className="break-all text-xs text-muted-foreground">
+        <span className="text-xs break-all text-muted-foreground">
           Fuente del plazo: {v.plazo_fuente}
         </span>
       )}
       {v.calendario_fuente && (
-        <span className="break-all text-xs text-muted-foreground">
+        <span className="text-xs break-all text-muted-foreground">
           Fuente de días inhábiles: {v.calendario_fuente}
         </span>
       )}

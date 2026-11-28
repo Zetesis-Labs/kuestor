@@ -114,7 +114,7 @@ export function HomeView() {
           >
             <CardHeader>
               <CardDescription>Última importación</CardDescription>
-              <CardTitle className="text-xl tabular-nums">
+              <CardTitle className="font-mono text-xl tabular-nums">
                 {formatDate(report.fecha)}
               </CardTitle>
               <CardDescription>
@@ -221,7 +221,7 @@ function QuarterCard({ quarter }: { quarter: QuarterSummary }) {
         <Detalle clave="inicio-trimestres" titulo="Detalle">
           <div className="flex flex-col gap-2">
             <p
-              className={`text-sm ${quarter.comparacion.tono === "error" ? "text-destructive" : quarter.comparacion.tono === "aviso" ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}
+              className={`text-sm ${quarter.comparacion.tono === "error" ? "text-destructive" : quarter.comparacion.tono === "aviso" ? "text-aviso" : "text-muted-foreground"}`}
             >
               {quarter.desde_390 && "Comparación anual del 390: "}
               {quarter.comparacion.texto}

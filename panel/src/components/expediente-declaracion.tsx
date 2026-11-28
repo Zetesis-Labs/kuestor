@@ -443,7 +443,7 @@ export function ExpedienteDeclaracion({
               variant="outline"
               className={
                 version.estado.estado === "verificado"
-                  ? "border-emerald-500/50 text-emerald-700"
+                  ? "border-exito/50 text-exito"
                   : ""
               }
             >
@@ -451,7 +451,7 @@ export function ExpedienteDeclaracion({
             </Badge>
           </div>
           {version.estado.actual_difiere && (
-            <p className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm">
+            <p className="rounded-md border border-aviso/30 bg-aviso-fondo p-3 text-sm">
               El cálculo actual ha cambiado. Esta versión conserva las cifras y
               fuentes de su preparación.
             </p>
@@ -633,7 +633,7 @@ export function ExpedienteDeclaracion({
                 )}
                 {version.estado.ultimo_intento &&
                   !version.estado.ultimo_intento.contraste?.verificado && (
-                    <div className="rounded-md border border-amber-500/30 p-3 text-sm">
+                    <div className="rounded-md border border-aviso/30 p-3 text-sm">
                       <p className="font-medium">
                         Último contraste pendiente ·{" "}
                         {fecha(version.estado.ultimo_intento.momento)}

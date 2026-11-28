@@ -270,13 +270,13 @@ function MonthLine({ month, total }: { month: MonthRow; total?: boolean }) {
           </span>
         )}
       </TableCell>
-      <TableCell className={`text-right tabular-nums ${tone}`}>
+      <TableCell className={`text-right font-mono tabular-nums ${tone}`}>
         {month.ingresos.n || "—"}
       </TableCell>
       {cell(month.ingresos.base)}
       {cell(month.ingresos.cuota)}
       {cell(month.ingresos.retencion)}
-      <TableCell className={`text-right tabular-nums ${tone}`}>
+      <TableCell className={`text-right font-mono tabular-nums ${tone}`}>
         {month.gastos.n || "—"}
       </TableCell>
       {cell(month.gastos.base)}

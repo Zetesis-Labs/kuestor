@@ -30,6 +30,14 @@ al aviso BSD de la traducción. El `Dockerfile` instala este directorio en
 | FreeType | 2.13.2 | `freetype/LICENSE.TXT`, `freetype/GPLv2.TXT` | Dependencia estática de Poppler WASM; se usa la opción GPLv2-or-later y se distribuye bajo GPLv3. |
 | wazero | 1.12.0 | `github.com/tetratelabs/wazero/v1.12.0/LICENSE` | Apache-2.0, enlazado solo con `kuestor_escritorio`; ASF documenta compatibilidad con GPLv3. |
 
+Las fuentes del panel se empaquetan en sus ficheros compilados, en la imagen y en el escritorio:
+
+| Fuente | Paquete | Versión | Aviso |
+| --- | --- | --- | --- |
+| Inter | `@fontsource-variable/inter` | 5.3.0 | `fuentes/inter/LICENSE` (SIL Open Font License 1.1) |
+| Manrope | `@fontsource-variable/manrope` | 5.3.0 | `fuentes/manrope/LICENSE` (SIL Open Font License 1.1) |
+| IBM Plex Mono | `@fontsource/ibm-plex-mono` | 5.3.0 | `fuentes/ibm-plex-mono/LICENSE` (SIL Open Font License 1.1) |
+
 La receta reproducible y el generador de fuentes para adjuntar a cada versión
 están en `tools/poppler-wasm/`. El ejecutable de escritorio se distribuye bajo
 GPLv3, como el resto de la aplicación (ADR 0021). Cada versión publicada adjunta

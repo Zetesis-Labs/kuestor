@@ -9,7 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
+import {
+  ChartContainer,
+  ChartTooltip,
+  type ChartConfig,
+} from "@/components/ui/chart"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
@@ -70,9 +74,7 @@ export function ResumenLibro({ year }: { year: YearSummary }) {
   const sinFactura = sinFacturaPorMes(todos.flat().map(anotacion))
   const conceptos = [
     ...new Set(
-      anotaciones
-        .filter((a) => a.subcapitulo === "2.2")
-        .map((a) => a.concepto)
+      anotaciones.filter((a) => a.subcapitulo === "2.2").map((a) => a.concepto)
     ),
   ]
 
@@ -104,7 +106,9 @@ function Ranking({
   descripcion: string
   ranking: RankingContrapartes
 }) {
-  const filas = ranking.otros ? [...ranking.lista, ranking.otros] : ranking.lista
+  const filas = ranking.otros
+    ? [...ranking.lista, ranking.otros]
+    : ranking.lista
   const maximo = Math.max(...filas.map((f) => f.baseCentimos), 1)
   return (
     <Card>
@@ -114,7 +118,9 @@ function Ranking({
       </CardHeader>
       <CardContent className="px-0">
         {filas.length === 0 ? (
-          <p className="px-4 text-sm text-muted-foreground">Sin registros en el ejercicio.</p>
+          <p className="px-4 text-sm text-muted-foreground">
+            Sin registros en el ejercicio.
+          </p>
         ) : (
           <Table>
             <TableHeader>
@@ -128,7 +134,12 @@ function Ranking({
             </TableHeader>
             <TableBody>
               {filas.map((f) => (
-                <FilaRanking key={f.clave} f={f} maximo={maximo} total={ranking.totalCentimos} />
+                <FilaRanking
+                  key={f.clave}
+                  f={f}
+                  maximo={maximo}
+                  total={ranking.totalCentimos}
+                />
               ))}
             </TableBody>
           </Table>
@@ -156,7 +167,9 @@ function FilaRanking({
           {f.nombre}
         </span>
         {f.nif && (
-          <span className="block font-mono text-xs text-muted-foreground">{f.nif}</span>
+          <span className="block font-mono text-xs text-muted-foreground">
+            {f.nif}
+          </span>
         )}
       </TableCell>
       <TableCell>
@@ -167,7 +180,7 @@ function FilaRanking({
               style={{ width: `${ancho}%` }}
             />
           </span>
-          <span className="w-11 text-right font-mono text-xs tabular-nums text-muted-foreground">
+          <span className="w-11 text-right font-mono text-xs text-muted-foreground tabular-nums">
             {porcentaje(f.baseCentimos, total)}%
           </span>
         </span>
@@ -178,7 +191,9 @@ function FilaRanking({
       <TableCell className="text-right font-mono tabular-nums">
         {formatEuros(f.cuotaCentimos)}
       </TableCell>
-      <TableCell className="pr-4 text-right tabular-nums">{f.n}</TableCell>
+      <TableCell className="pr-4 text-right font-mono tabular-nums">
+        {f.n}
+      </TableCell>
     </TableRow>
   )
 }
@@ -200,7 +215,9 @@ function SinFactura({
       <Card>
         <CardHeader>
           <CardTitle>Gastos sin factura (2.2)</CardTitle>
-          <CardDescription>No hay anotaciones del subcapítulo 2.2 en el LROE.</CardDescription>
+          <CardDescription>
+            No hay anotaciones del subcapítulo 2.2 en el LROE.
+          </CardDescription>
         </CardHeader>
       </Card>
     )
@@ -229,8 +246,18 @@ function SinFactura({
         <ChartContainer config={SIN_FACTURA} className="h-56 w-full">
           <BarChart data={filas} margin={{ left: 8, right: 8 }}>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="mes" tickLine={false} axisLine={false} interval={2} />
-            <YAxis tickLine={false} axisLine={false} width={72} tickFormatter={euros} />
+            <XAxis
+              dataKey="mes"
+              tickLine={false}
+              axisLine={false}
+              interval={2}
+            />
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              width={72}
+              tickFormatter={euros}
+            />
             <ChartTooltip
               cursor={{ fill: "var(--muted)" }}
               content={({ active, payload, label }) => {
@@ -239,15 +266,24 @@ function SinFactura({
                 return (
                   <div className="rounded-lg border bg-background p-2 text-xs shadow-sm">
                     <p className="font-medium">{String(label)}</p>
-                    <p className="font-mono tabular-nums">{euros(Number(payload[0].value ?? 0))}</p>
+                    <p className="font-mono tabular-nums">
+                      {euros(Number(payload[0].value ?? 0))}
+                    </p>
                     <p className="text-muted-foreground">
-                      {fila?.n === 1 ? "1 anotación" : `${fila?.n ?? 0} anotaciones`}
+                      {fila?.n === 1
+                        ? "1 anotación"
+                        : `${fila?.n ?? 0} anotaciones`}
                     </p>
                   </div>
                 )
               }}
             />
-            <Bar dataKey="total" fill="var(--color-total)" radius={3} maxBarSize={24} />
+            <Bar
+              dataKey="total"
+              fill="var(--color-total)"
+              radius={3}
+              maxBarSize={24}
+            />
           </BarChart>
         </ChartContainer>
         <Table>
@@ -257,15 +293,19 @@ function SinFactura({
               <TableHead className="text-right">Anotaciones</TableHead>
               <TableHead className="text-right">Meses con anotación</TableHead>
               <TableHead className="text-right">Total</TableHead>
-              <TableHead className="text-right">Media por mes anotado</TableHead>
+              <TableHead className="text-right">
+                Media por mes anotado
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {serie.ejercicios.map((e) => (
               <TableRow key={e.ejercicio}>
                 <TableCell className="font-medium">{e.ejercicio}</TableCell>
-                <TableCell className="text-right tabular-nums">{e.n}</TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-right font-mono tabular-nums">
+                  {e.n}
+                </TableCell>
+                <TableCell className="text-right font-mono tabular-nums">
                   {e.mesesConAnotacion} de 12
                 </TableCell>
                 <TableCell className="text-right font-mono tabular-nums">
@@ -273,7 +313,9 @@ function SinFactura({
                 </TableCell>
                 <TableCell className="text-right font-mono tabular-nums">
                   {e.mesesConAnotacion
-                    ? formatEuros(Math.round(e.totalCentimos / e.mesesConAnotacion))
+                    ? formatEuros(
+                        Math.round(e.totalCentimos / e.mesesConAnotacion)
+                      )
                     : "—"}
                 </TableCell>
               </TableRow>
@@ -284,4 +326,3 @@ function SinFactura({
     </Card>
   )
 }
-
