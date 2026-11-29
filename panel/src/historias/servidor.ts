@@ -24,6 +24,8 @@ export type Simulacion = {
   otroObligado?: boolean
   fallan?: string[]
   sinConsultaLroe?: boolean
+  sinEjercicios?: boolean
+  sinCertificado?: boolean
 }
 
 const REVISIONES_DEL_LIBRO = [
@@ -100,6 +102,12 @@ function atender(url: URL, metodo: string) {
     )
   if (simulacion.fallan?.some((ruta) => url.pathname.startsWith(ruta)))
     return texto(500, "Fallo simulado del servidor")
+  if (simulacion.sinEjercicios && url.pathname === "/archivo/datos/indice.json")
+    return json({ ejercicios: [], conjuntos: [], limites: [] })
+  if (simulacion.sinCertificado && url.pathname === "/archivo/lroe/certificado")
+    return json({ certificado: null })
+  if (simulacion.sinCertificado && url.pathname === "/archivo/lroe/contrasena")
+    return json({ guardada: false })
   const fichero = ficheroDeRespuesta(url.pathname, url.search.slice(1))
   const cuerpo = capturadas[`./instancia/${fichero}`]
   if (cuerpo === undefined)

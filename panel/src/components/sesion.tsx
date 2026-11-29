@@ -42,19 +42,35 @@ export function AccesoProvider({
   )
 }
 
-export function BarraSesion() {
+export function BarraSesion({ fila = false }: { fila?: boolean }) {
   const acceso = useContext(AccesoContext)
   if (!acceso) return null
   const { sesion, elegirObligado, salir } = acceso
 
   return (
-    <div className="flex flex-col gap-2 px-2">
-      <span className="truncate text-sm font-medium">
+    <div
+      className={
+        fila
+          ? "flex flex-wrap items-center justify-end gap-3"
+          : "flex flex-col gap-2 px-2"
+      }
+    >
+      <span
+        className={
+          fila
+            ? "mr-auto truncate text-sm font-medium"
+            : "truncate text-sm font-medium"
+        }
+      >
         {etiquetaUsuario(sesion)}
       </span>
       {necesitaSelector(sesion) && (
         <Select value={sesion.obligado_activo} onValueChange={elegirObligado}>
-          <SelectTrigger size="sm" className="w-full" aria-label="Obligado">
+          <SelectTrigger
+            size="sm"
+            className={fila ? "w-64" : "w-full"}
+            aria-label="Obligado"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -67,7 +83,7 @@ export function BarraSesion() {
         </Select>
       )}
       <Button
-        variant="outline"
+        variant={fila ? "ghost" : "outline"}
         size="sm"
         className="justify-start"
         onClick={salir}

@@ -302,16 +302,338 @@ test("Volver entre secciones recupera el período 349 y su elemento", async ({
   ).toHaveValue("02")
 })
 
-test("una instancia sin ejercicios permite incorporar el primer libro", async ({ page }) => {
+async function sinEjercicios(page: Page) {
   await montar(page)
   await page.route("**/archivo/datos/indice.json", (ruta) =>
     ruta.fulfill({ json: { ejercicios: [], conjuntos: [], limites: [] } })
   )
+}
+
+async function elegirFicheros(page: Page, boton: string, nombres: string[]) {
+  const [selector] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    page.getByRole("button", { name: boton }).click(),
+  ])
+  await selector.setFiles(
+    nombres.map((name) => ({
+      name,
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from("contenido de prueba"),
+    }))
+  )
+}
+
+test("una instancia sin ejercicios trae el primer libro con las exportaciones de la sede", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
   await page.route("**/archivo/lroe/contrasena", (ruta) =>
     ruta.fulfill({ json: { guardada: false } })
   )
+  const subidas: { destino: string; nombre: string }[] = []
+  await page.route("**/ficheros/subir", (ruta) => {
+    const cuerpo = ruta.request().postDataBuffer()?.toString("utf8") ?? ""
+    const nombre = /filename="([^"]+)"/.exec(cuerpo)?.[1] ?? ""
+    const destino = /name="destino"\r\n\r\n([^\r]*)/.exec(cuerpo)?.[1] ?? ""
+    subidas.push({ destino, nombre })
+    return ruta.fulfill({
+      json: {
+        ruta: `${destino}${nombre}`,
+        clase: "original",
+        bytes: 19,
+        sha256: "0".repeat(64),
+      },
+    })
+  })
+  let importaciones = 0
+  await page.route("**/archivo/importar", (ruta) => {
+    importaciones += 1
+    return ruta.fulfill({ json: { resumen: ["Sin cambios en el libro."] } })
+  })
   await page.goto("/")
-  await expect(page.getByRole("heading", { name: "Primer ejercicio" })).toBeVisible()
-  await expect(page.getByRole("button", { name: "Subir", exact: true })).toBeVisible()
-  await expect(page.getByRole("button", { name: "Guardar certificado" })).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "Primer ejercicio" })
+  ).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: "Conectar y traer el libro" })
+  ).toBeVisible()
+
+  await elegirFicheros(page, "Elegir las exportaciones…", [
+    "libro de gastos.csv",
+  ])
+  await expect(
+    page.getByText("No conserva el nombre que le da la sede")
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Subir e importar" }).click()
+  await expect(page.getByRole("alert")).toContainText(
+    "«libro de gastos.csv» no conserva el nombre que le da la sede"
+  )
+  expect(subidas).toEqual([])
+
+  await elegirFicheros(page, "Elegir las exportaciones…", [
+    "2026 10 12 Gastos y facturas recibidas.csv",
+    "2026 10 12 Bienes.csv",
+  ])
+  await expect(
+    page.getByText("Gastos y facturas recibidas, exportada el 12/10/2026")
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Subir e importar" }).click()
+  await expect(page.getByText("Sin cambios en el libro.")).toBeVisible()
+  expect(subidas).toEqual([
+    {
+      destino: "originales/lroe/",
+      nombre: "2026 10 12 Gastos y facturas recibidas.csv",
+    },
+    { destino: "originales/lroe/", nombre: "2026 10 12 Bienes.csv" },
+  ])
+  expect(importaciones).toBe(1)
+})
+
+test("una instancia sin ejercicios trae el primer libro con el certificado", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
+  const llamadas: string[] = []
+  let guardada = false
+  await page.route("**/archivo/lroe/certificado", (ruta) => {
+    if (ruta.request().method() === "GET")
+      return ruta.fulfill({ json: { certificado: null } })
+    llamadas.push("certificado")
+    return ruta.fulfill({
+      json: {
+        certificado: {
+          obligado: {
+            nif: "12345678Z",
+            nombre: "Ana",
+            apellido1: "Prueba",
+            apellido2: "",
+          },
+          sujeto: "Prueba Ana - NIF 12345678Z",
+          emisor: "Autoridad de prueba",
+          caduca: "2029-01-31",
+        },
+      },
+    })
+  })
+  await page.route("**/archivo/lroe/contrasena", (ruta) => {
+    if (ruta.request().method() === "POST") {
+      llamadas.push("contrasena")
+      guardada = true
+    }
+    return ruta.fulfill({ json: { guardada } })
+  })
+  let consulta: unknown = null
+  await page.route("**/archivo/lroe/sincronizar", (ruta) => {
+    llamadas.push("sincronizar")
+    consulta = ruta.request().postDataJSON()
+    return ruta.fulfill({
+      json: { resumen: ["LROE 2026: sin anotaciones todavía."] },
+    })
+  })
+  await page.goto("/")
+  const conectar = page.getByRole("button", {
+    name: "Conectar y traer el libro",
+  })
+  await conectar.click()
+  await expect(page.getByRole("alert")).toHaveText(
+    "Elige el certificado (.p12 o .pfx)."
+  )
+
+  await elegirFicheros(page, "Elegir el certificado…", ["firma.p12"])
+  await expect(page.getByText("firma.p12")).toBeVisible()
+  await page.getByLabel("Contraseña del certificado").fill("clave de prueba")
+  await page
+    .getByRole("checkbox", { name: /Guardar la contraseña cifrada/ })
+    .check()
+  await conectar.click()
+  await expect(
+    page.getByText("LROE 2026: sin anotaciones todavía.")
+  ).toBeVisible()
+  expect(llamadas).toEqual(["certificado", "contrasena", "sincronizar"])
+  expect(consulta).toEqual({ contrasena: "clave de prueba" })
+  await expect(page.getByText("Prueba Ana - NIF 12345678Z")).toBeVisible()
+  await expect(
+    page.getByText("La contraseña está guardada cifrada en Kuestor.")
+  ).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: "Traer el libro" })
+  ).toBeVisible()
+})
+
+test("volver al certificado guardado no envía la contraseña tecleada para el nuevo", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
+  await page.route("**/archivo/lroe/certificado", (ruta) =>
+    ruta.fulfill({
+      json: {
+        certificado: {
+          obligado: {
+            nif: "12345678Z",
+            nombre: "Ana",
+            apellido1: "Prueba",
+            apellido2: "",
+          },
+          sujeto: "Prueba Ana - NIF 12345678Z",
+          emisor: "Autoridad de prueba",
+          caduca: "2029-01-31",
+        },
+      },
+    })
+  )
+  const guardados: unknown[] = []
+  await page.route("**/archivo/lroe/contrasena", (ruta) => {
+    if (ruta.request().method() === "POST")
+      guardados.push(ruta.request().postDataJSON())
+    return ruta.fulfill({ json: { guardada: true } })
+  })
+  let consulta: unknown = null
+  await page.route("**/archivo/lroe/sincronizar", (ruta) => {
+    consulta = ruta.request().postDataJSON()
+    return ruta.fulfill({
+      json: { resumen: ["LROE 2026: sin anotaciones todavía."] },
+    })
+  })
+  await page.goto("/")
+  await page.getByRole("button", { name: "Cambiar certificado" }).click()
+  await page.getByLabel("Contraseña del certificado").fill("la del nuevo")
+  await page
+    .getByRole("checkbox", { name: /Guardar la contraseña cifrada/ })
+    .check()
+  await page
+    .getByRole("button", { name: "Seguir con el certificado guardado" })
+    .click()
+  await page.getByRole("button", { name: "Traer el libro" }).click()
+  await expect(
+    page.getByText("LROE 2026: sin anotaciones todavía.")
+  ).toBeVisible()
+  expect(guardados).toEqual([])
+  expect(consulta).toEqual({ contrasena: "" })
+})
+
+test("si no se puede comprobar el certificado guardado no ofrece subir otro", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
+  let falla = true
+  await page.route("**/archivo/lroe/contrasena", (ruta) =>
+    falla
+      ? ruta.fulfill({ status: 500, body: "base caída" })
+      : ruta.fulfill({ json: { guardada: false } })
+  )
+  await page.goto("/")
+  await expect(page.getByRole("alert")).toContainText(
+    "No se ha podido comprobar si ya hay un certificado guardado: base caída"
+  )
+  await expect(
+    page.getByRole("button", { name: "Elegir el certificado…" })
+  ).toHaveCount(0)
+  falla = false
+  await page.getByRole("button", { name: "Reintentar" }).click()
+  await expect(
+    page.getByRole("button", { name: "Elegir el certificado…" })
+  ).toBeVisible()
+})
+
+test("lo traído sigue a la vista aunque la recarga no traiga ejercicios", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
+  await page.route("**/archivo/lroe/contrasena", (ruta) =>
+    ruta.fulfill({ json: { guardada: false } })
+  )
+  let indices = 0
+  await page.route("**/archivo/datos/indice.json", (ruta) => {
+    indices += 1
+    return ruta.fulfill({
+      json: { ejercicios: [], conjuntos: [], limites: [] },
+    })
+  })
+  await page.route("**/ficheros/subir", (ruta) =>
+    ruta.fulfill({
+      json: {
+        ruta: "originales/lroe/x.csv",
+        clase: "original",
+        bytes: 1,
+        sha256: "0".repeat(64),
+      },
+    })
+  )
+  await page.route("**/archivo/importar", (ruta) =>
+    ruta.fulfill({
+      json: {
+        resumen: ["Importación del 2026-11-29 registrada: 0 anotaciones."],
+      },
+    })
+  )
+  await page.goto("/")
+  await elegirFicheros(page, "Elegir las exportaciones…", [
+    "2026 10 12 Bienes.csv",
+  ])
+  await page.getByRole("button", { name: "Subir e importar" }).click()
+  await expect(
+    page.getByText("Importación del 2026-11-29 registrada: 0 anotaciones.")
+  ).toBeVisible()
+  expect(indices).toBe(2)
+  await expect(
+    page.getByRole("heading", { name: "Primer ejercicio" })
+  ).toBeVisible()
+})
+
+test("tras un fallo a mitad, lo ya subido sigue en la lista y no se repite", async ({
+  page,
+}) => {
+  await sinEjercicios(page)
+  await page.route("**/archivo/lroe/contrasena", (ruta) =>
+    ruta.fulfill({ json: { guardada: false } })
+  )
+  const subidas: string[] = []
+  let fallaBienes = true
+  await page.route("**/ficheros/subir", (ruta) => {
+    const cuerpo = ruta.request().postDataBuffer()?.toString("utf8") ?? ""
+    const nombre = /filename="([^"]+)"/.exec(cuerpo)?.[1] ?? ""
+    subidas.push(nombre)
+    if (nombre.includes("Bienes") && fallaBienes) {
+      fallaBienes = false
+      return ruta.fulfill({ status: 500, body: "almacén lleno" })
+    }
+    return ruta.fulfill({
+      json: {
+        ruta: `originales/lroe/${nombre}`,
+        clase: "original",
+        bytes: 1,
+        sha256: "0".repeat(64),
+      },
+    })
+  })
+  let importaciones = 0
+  await page.route("**/archivo/importar", (ruta) => {
+    importaciones += 1
+    return ruta.fulfill({ json: { resumen: ["Sin cambios en el libro."] } })
+  })
+  await page.goto("/")
+  await elegirFicheros(page, "Elegir las exportaciones…", [
+    "2026 10 12 Gastos y facturas recibidas.csv",
+    "2026 10 12 Bienes.csv",
+  ])
+  await page.getByRole("button", { name: "Subir e importar" }).click()
+  await expect(page.getByRole("alert")).toContainText(
+    "No se pudo subir «2026 10 12 Bienes.csv»: almacén lleno"
+  )
+  await elegirFicheros(page, "Elegir las exportaciones…", [
+    "2026 10 12 Bienes.csv",
+  ])
+  const lista = page.getByRole("list", { name: "Exportaciones elegidas" })
+  await expect(lista).toContainText(
+    "2026 10 12 Gastos y facturas recibidas.csv"
+  )
+  await expect(lista).toContainText("Subida; entra en la importación")
+  await page.getByRole("button", { name: "Subir e importar" }).click()
+  await expect(page.getByText("Sin cambios en el libro.")).toBeVisible()
+  expect(subidas).toEqual([
+    "2026 10 12 Gastos y facturas recibidas.csv",
+    "2026 10 12 Bienes.csv",
+    "2026 10 12 Bienes.csv",
+  ])
+  expect(importaciones).toBe(1)
 })

@@ -43,6 +43,16 @@ export const ArchivoQueNoAbre: Historia = {
   args: { ruta: "#/", fallan: ["/archivo/datos/indice.json"] },
 }
 
+export const PrimerEjercicio: Historia = {
+  name: "Primer ejercicio",
+  args: { ruta: "#/", sinEjercicios: true, sinCertificado: true },
+}
+
+export const PrimerEjercicioConCertificado: Historia = {
+  name: "Primer ejercicio con el certificado ya guardado",
+  args: { ruta: "#/", sinEjercicios: true },
+}
+
 export const VariosObligados: Historia = {
   name: "Usuario con varios obligados",
   args: { ...PANTALLAS.inicio, otroObligado: true },
