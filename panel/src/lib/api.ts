@@ -1,4 +1,5 @@
 import type { Sesion } from "./acceso.ts"
+import { cuerpoSubida, type RespuestaSubida } from "./subida.ts"
 import type { DataIndex, Sources } from "./types.ts"
 
 export function fileUrl(path: string) {
@@ -104,6 +105,19 @@ export function postJson<T>(path: string, body: unknown) {
 
 export function postForm<T>(path: string, form: FormData) {
   return post<T>(path, { headers: PANEL_HEADER, body: form })
+}
+
+export async function subirFichero(destino: string, fichero: File) {
+  const response = await fetch("/ficheros/subir", {
+    method: "POST",
+    headers: PANEL_HEADER,
+    credentials: "same-origin",
+    body: cuerpoSubida(destino, fichero),
+  })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(response, `No se pudo subir ${fichero.name}`)
+  return (await response.json()) as RespuestaSubida
 }
 
 export function borrar<T>(path: string) {
