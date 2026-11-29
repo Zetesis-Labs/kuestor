@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.11.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.10.0...v0.11.0) (2026-11-29)
+
+
+### Features
+
+* **lroe:** la sincronización consulta desde el ejercicio que se elija ([9d6b6e9](https://github.com/Zetesis-Labs/kuestor/commit/9d6b6e9b2d65e4561bc4dcf09a32230c5c771d84))
+* **panel:** la primera pantalla elige desde qué año traer el libro ([3fa802d](https://github.com/Zetesis-Labs/kuestor/commit/3fa802dc765f7ce8c54fd588b1bf95b372fe0c37))
+* **panel:** la primera pantalla ofrece dos formas claras de traer el libro ([1de111b](https://github.com/Zetesis-Labs/kuestor/commit/1de111ba4012b3581413d4398bb94286015cbaeb))
+
+
+### Bug Fixes
+
+* **estructurar:** un bien que el libro arrastra de otro año no abre ese ejercicio ([16ea0c1](https://github.com/Zetesis-Labs/kuestor/commit/16ea0c1e9071bc03dca11ef18f360192fbdbbc14))
+
 ## [0.10.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.9.1...v0.10.0) (2026-11-28)
 
 
