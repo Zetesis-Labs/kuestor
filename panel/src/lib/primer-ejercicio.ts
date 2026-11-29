@@ -58,3 +58,18 @@ export function problemaDeConexion(conexion: Conexion) {
     return "Escribe la contraseña del certificado."
   return null
 }
+
+export const EJERCICIOS_ANTERIORES = 10
+
+export const ANTERIORES_POR_DEFECTO = 4
+
+export function ejerciciosQueTraer(actual: number) {
+  return Array.from(
+    { length: EJERCICIOS_ANTERIORES + 1 },
+    (_, indice) => actual - indice
+  )
+}
+
+export function desdePorDefecto(actual: number) {
+  return actual - ANTERIORES_POR_DEFECTO
+}

@@ -47,7 +47,7 @@ El territorio es Bizkaia. El obligado nace con su árbol mínimo, sin datos de n
 
 Abre http://127.0.0.1:5180 y entra con el correo y la contraseña.
 
-1. **Primer ejercicio:** con la instalación vacía, el panel pide el libro del LROE. Con tu certificado, elige el `.p12`, escribe su contraseña y pulsa «Conectar y traer el libro»: Kuestor consulta en Batuz el ejercicio en curso. Para ejercicios anteriores, o sin certificado, descarga de la sede las exportaciones de ingresos, gastos y bienes y súbelas sin cambiarles el nombre con «Subir e importar». La contraseña del certificado se pide en cada consulta, salvo que elijas guardarla.
+1. **Primer ejercicio:** con la instalación vacía, el panel pide el libro del LROE. Con tu certificado, elige el `.p12`, escribe su contraseña y elige desde qué año traerlo (por defecto, los cuatro anteriores, los que Hacienda aún puede revisar) y pulsa «Conectar y traer el libro»: Kuestor consulta en Batuz esos ejercicios. Sin certificado, descarga de la sede las exportaciones de ingresos, gastos y bienes y súbelas sin cambiarles el nombre con «Subir e importar». La contraseña del certificado se pide en cada consulta, salvo que elijas guardarla.
 2. **Configuración › Perfil:** el perfil, las obligaciones (303, 390, 349, 110…) y sus calendarios. De ahí sale la agenda del inicio. Detalle en [perfil, obligaciones y calendario](perfil-obligaciones-calendario.md). Más adelante, el certificado se cambia y el libro se sincroniza en **Configuración › Conexiones y actualización**.
 3. **Facturas y gastos:** el libro ya sincronizado; desde aquí se añaden facturas recibidas, gastos sin factura y bienes.
 4. **Impuestos:** el cálculo del IVA y los expedientes de cada declaración.

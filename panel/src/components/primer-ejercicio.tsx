@@ -14,8 +14,17 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { fetchJson, postForm, postJson, subirFichero } from "@/lib/api"
 import {
+  desdePorDefecto,
+  ejerciciosQueTraer,
   problemaDeConexion,
   problemaDeExportaciones,
   reconocerExportacion,
@@ -81,7 +90,7 @@ function Forma({
 const CERTIFICADO = {
   titulo: "Con tu certificado",
   descripcion:
-    "Kuestor consulta en Batuz el libro del ejercicio en curso y lo mantiene al día cada vez que sincronizas.",
+    "Kuestor consulta en Batuz el libro de los ejercicios que elijas y lo mantiene al día cada vez que sincronizas.",
 }
 
 function ConCertificado({ alTraer }: { alTraer: AlTraer }) {
@@ -91,6 +100,8 @@ function ConCertificado({ alTraer }: { alTraer: AlTraer }) {
   const [fichero, setFichero] = useState<File | null>(null)
   const [contrasena, setContrasena] = useState("")
   const [guardar, setGuardar] = useState(false)
+  const [actual] = useState(() => new Date().getFullYear())
+  const [desde, setDesde] = useState(() => desdePorDefecto(actual))
   const [paso, setPaso] = useState<string | null>(null)
   const [fallo, setFallo] = useState<string | null>(null)
   const [intento, setIntento] = useState(0)
@@ -154,10 +165,14 @@ function ConCertificado({ alTraer }: { alTraer: AlTraer }) {
         setGuardada(estado.guardada)
         setGuardar(false)
       }
-      setPaso("Consultando el LROE…")
+      setPaso(
+        desde === actual
+          ? `Consultando el LROE de ${actual}…`
+          : `Consultando el LROE de ${desde} a ${actual}; puede tardar unos minutos…`
+      )
       const resultado = await postJson<{ resumen: string[] }>(
         "lroe/sincronizar",
-        { contrasena }
+        { contrasena, desde }
       )
       alTraer(resultado.resumen)
     } catch (error) {
@@ -264,6 +279,29 @@ function ConCertificado({ alTraer }: { alTraer: AlTraer }) {
             )}
           </div>
         )}
+        <label className="flex flex-col gap-1.5">
+          Traer el libro desde
+          <Select
+            value={String(desde)}
+            disabled={ocupado}
+            onValueChange={(valor) => setDesde(Number(valor))}
+          >
+            <SelectTrigger className="w-32" aria-label="Traer el libro desde">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {ejerciciosQueTraer(actual).map((anio) => (
+                <SelectItem key={anio} value={String(anio)}>
+                  {anio}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span className="text-muted-foreground">
+            Por defecto, los cuatro anteriores: los que Hacienda aún puede
+            revisar.
+          </span>
+        </label>
         {pideContrasena ? (
           <label className="flex flex-col gap-1.5">
             Contraseña del certificado
@@ -354,7 +392,7 @@ function ConExportaciones({ alTraer }: { alTraer: AlTraer }) {
   return (
     <Forma
       titulo="Con las exportaciones de la sede"
-      descripcion="Descarga del LROE, en la sede de Bizkaia, las exportaciones de ingresos, gastos y bienes, y súbelas sin cambiarles el nombre. Sirve también para traer ejercicios anteriores."
+      descripcion="Descarga del LROE, en la sede de Bizkaia, las exportaciones de ingresos, gastos y bienes, y súbelas sin cambiarles el nombre. Sirve si no tienes el certificado a mano."
     >
       <div className="flex flex-col gap-1.5">
         <ElegirFichero
