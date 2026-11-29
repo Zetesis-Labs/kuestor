@@ -92,6 +92,28 @@ func Comparadas(root, hoy string) ([]recurrentes.Comparada, error) {
 	return recurrentes.Comparar(expected, existing), nil
 }
 
+// MaximoEjerciciosAnteriores es cuántos ejercicios antes del actual admite una sincronización.
+const MaximoEjerciciosAnteriores = 10
+
+// ConEjerciciosDesde añade a los ejercicios dados los que van de desde al actual, en orden; con desde a cero los deja
+// como están.
+func ConEjerciciosDesde(ejercicios []string, desde, actual int) ([]string, error) {
+	if desde == 0 {
+		return ejercicios, nil
+	}
+	if desde > actual || desde < actual-MaximoEjerciciosAnteriores {
+		return nil, fmt.Errorf("el primer ejercicio que consultar tiene que estar entre %d y %d", actual-MaximoEjerciciosAnteriores, actual)
+	}
+	todos := slices.Clone(ejercicios)
+	for año := desde; año <= actual; año++ {
+		if texto := strconv.Itoa(año); !slices.Contains(todos, texto) {
+			todos = append(todos, texto)
+		}
+	}
+	slices.Sort(todos)
+	return todos, nil
+}
+
 // Ejercicios son los del LROE de la última importación y el del año en curso.
 func Ejercicios(root string, now time.Time) ([]string, error) {
 	years := []string{strconv.Itoa(now.Year())}

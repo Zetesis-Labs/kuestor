@@ -97,7 +97,8 @@ func serveLroeCertificate(w http.ResponseWriter, r *http.Request, config lroeCon
 	}
 }
 
-// serveLroeSync consulta el LROE con la contraseña recibida, guarda lo consultado como original e importa.
+// serveLroeSync consulta el LROE con la contraseña recibida, de los ejercicios en uso y, si llega «desde», de los que
+// van de ese al actual; guarda lo consultado como original e importa.
 func serveLroeSync(w http.ResponseWriter, r *http.Request, root string, config lroeConfig, now func() time.Time) {
 	if r.Method != http.MethodPost {
 		reply(w, http.StatusMethodNotAllowed, "Sincronizar requiere POST")
@@ -109,9 +110,14 @@ func serveLroeSync(w http.ResponseWriter, r *http.Request, root string, config l
 	}
 	var request struct {
 		Contrasena string `json:"contrasena"`
+		Desde      int    `json:"desde"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 16<<10)).Decode(&request); err != nil {
 		reply(w, http.StatusBadRequest, "Cuerpo JSON inválido: "+err.Error())
+		return
+	}
+	if _, err := lroeapi.ConEjerciciosDesde(nil, request.Desde, now().Year()); err != nil {
+		reply(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	dir, err := config.dir()
@@ -141,6 +147,10 @@ func serveLroeSync(w http.ResponseWriter, r *http.Request, root string, config l
 	years, err := lroeapi.Ejercicios(root, now())
 	if err != nil {
 		reply(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if years, err = lroeapi.ConEjerciciosDesde(years, request.Desde, now().Year()); err != nil {
+		reply(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	message, written, err := lroeapi.SincronizarEn(root, now(), *holder, years, send, config.destinoConsulta())
