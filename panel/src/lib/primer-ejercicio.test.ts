@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  desdePorDefecto,
+  ejerciciosQueTraer,
   problemaDeConexion,
   problemaDeExportaciones,
   reconocerExportacion,
@@ -109,5 +111,18 @@ describe("problemaDeConexion", () => {
         guardada: true,
       })
     ).toBeNull()
+  })
+})
+
+describe("ejerciciosQueTraer", () => {
+  it("ofrece del actual hacia atrás los diez que admite el servidor", () => {
+    const anios = ejerciciosQueTraer(2026)
+    expect(anios[0]).toBe(2026)
+    expect(anios.at(-1)).toBe(2016)
+    expect(anios).toHaveLength(11)
+  })
+
+  it("propone por defecto los cuatro anteriores", () => {
+    expect(desdePorDefecto(2026)).toBe(2022)
   })
 })

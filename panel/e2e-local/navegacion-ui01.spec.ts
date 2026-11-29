@@ -445,12 +445,18 @@ test("una instancia sin ejercicios trae el primer libro con el certificado", asy
   await page
     .getByRole("checkbox", { name: /Guardar la contraseña cifrada/ })
     .check()
+  const actual = new Date().getFullYear()
+  await expect(
+    page.getByRole("combobox", { name: "Traer el libro desde" })
+  ).toHaveText(String(actual - 4))
+  await page.getByRole("combobox", { name: "Traer el libro desde" }).click()
+  await page.getByRole("option", { name: String(actual - 2) }).click()
   await conectar.click()
   await expect(
     page.getByText("LROE 2026: sin anotaciones todavía.")
   ).toBeVisible()
   expect(llamadas).toEqual(["certificado", "contrasena", "sincronizar"])
-  expect(consulta).toEqual({ contrasena: "clave de prueba" })
+  expect(consulta).toEqual({ contrasena: "clave de prueba", desde: actual - 2 })
   await expect(page.getByText("Prueba Ana - NIF 12345678Z")).toBeVisible()
   await expect(
     page.getByText("La contraseña está guardada cifrada en Kuestor.")
@@ -508,7 +514,10 @@ test("volver al certificado guardado no envía la contraseña tecleada para el n
     page.getByText("LROE 2026: sin anotaciones todavía.")
   ).toBeVisible()
   expect(guardados).toEqual([])
-  expect(consulta).toEqual({ contrasena: "" })
+  expect(consulta).toEqual({
+    contrasena: "",
+    desde: new Date().getFullYear() - 4,
+  })
 })
 
 test("si no se puede comprobar el certificado guardado no ofrece subir otro", async ({
