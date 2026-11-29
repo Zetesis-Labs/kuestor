@@ -15,6 +15,8 @@ function simulacionDe(p: PropiedadesDePantalla): Simulacion {
     otroObligado: p.otroObligado,
     fallan: p.fallan,
     sinConsultaLroe: p.sinConsultaLroe,
+    sinEjercicios: p.sinEjercicios,
+    sinCertificado: p.sinCertificado,
   }
 }
 

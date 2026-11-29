@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { borrar, fetchJson, postForm, postJson } from "@/lib/api"
 import { formatDate } from "@/lib/text"
 
-type Holder = {
+export type Holder = {
   obligado: {
     nif: string
     nombre: string

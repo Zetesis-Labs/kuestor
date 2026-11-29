@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react"
 
 import { ArchiveProvider } from "@/components/archive"
-import { LroeSync } from "@/components/lroe-sync"
-import { SubidaView } from "@/components/subida-view"
+import { PrimerEjercicio } from "@/components/primer-ejercicio"
 import { Shell } from "@/components/shell"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLoad } from "@/hooks/use-json"
-import { AccesoProvider, BarraSesion } from "@/components/sesion"
+import { datosCambiados } from "@/lib/importar"
+import { AccesoProvider } from "@/components/sesion"
 import { Entrada } from "@/components/entrada"
 import type { Sesion } from "@/lib/acceso"
 import {
@@ -124,6 +124,11 @@ function Panel() {
     clearCache()
     setVersion((current) => current + 1)
   }
+  const [ultimoTraido, setUltimoTraido] = useState<string[]>([])
+  const alTraer = (resumen: string[]) => {
+    setUltimoTraido(resumen)
+    if (datosCambiados(resumen)) refresh()
+  }
 
   if (error) {
     return (
@@ -144,20 +149,7 @@ function Panel() {
   }
 
   if (data[0].ejercicios.length === 0) {
-    return (
-      <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
-        <BarraSesion />
-        <header>
-          <h1 className="text-2xl font-semibold">Primer ejercicio</h1>
-          <p className="text-muted-foreground">
-            Sube una exportación del LROE e impórtala, o sincroniza el libro con
-            tu certificado.
-          </p>
-        </header>
-        <SubidaView refresh={refresh} />
-        <LroeSync refresh={refresh} />
-      </main>
-    )
+    return <PrimerEjercicio ultimo={ultimoTraido} alTraer={alTraer} />
   }
 
   return (
