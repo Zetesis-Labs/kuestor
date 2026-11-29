@@ -12,32 +12,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { postJson, SIN_SESION } from "@/lib/api"
+import { postJson, subirFichero } from "@/lib/api"
 import { datosCambiados } from "@/lib/importar"
 import {
   CARPETAS,
   componerDestino,
-  cuerpoSubida,
   destinoValido,
   formatearBytes,
   type RespuestaSubida,
 } from "@/lib/subida"
-
-async function subir(destino: string, fichero: File) {
-  const respuesta = await fetch("/ficheros/subir", {
-    method: "POST",
-    headers: { "X-Archivo-Panel": "1" },
-    credentials: "same-origin",
-    body: cuerpoSubida(destino, fichero),
-  })
-  if (respuesta.status === 401) window.dispatchEvent(new Event(SIN_SESION))
-  if (!respuesta.ok) {
-    throw new Error(
-      (await respuesta.text()).trim() || `HTTP ${respuesta.status}`
-    )
-  }
-  return (await respuesta.json()) as RespuestaSubida
-}
 
 function mensaje(error: unknown) {
   return error instanceof Error ? error.message : String(error)
@@ -105,7 +88,7 @@ export function SubidaView({ refresh }: { refresh: () => void }) {
     setFallo(null)
     setHecho(null)
     try {
-      setHecho(await subir(destino, fichero))
+      setHecho(await subirFichero(destino, fichero))
       setFichero(null)
       if (selector.current) selector.current.value = ""
     } catch (error) {
