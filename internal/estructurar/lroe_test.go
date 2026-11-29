@@ -4,12 +4,14 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/Zetesis-Labs/kuestor/internal/archivos"
 	"github.com/Zetesis-Labs/kuestor/internal/inventario"
 	"github.com/Zetesis-Labs/kuestor/internal/nucleo/importaciones"
+	"github.com/Zetesis-Labs/kuestor/internal/pruebas/libro"
 )
 
 func escribir(t *testing.T, root, ruta, contenido string) {
@@ -177,5 +179,34 @@ func TestUnGastoRecibidoAlAnioSiguienteVaAlLibroDeSuRecepcion(t *testing.T) {
 	}
 	if lroe.get(2026)[1].FechaIva != "" {
 		t.Error("si coinciden, no hace falta fecha del IVA aparte")
+	}
+}
+
+func TestUnBienQueElLibroArrastraDeOtroAñoNoCreaEseEjercicio(t *testing.T) {
+	root := t.TempDir()
+	if err := libro.Sembrar(root); err != nil {
+		t.Fatal(err)
+	}
+	ruta := "originales/lroe/servicio/2026-11-29T201511/140-2026-3.1-p1.xml"
+	escribir(t, root, ruta, paginaBienes("2026", bienSilla))
+	filas := 1
+	if err := inventario.Escribir(root, inventario.Importaciones{Version: 1, Importaciones: []inventario.Importacion{{Fecha: "2026-11-29",
+		Archivos: []inventario.Entrada{{Ruta: ruta, Tipo: importaciones.LroeBienes, SHA256: archivos.Digest(filepath.Join(root, ruta)), Filas: &filas, Ejercicios: []string{"2026"}}}}}}); err != nil {
+		t.Fatal(err)
+	}
+	products, err := Build(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ejercicios []int
+	for _, p := range products {
+		if p.Name == "indice.json" {
+			for _, resumen := range p.Value.(index).Ejercicios {
+				ejercicios = append(ejercicios, resumen.Ejercicio)
+			}
+		}
+	}
+	if !slices.Equal(ejercicios, []int{2026}) {
+		t.Fatalf("la silla comprada en 2023 sigue en el libro de 2026 y no abre el ejercicio 2023: %v", ejercicios)
 	}
 }

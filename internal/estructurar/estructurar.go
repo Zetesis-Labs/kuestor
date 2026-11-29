@@ -198,6 +198,9 @@ func Build(root string) (products []Product, err error) {
 		years[year] = true
 	}
 	for _, row := range lroe.all() {
+		if row.Tipo == "bien" {
+			continue
+		}
 		if fecha, err := time.Parse(time.DateOnly, modelos.FechaDevengo(row)); err == nil {
 			years[fecha.Year()] = true
 		}
