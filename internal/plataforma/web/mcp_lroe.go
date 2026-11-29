@@ -68,8 +68,10 @@ func herramientasDelLROE() []herramienta {
 	}
 	return []herramienta{
 		{nombre: "lroe_sincronizar", titulo: "Consultar el LROE e importarlo", escribe: true,
-			descripcion: "Consulta en Batuz todo lo anotado en el LROE del obligado (todos los subcapítulos de los ejercicios en uso), lo guarda como original e importa si algo cambió. Es una consulta: no escribe nada en Hacienda. Usa el certificado con la contraseña guardada por el titular; si no hay, lo dice. Puede tardar minutos.",
-			ejecutar:    porRuta(http.MethodPost, "lroe/sincronizar")},
+			descripcion: "Consulta en Batuz todo lo anotado en el LROE del obligado (todos los subcapítulos de los ejercicios en uso), lo guarda como original e importa si algo cambió. Con «desde» consulta además todos los ejercicios desde ese hasta el actual, por ejemplo para traer años que aún no están. Es una consulta: no escribe nada en Hacienda. Usa el certificado con la contraseña guardada por el titular; si no hay, lo dice. Puede tardar minutos.",
+			parametros: map[string]any{"desde": map[string]any{"type": "integer",
+				"description": "Primer ejercicio que consultar, cuatro cifras; hasta diez antes del actual. Sin él, los ejercicios en uso."}},
+			ejecutar: porRuta(http.MethodPost, "lroe/sincronizar")},
 		{nombre: "lroe_pendientes", titulo: "Gastos recurrentes que faltan en el LROE",
 			descripcion: "Los gastos sin factura (subcapítulo 2.2) que las reglas recurrentes de asistencia/recurrentes.json esperan a fecha de hoy y que en el LROE faltan, están anulados o difieren de importe.",
 			parametros:  conRecorte(nil), ejecutar: porRuta(http.MethodGet, "lroe/pendientes")},

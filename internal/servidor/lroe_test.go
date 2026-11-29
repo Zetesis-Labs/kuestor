@@ -151,3 +151,46 @@ func TestElPanelSubeElCertificadoYSincronizaConLaContrasena(t *testing.T) {
 		t.Errorf("otro origen: %d", forbidden.Code)
 	}
 }
+
+func TestLaSincronizacionConsultaDesdeElEjercicioElegido(t *testing.T) {
+	root, dir := repository(t, true), t.TempDir()
+	var asked []string
+	config := lroeConfig{
+		dir: func() (string, error) { return dir, nil },
+		connect: func(string, string) (lroeapi.Envio, error) {
+			return func(cabecera string, peticion []byte) (lroeapi.Respuesta, error) {
+				asked = append(asked, cabecera)
+				return lroeapi.Respuesta{Tipo: "Correcto", XML: respuestaVaciaConCabecera(peticion)}, nil
+			}, nil
+		},
+		run: func(string) (string, error) { return "Importación del 2026-10-21 registrada.", nil },
+	}
+	handler := handlerWith(root, func() time.Time { return lroeNow }, defaultImport, config)
+	if code := upload(handler, testCertificate(t, "secreta"), "secreta", true).Code; code != http.StatusOK {
+		t.Fatalf("subida: %d", code)
+	}
+	sincronizarDesde := func(cuerpo string) *httptest.ResponseRecorder {
+		request := httptest.NewRequest(http.MethodPost, "/archivo/lroe/sincronizar", strings.NewReader(cuerpo))
+		request.Header.Set("X-Archivo-Panel", "1")
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		return response
+	}
+	if response := sincronizarDesde(`{"contrasena": "secreta", "desde": 2030}`); response.Code != http.StatusBadRequest || len(asked) != 0 {
+		t.Fatalf("un ejercicio futuro: %d %s, %d consultas", response.Code, response.Body, len(asked))
+	}
+	if response := sincronizarDesde(`{"contrasena": "secreta", "desde": 2024}`); response.Code != http.StatusOK {
+		t.Fatalf("sincronizar desde 2024: %d %s", response.Code, response.Body)
+	}
+	porAño := map[string]int{}
+	for _, cabecera := range asked {
+		for _, año := range []string{"2023", "2024", "2025", "2026"} {
+			if strings.Contains(cabecera, `"ejer":"`+año+`"`) {
+				porAño[año]++
+			}
+		}
+	}
+	if len(asked) != 24 || porAño["2024"] != 8 || porAño["2025"] != 8 || porAño["2026"] != 8 || porAño["2023"] != 0 {
+		t.Errorf("consultas por ejercicio %v de %d", porAño, len(asked))
+	}
+}
