@@ -87,6 +87,7 @@ type Sesion struct {
 	CreadaEl       pgtype.Timestamptz
 	CaducaEl       pgtype.Timestamptz
 	UltimaVez      pgtype.Timestamptz
+	Agente         pgtype.Text
 }
 
 type Tratamiento struct {

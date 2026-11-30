@@ -164,8 +164,24 @@ func (a *consultasSQLite) CrearSesion(ctx context.Context, arg consultas.CrearSe
 	if err != nil {
 		return consultas.Sesion{}, err
 	}
-	s, err := a.q.CrearSesion(ctx, sqlite.CrearSesionParams{ID: arg.ID, UsuarioID: arg.UsuarioID.String(), ObligadoActivo: uuidNuloParaSQLite(arg.ObligadoActivo), CaducaEl: caduca})
+	s, err := a.q.CrearSesion(ctx, sqlite.CrearSesionParams{ID: arg.ID, UsuarioID: arg.UsuarioID.String(), ObligadoActivo: uuidNuloParaSQLite(arg.ObligadoActivo), CaducaEl: caduca,
+		Agente: textoNuloParaSQLite(arg.Agente)})
 	return mapearUnoSQLite(s, err, sesionDeSQLite)
+}
+
+func (a *consultasSQLite) RenovarSesion(ctx context.Context, arg consultas.RenovarSesionParams) error {
+	defer a.bloquear()()
+	caduca, err := instanteParaSQLite(arg.CaducaEl)
+	if err != nil {
+		return err
+	}
+	return a.q.RenovarSesion(ctx, sqlite.RenovarSesionParams{ID: arg.ID, CaducaEl: caduca})
+}
+
+func (a *consultasSQLite) AgentesDeUsuario(ctx context.Context, usuario uuid.UUID) ([]consultas.Sesion, error) {
+	defer a.bloquear()()
+	s, err := a.q.AgentesDeUsuario(ctx, usuario.String())
+	return mapearListaSQLite(s, err, sesionDeSQLite)
 }
 
 func (a *consultasSQLite) SesionPorID(ctx context.Context, id string) (consultas.Sesion, error) {

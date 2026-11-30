@@ -11,6 +11,7 @@ import (
 )
 
 type Querier interface {
+	AgentesDeUsuario(ctx context.Context, usuarioID uuid.UUID) ([]Sesion, error)
 	BorrarConfirmacionesDeObligado(ctx context.Context, obligadoID uuid.UUID) error
 	BorrarFichero(ctx context.Context, arg BorrarFicheroParams) (int64, error)
 	BorrarIdentidadesDeUsuario(ctx context.Context, usuarioID uuid.UUID) error
@@ -48,6 +49,7 @@ type Querier interface {
 	ObligadoPorID(ctx context.Context, id uuid.UUID) (Obligado, error)
 	ObligadoPorNIF(ctx context.Context, arg ObligadoPorNIFParams) (Obligado, error)
 	ObligadosDeUsuario(ctx context.Context, usuarioID uuid.UUID) ([]ObligadosDeUsuarioRow, error)
+	RenovarSesion(ctx context.Context, arg RenovarSesionParams) error
 	RestaurarFichero(ctx context.Context, arg RestaurarFicheroParams) error
 	RestaurarIdentidad(ctx context.Context, arg RestaurarIdentidadParams) error
 	RestaurarObligado(ctx context.Context, arg RestaurarObligadoParams) error

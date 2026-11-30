@@ -220,7 +220,8 @@ func sesionDeSQLite(valor sqlite.Sesion) (consultas.Sesion, error) {
 	if err != nil {
 		return consultas.Sesion{}, err
 	}
-	return consultas.Sesion{ID: valor.ID, UsuarioID: usuario, ObligadoActivo: obligado, CreadaEl: creada, CaducaEl: caduca, UltimaVez: ultima}, nil
+	return consultas.Sesion{ID: valor.ID, UsuarioID: usuario, ObligadoActivo: obligado, CreadaEl: creada, CaducaEl: caduca, UltimaVez: ultima,
+		Agente: textoNuloDeSQLite(valor.Agente)}, nil
 }
 
 func confirmacionDeSQLite(valor sqlite.Confirmacion) (consultas.Confirmacion, error) {

@@ -12,6 +12,38 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const agentesDeUsuario = `-- name: AgentesDeUsuario :many
+select id, usuario_id, obligado_activo, creada_el, caduca_el, ultima_vez, agente from sesion where usuario_id = $1 and agente is not null order by creada_el desc
+`
+
+func (q *Queries) AgentesDeUsuario(ctx context.Context, usuarioID uuid.UUID) ([]Sesion, error) {
+	rows, err := q.db.Query(ctx, agentesDeUsuario, usuarioID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Sesion
+	for rows.Next() {
+		var i Sesion
+		if err := rows.Scan(
+			&i.ID,
+			&i.UsuarioID,
+			&i.ObligadoActivo,
+			&i.CreadaEl,
+			&i.CaducaEl,
+			&i.UltimaVez,
+			&i.Agente,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const borrarSesion = `-- name: BorrarSesion :exec
 delete from sesion where id = $1
 `
@@ -34,9 +66,9 @@ func (q *Queries) BorrarSesionesCaducadas(ctx context.Context) (int64, error) {
 }
 
 const crearSesion = `-- name: CrearSesion :one
-insert into sesion (id, usuario_id, obligado_activo, caduca_el)
-values ($1, $2, $3, $4)
-returning id, usuario_id, obligado_activo, creada_el, caduca_el, ultima_vez
+insert into sesion (id, usuario_id, obligado_activo, caduca_el, agente)
+values ($1, $2, $3, $4, $5)
+returning id, usuario_id, obligado_activo, creada_el, caduca_el, ultima_vez, agente
 `
 
 type CrearSesionParams struct {
@@ -44,6 +76,7 @@ type CrearSesionParams struct {
 	UsuarioID      uuid.UUID
 	ObligadoActivo uuid.NullUUID
 	CaducaEl       pgtype.Timestamptz
+	Agente         pgtype.Text
 }
 
 func (q *Queries) CrearSesion(ctx context.Context, arg CrearSesionParams) (Sesion, error) {
@@ -52,6 +85,7 @@ func (q *Queries) CrearSesion(ctx context.Context, arg CrearSesionParams) (Sesio
 		arg.UsuarioID,
 		arg.ObligadoActivo,
 		arg.CaducaEl,
+		arg.Agente,
 	)
 	var i Sesion
 	err := row.Scan(
@@ -61,6 +95,7 @@ func (q *Queries) CrearSesion(ctx context.Context, arg CrearSesionParams) (Sesio
 		&i.CreadaEl,
 		&i.CaducaEl,
 		&i.UltimaVez,
+		&i.Agente,
 	)
 	return i, err
 }
@@ -79,8 +114,22 @@ func (q *Queries) FijarObligadoActivo(ctx context.Context, arg FijarObligadoActi
 	return err
 }
 
+const renovarSesion = `-- name: RenovarSesion :exec
+update sesion set ultima_vez = now(), caduca_el = $2 where id = $1
+`
+
+type RenovarSesionParams struct {
+	ID       string
+	CaducaEl pgtype.Timestamptz
+}
+
+func (q *Queries) RenovarSesion(ctx context.Context, arg RenovarSesionParams) error {
+	_, err := q.db.Exec(ctx, renovarSesion, arg.ID, arg.CaducaEl)
+	return err
+}
+
 const sesionPorID = `-- name: SesionPorID :one
-select id, usuario_id, obligado_activo, creada_el, caduca_el, ultima_vez from sesion where id = $1
+select id, usuario_id, obligado_activo, creada_el, caduca_el, ultima_vez, agente from sesion where id = $1
 `
 
 func (q *Queries) SesionPorID(ctx context.Context, id string) (Sesion, error) {
@@ -93,6 +142,7 @@ func (q *Queries) SesionPorID(ctx context.Context, id string) (Sesion, error) {
 		&i.CreadaEl,
 		&i.CaducaEl,
 		&i.UltimaVez,
+		&i.Agente,
 	)
 	return i, err
 }

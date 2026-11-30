@@ -84,6 +84,9 @@ func abrirConError(ctx context.Context, cfg config.Config) (*plataforma, error) 
 		servicio.OIDC = &acceso.OIDC{Emisor: cfg.OIDCEmisor, Cliente: cfg.OIDCCliente, Secreto: cfg.OIDCSecreto, Nombre: cfg.OIDCNombre,
 			Vuelta: cfg.URLPublica + acceso.RutaVueltaOIDC, HTTP: &http.Client{Timeout: 15 * time.Second}}
 	}
+	if cfg.URLPublica != "" {
+		servicio.OAuth = &acceso.OAuth{Emisor: cfg.URLPublica, Clave: acceso.ClaveDeClientes(cfg.ClaveSecretos)}
+	}
 	if cfg.MCPAudiencia != "" {
 		servicio.Portador = &acceso.Portador{Emisor: cfg.OIDCEmisor, Audiencia: cfg.MCPAudiencia, Solicitantes: cfg.MCPSolicitantes,
 			HTTP: &http.Client{Timeout: 15 * time.Second}}
@@ -144,8 +147,13 @@ func servirProducto(args []string) {
 	if p.acceso.OIDC != nil {
 		log.Printf("entrada también con %s (%s)", p.acceso.OIDC.Nombre, p.acceso.OIDC.Emisor)
 	}
+	if p.acceso.OAuth != nil {
+		log.Printf("MCP en %s con entrada OAuth propia", p.acceso.OAuth.Recurso())
+	} else if !*local {
+		log.Printf("sin KUESTOR_URL_PUBLICA no hay MCP")
+	}
 	if p.acceso.Portador != nil {
-		log.Printf("acceso por MCP en /mcp para tokens de %s con audiencia %s", p.acceso.Portador.Emisor, p.acceso.Portador.Audiencia)
+		log.Printf("el MCP acepta también tokens de %s con audiencia %s", p.acceso.Portador.Emisor, p.acceso.Portador.Audiencia)
 	}
 	servidor := &web.Servidor{Acceso: p.acceso, Instancia: p.instancia, Trabajo: p.config.Trabajo, Panel: p.config.Panel,
 		URLPublica: p.config.URLPublica, Escritorio: *local, Version: version.Kuestor}
@@ -162,6 +170,15 @@ func servirProducto(args []string) {
 			log.Fatal(err)
 		}
 		url := "http://" + direccion + "/"
+		servidor.URLPublica = "http://" + direccion
+		servidor.Datos = os.Getenv("KUESTOR_DATOS_ESCRITORIO")
+		servidor.PuertoLocal = escucha.Addr().(*net.TCPAddr).Port
+		if servidor.Ejecutable, err = os.Executable(); err != nil {
+			log.Fatal(err)
+		}
+		if err := servidor.RenovarAgenteLocal(ctx); err != nil {
+			log.Printf("agentes de este equipo: %v", err)
+		}
 		if len(usuarios) == 0 {
 			token, _, err := acceso.NuevoToken()
 			if err != nil {

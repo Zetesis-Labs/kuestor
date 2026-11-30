@@ -138,7 +138,7 @@ func probarEntradaEscritorio(t *testing.T, base *bd.BD) {
 		navegador, ventana := nueva(), nueva()
 		q, _ := url.ParseQuery(empezar(navegador))
 		codigo := q.Get("codigo")
-		if !acceso.TokenEscritorioValido(codigo) || sesion(navegador) != 401 {
+		if !acceso.TokenValido(codigo) || sesion(navegador) != 401 {
 			t.Fatal("el navegador recibió una sesión o faltó código")
 		}
 		if got := canjear(ventana, codigo, verificador, "https://ajeno.test", "application/json"); got != 403 {
