@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.11.0...v0.12.0) (2026-11-30)
+
+
+### Features
+
+* **mcp:** entrada OAuth propia en el servidor y puente local en el escritorio ([09ab5e8](https://github.com/Zetesis-Labs/kuestor/commit/09ab5e8029e2ba0c730fad49c6f94564049c7cea))
+* **panel:** autorizar agentes y verlos en Conexiones ([2f4e750](https://github.com/Zetesis-Labs/kuestor/commit/2f4e750009c079bd973db381f3f07b8ecb703c67))
+
 ## [0.11.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.10.0...v0.11.0) (2026-11-29)
 
 
