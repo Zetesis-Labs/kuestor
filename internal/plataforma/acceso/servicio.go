@@ -38,8 +38,10 @@ type Servicio struct {
 	Ahora        func() time.Time
 	// OIDC es el proveedor de identidad externo; sin él solo se entra con contraseña.
 	OIDC *OIDC
-	// Portador reconoce tokens de acceso del proveedor para el acceso por MCP; sin él no hay acceso sin sesión.
+	// Portador reconoce tokens de acceso del proveedor canjeados por una pasarela para el MCP (ADR 0018).
 	Portador *Portador
+	// OAuth es la entrada OAuth propia del MCP (ADR 0023); sin ella los agentes no se autorizan en este servidor.
+	OAuth *OAuth
 }
 
 // Obligado es cada obligado al que el usuario tiene acceso, con su rol.

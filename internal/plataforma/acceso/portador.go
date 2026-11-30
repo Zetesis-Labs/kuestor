@@ -55,22 +55,23 @@ func (p *Portador) verificar(ctx context.Context, crudo string) (*oidc.IDToken, 
 	return verificador.Verify(ctx, crudo)
 }
 
-// SesionDePortador devuelve el estado del usuario al que corresponde el token de la cabecera Authorization, con sus
-// obligados y sin obligado activo salvo que solo tenga uno. Reconoce al usuario por emisor y sujeto con la regla de
-// la entrada OIDC: una identidad ya vinculada o, la primera vez, el usuario con el mismo correo verificado.
-func (s *Servicio) SesionDePortador(ctx context.Context, r *http.Request) (*Estado, error) {
-	if s.Portador == nil {
-		return nil, ErrSinPortador
-	}
+func tokenDe(r *http.Request) (string, error) {
 	valores := r.Header.Values("Authorization")
 	if len(valores) != 1 || len(valores[0]) > 32<<10 {
-		return nil, fmt.Errorf("%w: cabecera Authorization ausente o repetida", ErrSinPortador)
+		return "", fmt.Errorf("%w: cabecera Authorization ausente o repetida", ErrSinPortador)
 	}
 	campos := strings.Fields(valores[0])
 	if len(campos) != 2 || !strings.EqualFold(campos[0], "Bearer") {
-		return nil, fmt.Errorf("%w: la cabecera no es Bearer", ErrSinPortador)
+		return "", fmt.Errorf("%w: la cabecera no es Bearer", ErrSinPortador)
 	}
-	token, err := s.Portador.verificar(ctx, campos[1])
+	return campos[1], nil
+}
+
+func (s *Servicio) sesionDeProveedor(ctx context.Context, crudo string) (*Estado, error) {
+	if s.Portador == nil {
+		return nil, ErrSinPortador
+	}
+	token, err := s.Portador.verificar(ctx, crudo)
 	if errors.Is(err, ErrProveedor) {
 		return nil, err
 	}

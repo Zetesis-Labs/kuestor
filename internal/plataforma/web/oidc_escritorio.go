@@ -21,7 +21,7 @@ func (s *Servidor) entrarEscritorio(w http.ResponseWriter, r *http.Request) {
 	}
 	q := r.URL.Query()
 	puerto, err := strconv.Atoi(q.Get("puerto"))
-	if err != nil || puerto < 1024 || puerto > 65535 || !acceso.TokenEscritorioValido(q.Get("estado")) || !acceso.TokenEscritorioValido(q.Get("reto")) {
+	if err != nil || puerto < 1024 || puerto > 65535 || !acceso.TokenValido(q.Get("estado")) || !acceso.TokenValido(q.Get("reto")) {
 		texto(w, http.StatusBadRequest, "Petición de escritorio inválida")
 		return
 	}

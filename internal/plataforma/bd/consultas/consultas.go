@@ -34,6 +34,7 @@ type GuardarSecretoParams = pg.GuardarSecretoParams
 type SecretoPorClaseParams = pg.SecretoPorClaseParams
 type CrearSesionParams = pg.CrearSesionParams
 type FijarObligadoActivoParams = pg.FijarObligadoActivoParams
+type RenovarSesionParams = pg.RenovarSesionParams
 type InsertarTratamientoParams = pg.InsertarTratamientoParams
 type CambiarContrasenaParams = pg.CambiarContrasenaParams
 type CrearUsuarioParams = pg.CrearUsuarioParams

@@ -64,8 +64,8 @@ func (v *viajesEscritorio) limpiar(ahora time.Time) {
 	}
 }
 
-// TokenEscritorioValido reconoce un token canónico base64url de 32 bytes.
-func TokenEscritorioValido(valor string) bool {
+// TokenValido reconoce un token canónico base64url de 32 bytes, como los de NuevoToken.
+func TokenValido(valor string) bool {
 	raw, err := base64.RawURLEncoding.DecodeString(valor)
 	return err == nil && len(raw) == 32 && base64.RawURLEncoding.EncodeToString(raw) == valor
 }
@@ -78,7 +78,7 @@ func EsVueltaEscritorio(r *http.Request) bool {
 // EmpezarEscritorio liga el destino local al viaje OIDC en la cookie del navegador, firmada por el servidor: quien
 // empieza una entrada y no la termina no ocupa nada en el servidor.
 func (s *Servicio) EmpezarEscritorio(ctx context.Context, puerto int, estado, reto string) (string, *http.Cookie, error) {
-	if puerto < 1024 || puerto > 65535 || !TokenEscritorioValido(estado) || !TokenEscritorioValido(reto) {
+	if puerto < 1024 || puerto > 65535 || !TokenValido(estado) || !TokenValido(reto) {
 		return "", nil, ErrEntradaEscritorioInvalida
 	}
 	destino, cookie, err := s.empezarOIDC(ctx, prefijoEscritorio)
@@ -180,7 +180,7 @@ func (s *Servicio) TerminarEscritorio(ctx context.Context, r *http.Request) (str
 
 // CanjearEscritorio consume una autorización con prueba de posesión y abre la sesión solo entonces.
 func (s *Servicio) CanjearEscritorio(ctx context.Context, codigo, verificador string) (*http.Cookie, error) {
-	if !TokenEscritorioValido(codigo) || !TokenEscritorioValido(verificador) {
+	if !TokenValido(codigo) || !TokenValido(verificador) {
 		return nil, ErrEntradaEscritorioInvalida
 	}
 	suma := sha256.Sum256([]byte(verificador))

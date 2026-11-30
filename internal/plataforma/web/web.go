@@ -55,6 +55,12 @@ type Servidor struct {
 	Version string
 	// Escritorio indica que el servidor es el proceso local de la ventana; ahí la copia se hace desde la ventana.
 	Escritorio bool
+	// Datos es la carpeta de datos del escritorio, donde el puente local busca su acceso (ADR 0023).
+	Datos string
+	// PuertoLocal es el puerto en el que escucha el servidor de la ventana en este arranque.
+	PuertoLocal int
+	// Ejecutable es la ruta de este programa, la que el cliente MCP lanza como puente local.
+	Ejecutable string
 
 	mu        sync.Mutex
 	espacios  map[uuid.UUID]*espacio
@@ -130,8 +136,20 @@ func (s *Servidor) Handler() http.Handler {
 	mux.HandleFunc("GET /copia", s.copiaDisponible)
 	mux.HandleFunc("POST /copia/preparar", s.prepararCopia)
 	mux.HandleFunc("GET /copia/bajar/{vale}", s.bajarCopia)
-	if s.Acceso != nil && s.Acceso.Portador != nil {
-		mux.Handle("/mcp", s.mcp())
+	mux.HandleFunc("GET /acceso/agentes", s.agentes)
+	mux.HandleFunc("DELETE /acceso/agentes/{id}", s.retirarAgente)
+	if s.Escritorio {
+		mux.HandleFunc("POST /acceso/agentes/local", s.activarAgenteLocal)
+	}
+	if s.Acceso.OAuth != nil {
+		s.rutasOAuth(mux)
+	}
+	if s.Acceso.Portador != nil || s.Acceso.OAuth != nil || s.Escritorio {
+		mcp := s.mcp()
+		if s.Acceso.OAuth != nil {
+			mcp = conOrigenesAbiertos(mcp)
+		}
+		mux.Handle("/mcp", mcp)
 		mux.HandleFunc("PUT /ficheros/vale/{vale}", s.subirConVale)
 		mux.HandleFunc("GET /ficheros/vale/{vale}", s.bajarConVale)
 	}

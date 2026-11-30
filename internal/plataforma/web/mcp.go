@@ -154,15 +154,17 @@ func visible(h herramienta, estado *acceso.Estado) bool {
 	return false
 }
 
-// mcp atiende el acceso por MCP (ADR 0018): reconoce al usuario por el token de acceso de cada petición y le ofrece
-// las herramientas que su rol admite. No guarda estado entre peticiones.
+// mcp atiende el acceso por MCP (ADR 0018 y 0023): reconoce al usuario por la sesión de agente o el token del
+// proveedor de cada petición y le ofrece las herramientas que su rol admite. No guarda estado entre peticiones.
 func (s *Servidor) mcp() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		estado, err := s.Acceso.SesionDePortador(r.Context(), r)
+		estado, err := s.Acceso.AgenteDe(r.Context(), r)
 		if errors.Is(err, acceso.ErrSinPortador) {
-			s.log().Printf("mcp: acceso rechazado: %v", err)
-			w.Header().Set("WWW-Authenticate", `Bearer error="invalid_token"`)
-			texto(w, http.StatusUnauthorized, "Hace falta un token de acceso válido para este servicio")
+			if r.Header.Get("Authorization") != "" {
+				s.log().Printf("mcp: acceso rechazado: %v", err)
+			}
+			w.Header().Set("WWW-Authenticate", s.desafioMCP(r))
+			texto(w, http.StatusUnauthorized, "Hace falta autorizar a este agente en Kuestor")
 			return
 		}
 		if errors.Is(err, acceso.ErrProveedor) {

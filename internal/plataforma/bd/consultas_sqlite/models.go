@@ -86,6 +86,7 @@ type Sesion struct {
 	CreadaEl       string
 	CaducaEl       string
 	UltimaVez      string
+	Agente         sql.NullString
 }
 
 type Tratamiento struct {
