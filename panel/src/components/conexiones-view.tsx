@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { RefreshCw } from "lucide-react"
 
+import { AgentesConectados } from "@/components/agentes-conectados"
 import { useArchive } from "@/components/archive"
 import { CopiaSeguridad } from "@/components/copia-seguridad"
 import { LroeSync } from "@/components/lroe-sync"
@@ -88,6 +89,7 @@ export function ConexionesView() {
         </CardContent>
       </Card>
       <CopiaSeguridad />
+      <AgentesConectados />
     </div>
   )
 }

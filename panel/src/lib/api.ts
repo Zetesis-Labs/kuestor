@@ -1,4 +1,5 @@
 import type { Sesion } from "./acceso.ts"
+import type { AgentesDelPanel, SolicitudDeAgente } from "./agentes.ts"
 import { cuerpoSubida, type RespuestaSubida } from "./subida.ts"
 import type { DataIndex, Sources } from "./types.ts"
 
@@ -217,4 +218,46 @@ export async function prepararCopia(contrasena: string) {
   if (!response.ok)
     throw await falloDe(response, "No se pudo preparar la copia")
   return ((await response.json()) as { descarga: string }).descarga
+}
+
+async function pedirAgentes<T>(ruta: string, init: RequestInit = {}) {
+  const response = await fetch(ruta, {
+    credentials: "same-origin",
+    ...init,
+    headers: { ...PANEL_HEADER, ...init.headers },
+  })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(response, "No se pudo completar la operación")
+  return (await response.json()) as T
+}
+
+export function cargarAgentes() {
+  return pedirAgentes<AgentesDelPanel>("/acceso/agentes")
+}
+
+export function retirarAgente(id: string) {
+  return pedirAgentes<AgentesDelPanel>(
+    `/acceso/agentes/${encodeURIComponent(id)}`,
+    { method: "DELETE" }
+  )
+}
+
+export function activarAgentesLocales() {
+  return pedirAgentes<AgentesDelPanel>("/acceso/agentes/local", {
+    method: "POST",
+  })
+}
+
+export function solicitudDeAgente(consulta: string) {
+  return pedirAgentes<SolicitudDeAgente>(`/oauth/solicitud?${consulta}`)
+}
+
+export async function decidirSobreAgente(consulta: string, permitir: boolean) {
+  const respuesta = await pedirAgentes<{ destino: string }>("/oauth/decidir", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ consulta, permitir }),
+  })
+  return respuesta.destino
 }

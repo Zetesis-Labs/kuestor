@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useState } from "react"
 
 import { ArchiveProvider } from "@/components/archive"
+import { AutorizarAgente } from "@/components/autorizar-agente"
 import { PrimerEjercicio } from "@/components/primer-ejercicio"
 import { Shell } from "@/components/shell"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLoad } from "@/hooks/use-json"
+import {
+  CLAVE_AUTORIZACION,
+  consultaDeAutorizacion,
+  olvidarAutorizacion,
+} from "@/lib/agentes"
 import { datosCambiados } from "@/lib/importar"
 import { AccesoProvider } from "@/components/sesion"
 import { Entrada } from "@/components/entrada"
@@ -27,8 +33,23 @@ type Estado =
   | { fase: "dentro"; sesion: Sesion }
   | { fase: "fallo"; mensaje: string }
 
+function autorizacionPendiente() {
+  const deLaVuelta = consultaDeAutorizacion(window.location.hash)
+  if (deLaVuelta) {
+    sessionStorage.setItem(CLAVE_AUTORIZACION, deLaVuelta)
+    window.history.replaceState(null, "", window.location.pathname)
+    return deLaVuelta
+  }
+  return sessionStorage.getItem(CLAVE_AUTORIZACION)
+}
+
 export function App() {
   const [estado, setEstado] = useState<Estado>({ fase: "cargando" })
+  const [autorizar, setAutorizar] = useState(autorizacionPendiente)
+  const terminarAutorizacion = useCallback(() => {
+    olvidarAutorizacion()
+    setAutorizar(null)
+  }, [])
 
   const aEntrada = useCallback(() => {
     clearCache()
@@ -74,6 +95,11 @@ export function App() {
   if (estado.fase === "entrada") {
     return (
       <Entrada
+        aviso={
+          autorizar
+            ? "Un agente pide permiso para actuar como tú: entra para decidir."
+            : undefined
+        }
         onEntrada={(sesion) => {
           clearCache()
           setEstado({ fase: "dentro", sesion })
@@ -83,6 +109,15 @@ export function App() {
   }
 
   const { sesion } = estado
+  if (autorizar) {
+    return (
+      <AutorizarAgente
+        consulta={autorizar}
+        correo={sesion.usuario.correo}
+        alTerminar={terminarAutorizacion}
+      />
+    )
+  }
   const acceso = {
     sesion,
     elegirObligado: (id: string) => {
