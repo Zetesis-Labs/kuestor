@@ -1,15 +1,18 @@
 # Acceso por MCP
 
-Kuestor se puede operar desde un agente por MCP (ADR 0018). El agente actúa como una persona con su usuario y su rol: ve y hace lo mismo que esa persona en el panel, salvo lo que el producto reserva al titular delante de la pantalla.
+Kuestor se puede operar desde un agente por MCP (ADR 0018 y 0023). El agente actúa como una persona con su usuario y su rol: ve y hace lo mismo que esa persona en el panel, salvo lo que el producto reserva al titular delante de la pantalla.
 
-## Qué hace falta
+## Cómo se conecta un agente
 
-1. Un proveedor OIDC ya configurado para el panel (`KUESTOR_OIDC_EMISOR`, ADR 0016) y un usuario de Kuestor para cada persona, con su pertenencia y su rol (`kuestor usuarios crear`). El proveedor nunca crea usuarios.
-2. En el servidor, `KUESTOR_MCP_AUDIENCIA` (la audiencia que llevan los tokens para Kuestor), `KUESTOR_MCP_SOLICITANTES` (los clientes del proveedor que pueden pedirlos, separados por comas) y `KUESTOR_URL_PUBLICA`. Con eso existe `POST /mcp`.
-3. Una pasarela delante que autentique al cliente y canjee su token por uno con la audiencia de Kuestor (intercambio de tokens del RFC 8693). Kuestor rechaza cualquier token que no lleve su audiencia como única, que no haya pedido un solicitante de la lista, que no sea de acceso o que esté caducado. No hay claves de API.
-4. Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contraseña del certificado en el panel (LROE › «Guardar la contraseña cifrada en Kuestor», ADR 0017). Por MCP no se acepta como argumento.
+Hay tres formas, y en todas el agente actúa como una persona con su usuario de Kuestor (ADR 0018 y 0023):
 
-La identidad se reconoce por emisor y sujeto. La primera vez se vincula al usuario con el mismo correo, solo si el token lo trae verificado; quien ya entró en el panel con el proveedor está vinculado.
+1. **Servidor con dirección pública** (`KUESTOR_URL_PUBLICA`). Kuestor hace de servidor de autorización OAuth de su propio MCP: publica sus metadatos (RFC 9728 y 8414), admite el registro dinámico de clientes y el flujo de código con PKCE. En el cliente (Claude, Claude Code, Cursor…) se añade como conector MCP la dirección `<KUESTOR_URL_PUBLICA>/mcp`. El cliente abre el navegador: la persona entra en el panel como siempre, con su contraseña o con el proveedor OIDC si lo hay, y decide si se lo permite. No hace falta Keycloak ni ninguna pieza más. Claude en la web y en su aplicación conecta los MCP remotos desde la nube de Anthropic: el servidor tiene que ser accesible desde internet y con HTTPS. Claude Code y Cursor conectan desde el equipo.
+2. **Pasarela con el proveedor OIDC** (además de lo anterior). Con `KUESTOR_OIDC_EMISOR` (ADR 0016), `KUESTOR_MCP_AUDIENCIA` (la audiencia que llevan los tokens para Kuestor) y `KUESTOR_MCP_SOLICITANTES` (los clientes del proveedor que pueden pedirlos, separados por comas), `/mcp` acepta también los tokens que una pasarela canjea por uno con la audiencia de Kuestor (RFC 8693). Kuestor rechaza cualquiera que no lleve su audiencia como única, que no haya pedido un solicitante de la lista, que no sea de acceso o que esté caducado. La identidad se reconoce por emisor y sujeto; la primera vez se vincula al usuario con el mismo correo, solo si el token lo trae verificado.
+3. **Aplicación de escritorio.** En Conexiones › Agentes, «Permitir agentes en este equipo». El panel muestra el bloque para Claude Desktop y la orden para Claude Code: lanzan `kuestor mcp -datos <carpeta de datos>`, que pasa la entrada y la salida estándar al MCP de la ventana abierta. Con la ventana cerrada, el puente contesta que hay que abrir Kuestor.
+
+Cada autorización abre una **sesión de agente**: caduca tras 30 días sin usarse y se retira en Conexiones › Agentes. Cambiar la contraseña de un usuario cierra también las de sus agentes. Una sesión de agente no abre el panel, y una sesión del panel no vale como token. No hay claves de API.
+
+Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contraseña del certificado en el panel (LROE › «Guardar la contraseña cifrada en Kuestor», ADR 0017). Por MCP no se acepta como argumento.
 
 ## Qué se puede hacer
 
