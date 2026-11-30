@@ -18,8 +18,10 @@ import {
 
 export function Entrada({
   onEntrada,
+  aviso,
 }: {
   onEntrada: (sesion: Sesion) => void
+  aviso?: string
 }) {
   const [tokenAlta, setTokenAlta] = useState(() => {
     if (window.location.hostname !== "127.0.0.1") return null
@@ -96,6 +98,11 @@ export function Entrada({
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
+          {aviso && !tokenAlta && (
+            <p role="status" className="rounded-md bg-muted p-3 text-sm">
+              {aviso}
+            </p>
+          )}
           {proveedor && (
             <>
               <Button asChild>
