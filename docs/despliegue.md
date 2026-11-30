@@ -62,8 +62,8 @@ Todo entra por variables de entorno; `kuestor servir` se niega a arrancar si fal
 | `KUESTOR_OIDC_CLIENTE` | con el emisor | | Identificador del cliente en el proveedor. Basta un cliente público con PKCE. |
 | `KUESTOR_OIDC_SECRETO` | no | | Solo si el proveedor registra el cliente como confidencial. |
 | `KUESTOR_OIDC_NOMBRE` | no | `SSO` | Lo que dice el botón: «Entrar con <nombre>». |
-| `KUESTOR_URL_PUBLICA` | con el emisor | | URL con la que se abre el panel (`https://kuestor.ejemplo`). La vuelta que hay que registrar en el proveedor es `<URL>/acceso/oidc/vuelta`. |
-| `KUESTOR_MCP_AUDIENCIA` | no | | Audiencia de los tokens de acceso que admite `POST /mcp`. Si se da, existe el acceso por MCP (ADR 0018, `docs/mcp.md`); necesita el emisor y la URL pública. |
+| `KUESTOR_URL_PUBLICA` | con el emisor | | URL con la que se abre el panel (`https://kuestor.ejemplo`), sin ruta. La vuelta que hay que registrar en el proveedor es `<URL>/acceso/oidc/vuelta`. Con ella existe el MCP en `<URL>/mcp` con entrada OAuth propia (ADR 0023, `docs/mcp.md`). |
+| `KUESTOR_MCP_AUDIENCIA` | no | | Audiencia de los tokens del proveedor que `POST /mcp` admite además de las sesiones de agente, para una pasarela que los canjea (ADR 0018, `docs/mcp.md`); necesita el emisor y la URL pública. |
 | `KUESTOR_MCP_SOLICITANTES` | con la audiencia | | Clientes del proveedor que pueden pedir esos tokens (el de la pasarela que los canjea), separados por comas. |
 | `TZ` | no | `Europe/Madrid` | Los plazos y «hoy» salen del reloj local; en UTC el calendario cambiaría de día a las dos de la madrugada en verano. |
 

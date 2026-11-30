@@ -14,6 +14,8 @@ No se ha ensayado este cliente contra Bizkaia. El sandbox publicado para el LROE
 
 ## Instancia vacía
 
+El acceso de agentes por MCP (ADR 0023) tiene tres capas de pruebas. Las de `internal/plataforma/acceso/oauth_test.go` cubren el registro de clientes, la firma de su identificador, la validación de la solicitud y el canje del código con PKCE. `TestUnAgenteSeAutorizaConLaEntradaDelPanelYActuaComoEsaPersona` (`internal/plataforma/web`) recorre en SQLite y PostgreSQL metadatos, registro, autorización desde el panel, canje, `/mcp` como esa persona y la retirada; comprueba también que la sesión del agente no abre el panel, que la cookie del panel no vale como token y que una vuelta ajena se rechaza. `TestLosAgentesDeEsteEquipoEntranPorElPuenteLocal` hace lo mismo con el puente del escritorio. `panel/e2e-local/agentes.spec.ts` comprueba la pantalla de autorización, con sesión, sin ella y con un cliente que el servidor ya no reconoce.
+
 `TestUnaInstanciaVaciaSeUsaDePrincipioAFin` (`internal/plataforma/web`) da de alta un obligado sin archivo previo, entra como titular, lee `/salud`, el inicio, el calendario, los expedientes, la cola y el índice de `datos/`, sube las tres exportaciones del LROE por `POST /ficheros/subir`, importa y lee el libro y el IVA que salen de ellas, sincronizados con la base. Es la prueba de que el producto no depende del archivo del primer titular. El panel abierto sobre un obligado sin ejercicios lo recorren, con el servidor simulado, las dos pruebas «una instancia sin ejercicios trae el primer libro…» de `panel/e2e-local/navegacion-ui01.spec.ts`: las exportaciones de la sede y el certificado.
 
 ## Alta limpia y otro ejercicio (R13/R16)
