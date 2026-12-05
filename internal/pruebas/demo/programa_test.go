@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"strings"
 	"testing"
@@ -186,6 +187,53 @@ return {
 		}
 		if texto := ejecutar(t, titular, `return await kuestor.leer({ ruta: "../../etc/passwd" })`, nil); !strings.Contains(texto, "no es una ruta válida") {
 			t.Fatalf("ruta fuera del archivo: %s", texto)
+		}
+	})
+
+	t.Run("un agente interpreta un documento y el titular lo ve y lo borra", func(t *testing.T) {
+		const factura = "originales/facturas-recibidas/gestoria-noviembre.pdf"
+		llamar := func(sesion *mcp.ClientSession, nombre string, args map[string]any) (string, bool) {
+			t.Helper()
+			resultado, err := sesion.CallTool(ctx, &mcp.CallToolParams{Name: nombre, Arguments: args})
+			if err != nil {
+				t.Fatal(err)
+			}
+			return resultado.Content[0].(*mcp.TextContent).Text, resultado.IsError
+		}
+		if texto, fallo := llamar(titular, "interpretar_documento", map[string]any{"ruta": factura,
+			"texto": "Factura G/26/11 de GESTORÍA MODELO SL del 17/11/2026: 180,00 € de base y 217,80 € de total. Aún no está en el libro."}); fallo {
+			t.Fatalf("interpretar: %s", texto)
+		}
+		var vista struct{ Agente, Correo, Texto string }
+		ejecutar(t, titular, `
+const d = (await kuestor.documentos()).find(d => d.ruta === "`+factura+`");
+return { Agente: d.interpretacion.autor.agente, Correo: d.interpretacion.autor.correo, Texto: d.interpretacion.texto };`, &vista)
+		if vista.Correo != CorreoTitular || vista.Agente == "" || !strings.Contains(vista.Texto, "G/26/11") {
+			t.Fatalf("la interpretación en la colección: %+v", vista)
+		}
+		if texto, fallo := llamar(titular, "subir_texto", map[string]any{"destino": "analisis/interpretaciones/x.json", "contenido": "{}"}); !fallo || !strings.Contains(texto, "interpretar_documento") {
+			t.Fatalf("subir_texto escribió una interpretación sin validar: %s", texto)
+		}
+		if texto, fallo := llamar(titular, "interpretar_documento", map[string]any{"ruta": "originales/no-existe.pdf", "texto": "nada"}); !fallo {
+			t.Fatalf("interpretó un documento que no existe: %s", texto)
+		}
+		if r, err := conectar(CorreoLectura).CallTool(ctx, &mcp.CallToolParams{Name: "interpretar_documento",
+			Arguments: map[string]any{"ruta": factura, "texto": "lectura"}}); err == nil && !r.IsError {
+			t.Fatal("la lectora escribió una interpretación")
+		}
+		panel, err := e.Titular()
+		if err != nil {
+			t.Fatal(err)
+		}
+		consulta := "/archivo/interpretaciones?ruta=" + url.QueryEscape(factura)
+		if r, err := panel.Get(consulta); err != nil || r.Estado != http.StatusOK || !strings.Contains(string(r.Cuerpo), "G/26/11") {
+			t.Fatalf("el panel no ve la interpretación: %v %+v", err, r)
+		}
+		if r, err := panel.Borrar(consulta); err != nil || r.Estado != http.StatusOK {
+			t.Fatalf("el panel no la borra: %v %+v", err, r)
+		}
+		if r, err := panel.Get(consulta); err != nil || !strings.Contains(string(r.Cuerpo), `"interpretacion": null`) && !strings.Contains(string(r.Cuerpo), `"interpretacion":null`) {
+			t.Fatalf("tras borrarla: %v %s", err, r.Cuerpo)
 		}
 	})
 
