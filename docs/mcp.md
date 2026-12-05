@@ -19,6 +19,7 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 | Para | Herramientas |
 | --- | --- |
 | Situarse | `sesion`, `calendario`, `cola_de_revision`, `expedientes`, `indice`, `configuracion_fiscal` |
+| Calcular con todos los datos | `calcular` |
 | Leer datos y originales | `leer_dato`, `pedir_descarga` |
 | Revisar | `tratar_elementos` |
 | Incorporar ficheros | `pedir_subida`, `subir_texto`, `importar` |
@@ -29,6 +30,31 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 | Perfil y obligaciones | `configuracion_fiscal_guardar` |
 
 El rol de lectura solo ve las consultas. Colaborador y titular ven también las escrituras; las que el producto reserva al titular (`expedientes_decidir`, los registros de presentación, pago y resolución, `configuracion_fiscal_guardar`, `lroe_ensayar_envio`, `lroe_conciliar_envio`) solo las ve el titular. Cada herramienta llama a la misma ruta que el panel: mismas comprobaciones, misma sincronización antes de responder y misma línea en el registro, con `mcp <herramienta> de <correo>` delante.
+
+## Programas: `calcular`
+
+`calcular` ejecuta un programa en JavaScript que escribe el agente (ADR 0024). Es para lo que pide recorrer o cruzar muchos datos: sumas por trimestre o por proveedor, comparar el libro con lo declarado, buscar en el texto de las facturas o ver cómo cambiaría el IVA con un gasto que aún no existe. Solo lee; para cambiar algo están las demás herramientas.
+
+El programa pide datos y espera la respuesta (`await`), encadena lo que necesite y devuelve solo su conclusión:
+
+```js
+const gastos = await kuestor.gastos({ ejercicio: 2026 });
+const porProveedor = Object.groupBy(gastos.filter(g => g.computa), g => g.proveedor?.nombre ?? "sin proveedor");
+return Object.entries(porProveedor)
+  .map(([nombre, lista]) => ({ nombre, deducible: lista.flatMap(g => g.lineas).reduce((s, l) => s + l.cuota_deducible, 0) }))
+  .sort((a, b) => b.deducible - a.deducible)
+  .slice(0, 5)
+  .map(p => ({ ...p, deducible: calc.euros(p.deducible) }));
+```
+
+- **Texto de los PDF**: `kuestor.documentos()` dice de cada PDF si su texto está extraído, vacío (escaneado), fallido o pendiente. Se extrae al importar, así que un PDF subido después queda pendiente hasta la siguiente importación.
+- **Datos** (`kuestor.*`): ingresos, gastos y bienes de todos los ejercicios, el IVA recompuesto por trimestre con lo declarado, las declaraciones presentadas con sus casillas, los expedientes, los vencimientos, el perfil, los documentos, el texto literal de cada PDF y cualquier fichero de `datos/`, `asistencia/` o `analisis/` en crudo. Cada función admite el NIF del obligado; el rol que cuenta es el que el usuario tenga en él.
+- **Importes en céntimos**, enteros. Lo que redondea pasa por `calc` (`cuota`, `redondear`, `centimos`, `euros`, `trimestre`, `plazo`), que usa las reglas de los modelos: al céntimo, con las mitades alejándose de cero.
+- **Simulación**: `kuestor.simular({ejercicio, anotaciones})` repite el cálculo del IVA del ejercicio con ingresos o gastos que no existen. No toca el libro ni guarda nada.
+- **Sin IRPF**: Kuestor no liquida el IRPF. Los importes de IRPF son los anotados; lo que el agente calcule ahí es criterio suyo y tiene que decirlo.
+- **Límites**: un programa a la vez, 5 segundos y 256 MB; sin red, ficheros ni temporizadores. Cada programa corre en un proceso aparte que se mata si se pasa: un programa desbocado no tumba el servidor. La respuesta tiene el mismo tope que las demás herramientas. Kuestor no guarda ni el programa ni su resultado y deja una línea en el registro con su tamaño, sus lecturas y su duración.
+
+La descripción de la herramienta lleva la lista de funciones y la forma de cada dato, generada de los tipos del código.
 
 ## Qué no se puede
 
