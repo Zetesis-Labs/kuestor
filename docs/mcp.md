@@ -10,7 +10,7 @@ Hay tres formas, y en todas el agente actúa como una persona con su usuario de 
 2. **Pasarela con el proveedor OIDC** (además de lo anterior). Con `KUESTOR_OIDC_EMISOR` (ADR 0016), `KUESTOR_MCP_AUDIENCIA` (la audiencia que llevan los tokens para Kuestor) y `KUESTOR_MCP_SOLICITANTES` (los clientes del proveedor que pueden pedirlos, separados por comas), `/mcp` acepta también los tokens que una pasarela canjea por uno con la audiencia de Kuestor (RFC 8693). Kuestor rechaza cualquiera que no lleve su audiencia como única, que no haya pedido un solicitante de la lista, que no sea de acceso o que esté caducado. La identidad se reconoce por emisor y sujeto; la primera vez se vincula al usuario con el mismo correo, solo si el token lo trae verificado.
 3. **Aplicación de escritorio.** En Conexiones › Agentes, «Permitir agentes en este equipo». El panel muestra el bloque para Claude Desktop y la orden para Claude Code: lanzan `kuestor mcp -datos <carpeta de datos>`, que pasa la entrada y la salida estándar al MCP de la ventana abierta. Con la ventana cerrada, el puente contesta que hay que abrir Kuestor.
 
-Cada autorización abre una **sesión de agente**: caduca tras 30 días sin usarse y se retira en Conexiones › Agentes. Cambiar la contraseña de un usuario cierra también las de sus agentes. Una sesión de agente no abre el panel, y una sesión del panel no vale como token. No hay claves de API.
+Cada autorización abre una **sesión de agente**: caduca tras 30 días sin usarse y se retira en Conexiones › Agentes o, desde un agente, con `agentes_retirar`. Un agente ve y retira solo los agentes de su usuario, sea cual sea su rol; autorizar uno nuevo siempre pasa por el navegador. Cambiar la contraseña de un usuario cierra también las de sus agentes. Una sesión de agente no abre el panel, y una sesión del panel no vale como token. No hay claves de API.
 
 Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contraseña del certificado en el panel (LROE › «Guardar la contraseña cifrada en Kuestor», ADR 0017). Por MCP no se acepta como argumento.
 
@@ -19,6 +19,7 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 | Para | Herramientas |
 | --- | --- |
 | Situarse | `sesion`, `calendario`, `cola_de_revision`, `expedientes`, `indice`, `configuracion_fiscal` |
+| Tus agentes | `agentes`, `agentes_retirar` |
 | Leer datos y originales | `leer_dato`, `pedir_descarga` |
 | Revisar | `tratar_elementos` |
 | Incorporar ficheros | `pedir_subida`, `subir_texto`, `importar` |

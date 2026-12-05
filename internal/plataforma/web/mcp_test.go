@@ -194,8 +194,11 @@ func TestAccesoPorMCP(t *testing.T) {
 	if deLector["cola_de_revision"] == nil || deLector["leer_dato"] == nil {
 		t.Error("el lector no ve las consultas")
 	}
+	if deLector["agentes"] == nil || deLector["agentes_retirar"] == nil {
+		t.Error("el lector no puede ver ni retirar sus propios agentes")
+	}
 	for nombre, tool := range deLector {
-		if !tool.Annotations.ReadOnlyHint {
+		if !tool.Annotations.ReadOnlyHint && nombre != "agentes_retirar" {
 			t.Errorf("el lector ve una herramienta que escribe: %s", nombre)
 		}
 	}
