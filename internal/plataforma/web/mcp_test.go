@@ -205,6 +205,11 @@ func TestAccesoPorMCP(t *testing.T) {
 			t.Errorf("el titular no ve %s", nombre)
 		}
 	}
+	for _, nombre := range []string{"indice", "leer_dato", "calendario", "expedientes"} {
+		if deTitular[nombre] != nil {
+			t.Errorf("%s se retiró en favor de «calcular» (ADR 0025) y sigue ofreciéndose", nombre)
+		}
+	}
 	if manualesDelTitular := manualesDe(titular); len(manualesDelTitular) != 7 {
 		t.Errorf("el titular recibe los manuales %v", manualesDelTitular)
 	}
@@ -226,7 +231,7 @@ func TestAccesoPorMCP(t *testing.T) {
 
 	lector := conectar(sujetoLector, correoLector)
 	deLector := nombres(lector)
-	if deLector["cola_de_revision"] == nil || deLector["leer_dato"] == nil {
+	if deLector["cola_de_revision"] == nil || deLector["calcular"] == nil {
 		t.Error("el lector no ve las consultas")
 	}
 	if manualesDelLector := manualesDe(lector); strings.Join(manualesDelLector, ",") != "calcular,iva-bizkaia,ponerse-al-dia" {
@@ -253,7 +258,7 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "sesion", nil); mal || !strings.Contains(texto, correoTitular) || !strings.Contains(texto, `"rol": "titular"`) || !strings.Contains(texto, `"contrasena_guardada": false`) {
 		t.Fatalf("sesion: %s", texto)
 	}
-	for _, nombre := range []string{"calendario", "expedientes", "cola_de_revision", "indice", "configuracion_fiscal", "facturas_recibidas", "lroe_envios"} {
+	for _, nombre := range []string{"cola_de_revision", "configuracion_fiscal", "facturas_recibidas", "lroe_envios", "lroe_pendientes"} {
 		if texto, mal := llamar(titular, nombre, nil); mal {
 			t.Errorf("%s en una instancia vacía: %s", nombre, texto)
 		}
@@ -264,10 +269,10 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"campo": "no_existe"}); !mal || !strings.Contains(texto, "elementos") {
 		t.Errorf("un campo inexistente debe decir cuáles hay: %s", texto)
 	}
-	if texto, mal := llamar(titular, "calendario", map[string]any{"obligado": "X0000000X"}); !mal || !strings.Contains(texto, "no perteneces") {
+	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"obligado": "X0000000X"}); !mal || !strings.Contains(texto, "no perteneces") {
 		t.Errorf("obligado ajeno: %s", texto)
 	}
-	if texto, mal := llamar(titular, "calendario", map[string]any{"inventado": 1}); !mal || !strings.Contains(texto, "desconocido") {
+	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"inventado": 1}); !mal || !strings.Contains(texto, "desconocido") {
 		t.Errorf("argumento desconocido: %s", texto)
 	}
 
@@ -386,12 +391,6 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "subir_texto", map[string]any{"destino": "analisis/nota.json", "contenido": `{"visto":["a","b","c"]}`}); mal {
 		t.Fatalf("subir_texto: %s", texto)
 	}
-	if texto, mal := llamar(titular, "leer_dato", map[string]any{"ruta": "analisis/nota.json", "campo": "visto", "desde": 1, "limite": 1}); mal || !strings.Contains(texto, `"total":3`) || !strings.Contains(texto, `["b"]`) {
-		t.Errorf("leer_dato con paginación: %s", texto)
-	}
-	if texto, mal := llamar(titular, "leer_dato", map[string]any{"ruta": entrada.Ruta}); !mal || !strings.Contains(texto, "pedir_descarga") {
-		t.Errorf("leer un PDF como texto: %s", texto)
-	}
 
 	if texto, mal := llamar(titular, "lroe_sincronizar", nil); !mal || !strings.Contains(texto, "No hay contraseña del certificado guardada") {
 		t.Errorf("sincronizar sin contraseña guardada: %s", texto)
@@ -439,10 +438,10 @@ func TestAccesoPorMCP(t *testing.T) {
 	if manualesDeDos := manualesDe(dos); len(manualesDeDos) != 7 {
 		t.Errorf("titular de un obligado y lector de otro, recibe los manuales %v", manualesDeDos)
 	}
-	if texto, mal := llamar(dos, "calendario", nil); !mal || !strings.Contains(texto, "varios obligados") {
+	if texto, mal := llamar(dos, "cola_de_revision", nil); !mal || !strings.Contains(texto, "varios obligados") {
 		t.Errorf("con dos obligados hay que elegir: %s", texto)
 	}
-	if texto, mal := llamar(dos, "calendario", map[string]any{"obligado": otro.Nif}); mal {
+	if texto, mal := llamar(dos, "cola_de_revision", map[string]any{"obligado": otro.Nif}); mal {
 		t.Errorf("consultar el obligado en el que es lector: %s", texto)
 	}
 	for nombre, args := range map[string]map[string]any{

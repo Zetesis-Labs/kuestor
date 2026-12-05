@@ -18,10 +18,10 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 
 | Para | Herramientas |
 | --- | --- |
-| Situarse | `sesion`, `calendario`, `cola_de_revision`, `expedientes`, `indice`, `configuracion_fiscal` |
+| Situarse | `sesion`, `cola_de_revision`, `configuracion_fiscal`; lo que vence y en qué punto está cada declaración, con `calcular` |
 | Tus agentes | `agentes`, `agentes_retirar` |
 | Calcular con todos los datos | `calcular` |
-| Leer datos y originales | `leer_dato`, `pedir_descarga`, `interpretar_documento` (deja escrito lo que dice un documento) |
+| Leer datos y originales | `calcular` (`kuestor.leer` para cualquier JSON del archivo), `pedir_descarga`, `interpretar_documento` (deja escrito lo que dice un documento) |
 | Revisar | `tratar_elementos` |
 | Incorporar ficheros | `pedir_subida`, `subir_texto`, `importar` |
 | Facturas recibidas | `facturas_recibidas`, `factura_recibida_guardar`, `factura_recibida_preparar` |
