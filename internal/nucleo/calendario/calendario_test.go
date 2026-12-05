@@ -240,6 +240,20 @@ func Test349MensualJulioAgostoYDiciembre(t *testing.T) {
 	}
 }
 
+func TestElCuartoTrimestreDelIVASeLiquidaEnEl390(t *testing.T) {
+	if anual, ok := LiquidadoEn("Bizkaia", "303", "4T"); !ok || anual != "390" {
+		t.Fatalf("4T del 303: %q, %v", anual, ok)
+	}
+	if _, ok := FinDePlazo("bizkaia", "303", 2026, "4T"); ok {
+		t.Fatal("el 303 del 4T no tiene plazo propio en Bizkaia")
+	}
+	for _, caso := range [][3]string{{"bizkaia", "303", "3T"}, {"bizkaia", "130", "4T"}, {"bizkaia", "303", "ANUAL"}, {"gipuzkoa", "303", "4T"}, {"bizkaia", "303", "4"}} {
+		if anual, ok := LiquidadoEn(caso[0], caso[1], caso[2]); ok {
+			t.Errorf("%v se liquida en %q", caso, anual)
+		}
+	}
+}
+
 func TestValidarObligacionesSolapesYLimites(t *testing.T) {
 	cases := [][]Obligacion{
 		{{Modelo: "349", Periodicidad: "trimestral", Desde: "2026-3T", Hasta: "2026-3T"}, {Modelo: "349", Periodicidad: "mensual", Desde: "2026-08", Hasta: "2026-08"}},

@@ -241,6 +241,12 @@ return { Agente: d.interpretacion.autor.agente, Correo: d.interpretacion.autor.c
 		}
 	})
 
+	t.Run("el 4T del IVA remite al 390", func(t *testing.T) {
+		if texto := ejecutar(t, titular, `return calc.plazo("303", 2026, "4T")`, nil); !strings.Contains(texto, "se liquida en el 390 de 2026, que vence el 2027-02-01") {
+			t.Fatalf("plazo del 4T: %s", texto)
+		}
+	})
+
 	t.Run("la lectora también calcula", func(t *testing.T) {
 		var n int
 		ejecutar(t, conectar(CorreoLectura), `return (await kuestor.gastos({ ejercicio: 2026 })).length`, &n)
