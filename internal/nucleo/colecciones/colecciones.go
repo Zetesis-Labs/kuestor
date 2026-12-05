@@ -225,7 +225,6 @@ func (c campos) si(clave string) bool {
 	return c.codigo(clave) == "S"
 }
 
-// lineas da los números de línea que usan las claves con ese prefijo («Base imponible 1», «Base imponible 2»…).
 func (c campos) lineas(prefijo string) []string {
 	var numeros []string
 	if c.anotacion.CamposOrigen == nil {

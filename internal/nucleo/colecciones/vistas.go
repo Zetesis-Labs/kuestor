@@ -122,7 +122,6 @@ func DeIVA(ano declaraciones.Year) (IVA, error) {
 	return resultado, l.err
 }
 
-// lectura convierte importes del producto a céntimos y guarda el primero que no puede leer.
 type lectura struct{ err error }
 
 func (l *lectura) centimos(texto, campo string) int64 {
