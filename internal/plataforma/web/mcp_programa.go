@@ -155,8 +155,6 @@ type datosDePrograma struct {
 	rutas map[string]string
 }
 
-// lectorDePrograma da a un programa los datos de los obligados del usuario: cada lectura comprueba que pertenece al
-// obligado y lee su árbol con el cerrojo de lectura, como una petición GET del panel.
 type lectorDePrograma struct {
 	c          contextoMCP
 	porDefecto string
@@ -392,7 +390,6 @@ func argumentoDeTexto(args []json.RawMessage, que string) (string, error) {
 	return texto, nil
 }
 
-// arbol lee el árbol materializado de un obligado con el cerrojo de lectura, como una petición GET del panel.
 func (l *lectorDePrograma) arbol(ctx context.Context, obligado uuid.UUID, leer func(raiz string, conocidos map[string]string) error) error {
 	space, err := l.c.servidor.espacio(context.WithoutCancel(ctx), obligado)
 	if err != nil {
@@ -751,8 +748,6 @@ func mustJSON(valor any) json.RawMessage {
 	return crudo
 }
 
-// declararTipos escribe, en notación de TypeScript, la forma de los valores que reciben y devuelven las funciones de un
-// programa, sacada de los tipos de Go y de sus etiquetas json y doc: no se desfasa del código.
 func declararTipos(valores ...any) string {
 	var salida strings.Builder
 	vistos := map[reflect.Type]bool{}

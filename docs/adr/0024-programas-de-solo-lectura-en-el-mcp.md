@@ -31,6 +31,7 @@ Decidimos añadir una herramienta, `calcular`, que ejecuta un programa escrito p
 
 - Las lecturas sueltas quedan redundantes. Se mantienen hasta medir con una batería de preguntas de asesor sobre la instancia de demostración, con y sin `calcular`; esa medición decide también cuándo está hecho.
 - Una colección es un contrato con los agentes: cambiar el nombre o el sentido de un campo rompe programas que nadie ve. Se añade, no se cambia.
+- El tope del sistema es `RLIMIT_DATA` y no `RLIMIT_AS`: el runtime de Go reserva mucho más espacio de direcciones del que usa (en arm64 no arranca con un tope de memoria virtual razonable), y `RLIMIT_DATA` solo cuenta la memoria que de verdad se escribe.
 - Cada programa arranca un proceso: unos milisegundos más por llamada. Fuera de Linux no hay tope de datos del sistema; el hijo solo cuenta con el límite del recolector y con que el servidor lo mata al pasar de tiempo.
 - El binario que corre los programas tiene que llamar a `programa.Hijo()` al arrancar, y las pruebas que los ejecutan, en su `TestMain`.
 - Un programa puede agotar su tiempo con un libro muy grande; el tope se revisa con la medición.

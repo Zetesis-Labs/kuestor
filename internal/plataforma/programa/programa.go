@@ -91,8 +91,6 @@ func (r *registro) anotar(linea string) {
 	r.lineas = append(r.lineas, linea)
 }
 
-// ejecutarAqui corre el programa en este proceso como el cuerpo de una función asíncrona: puede usar await y return.
-// Los objetos son los globales que ve, cada uno con sus funciones.
 func ejecutarAqui(ctx context.Context, codigo string, objetos map[string]map[string]Funcion, limites Limites) (Resultado, error) {
 	compilado, err := goja.Compile(nombreFuente, "(async () => {"+codigo+"\n})()", true)
 	if err != nil {
