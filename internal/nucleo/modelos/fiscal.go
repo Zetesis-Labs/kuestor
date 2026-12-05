@@ -14,6 +14,13 @@ import (
 const Fuente303 = "https://www.batuz.eus/fitxategiak/batuz/lroe/reglas%20_borrador_303_cas_v1.0.4.pdf"
 const Fuente390 = "https://www.batuz.eus/fitxategiak/batuz/lroe/reglas_borrador_390_cas_v1.0.3.pdf"
 
+var casillasDePorcentaje = map[string][]string{"303": {"32"}, "390": {"84", "88", "103", "195"}}
+
+// EsPorcentaje dice si una casilla de un modelo es un porcentaje y no un importe.
+func EsPorcentaje(modelo, casilla string) bool {
+	return slices.Contains(casillasDePorcentaje[modelo], casilla)
+}
+
 func codigo(valor string) string {
 	partes := strings.Fields(valor)
 	if len(partes) == 0 {
