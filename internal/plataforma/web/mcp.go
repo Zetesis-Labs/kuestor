@@ -20,7 +20,7 @@ import (
 const instruccionesMCP = `Kuestor es la fuente de verdad de las presentaciones fiscales de un obligado: qué toca, qué está preparado, qué se presentó y con qué justificante. Su libro es el LROE de Bizkaia.
 
 Cómo trabajar:
-- Empieza por «sesion» (quién eres, tus obligados y tu rol), «calendario» (qué vence) y «cola_de_revision» (qué pide decisión).
+- Empieza por «sesion» (quién eres, tus obligados y tu rol) y «cola_de_revision» (qué pide decisión). Lo que vence y en qué punto está cada declaración, y cualquier otro dato del archivo, se leen con un programa de «calcular»: kuestor.expedientes(), kuestor.vencimientos(), kuestor.leer({ruta}).
 - Si tu cliente carga skills del servidor, Kuestor ofrece manuales por tarea (ponerse al día, calcular, factura recibida, gasto sin factura, correcciones del LROE, IVA en Bizkaia, modelo 349): léelos antes de una tarea que no conozcas.
 - Los importes son cadenas decimales con punto y las fechas AAAA-MM-DD, salvo que la herramienta diga otra cosa.
 - Las respuestas grandes se recortan: usa «campo», «contiene», «desde» y «limite» para quedarte con la parte que necesitas.
