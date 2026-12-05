@@ -100,6 +100,8 @@ Archivo fiscal de una persona autónoma en Bizkaia. Distingue preparar declaraci
 
 **Interpretación de un documento:** texto que un agente escribe sobre lo que contiene un original, ligado a su huella, con quién lo escribió y cuándo. Hay una por documento y se puede reescribir. No es una fuente ni acredita nada: sirve para encontrar y entender sin volver a leer el documento. Kuestor la guarda pero nunca la escribe. _Evitar_: resumen oficial, extracción, que es la que hace Kuestor de las casillas de una declaración.
 
+**Manual:** instrucciones de una tarea que Kuestor ofrece a los agentes como skill por MCP: qué herramientas usar, en qué orden y qué trampas evitar. Va con cada versión del producto, igual para todos los obligados, y nunca lleva datos de ninguno. Cada rol recibe los de lo que puede hacer. _Evitar_: guía, que es la documentación para personas de `docs/`.
+
 **Anotación hipotética:** ingreso o gasto que un programa añade al libro solo para calcular qué pasaría. No existe en el LROE ni se guarda, y lo que sale de ella es un cálculo propuesto.
 
 **Posible intracomunitaria:** gasto con factura cuyo país o identificador del proveedor invita a revisar su tratamiento, pero que no consta como adquisición intracomunitaria en el libro. El indicio no acredita el origen del transporte, el establecimiento prestador ni una obligación de declarar. No se suma al 349 hasta resolver su calificación.

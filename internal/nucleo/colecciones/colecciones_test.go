@@ -1,9 +1,12 @@
 package colecciones
 
 import (
+	"encoding/json"
+	"reflect"
 	"testing"
 
 	"github.com/Zetesis-Labs/kuestor/internal/jsonorden"
+	"github.com/Zetesis-Labs/kuestor/internal/nucleo/expedientes"
 	"github.com/Zetesis-Labs/kuestor/internal/nucleo/modelos"
 	"github.com/Zetesis-Labs/kuestor/internal/nucleo/registros"
 )
@@ -139,5 +142,45 @@ func TestLasCasillasDePorcentajeNoSeLeenComoImportes(t *testing.T) {
 	}
 	if anual := Casillas("390", casillas); anual["32"] != int64(10000) {
 		t.Fatalf("la 32 del 390 es un importe: %#v", anual)
+	}
+}
+
+func TestUnExpedienteLlevaTodosSusCamposALaColeccion(t *testing.T) {
+	var origen expedientes.Expediente
+	campos := reflect.ValueOf(&origen).Elem()
+	for i := range campos.NumField() {
+		switch campo := campos.Field(i); campo.Kind() {
+		case reflect.String:
+			campo.SetString("x")
+		case reflect.Int:
+			campo.SetInt(1)
+		case reflect.Bool:
+			campo.SetBool(true)
+		}
+	}
+	importe := "12.34"
+	origen.ResultadoDeclarado, origen.ResultadoLibro = &importe, &importe
+	origen.Pago = &expedientes.PagoDeclaracion{Estado: "x", Importe: importe, Fecha: "x", Referencia: "x"}
+	destino, err := DeExpediente(origen)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var deOrigen, deDestino map[string]any
+	for valor, mapa := range map[any]*map[string]any{origen: &deOrigen, destino: &deDestino} {
+		cuerpo, err := json.Marshal(valor)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(cuerpo, mapa); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(deOrigen) != campos.NumField() {
+		t.Fatalf("el expediente de origen tiene %d campos y salen %d en JSON", campos.NumField(), len(deOrigen))
+	}
+	for clave := range deOrigen {
+		if valor, ok := deDestino[clave]; !ok || valor == nil || valor == "" || valor == false || valor == float64(0) {
+			t.Errorf("%s no llega a la colección de expedientes: %v", clave, valor)
+		}
 	}
 }

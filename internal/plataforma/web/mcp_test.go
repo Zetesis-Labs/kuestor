@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/modelcontextprotocol/go-sdk/extensions/skills"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/acceso"
@@ -137,6 +138,9 @@ func TestAccesoPorMCP(t *testing.T) {
 	conectar := func(sujeto, correo string) *mcp.ClientSession {
 		t.Helper()
 		cliente := mcp.NewClient(&mcp.Implementation{Name: "prueba", Version: "1"}, nil)
+		if err := skills.AddMethods(cliente); err != nil {
+			t.Fatal(err)
+		}
 		sesion, err := cliente.Connect(ctx, &mcp.StreamableClientTransport{Endpoint: ts.URL + "/mcp", DisableStandaloneSSE: true,
 			HTTPClient: &http.Client{Transport: conPortador{token(sujeto, correo, nil)}}}, nil)
 		if err != nil {
@@ -157,6 +161,34 @@ func TestAccesoPorMCP(t *testing.T) {
 		}
 		return salida
 	}
+	manualesDe := func(sesion *mcp.ClientSession) []string {
+		t.Helper()
+		salida := []string{}
+		for skill, err := range skills.List(ctx, sesion, nil, nil) {
+			if err != nil {
+				t.Fatal(err)
+			}
+			pedida, err := skills.Get(ctx, sesion, &skills.GetSkillParams{URI: skill.URI})
+			if err != nil {
+				t.Fatalf("skills/get %s: %v", skill.URI, err)
+			}
+			recursos, ok := pedida.Skill.Resources.List()
+			if !ok || len(recursos) == 0 {
+				t.Fatalf("%s sin manifiesto", skill.URI)
+			}
+			for _, recurso := range recursos {
+				leido, err := sesion.ReadResource(ctx, &mcp.ReadResourceParams{URI: recurso.URI})
+				if err != nil || len(leido.Contents) != 1 {
+					t.Fatalf("leer %s: %v", recurso.URI, err)
+				}
+				if err := skills.VerifyResource(pedida.Skill, recurso.URI, []byte(leido.Contents[0].Text)); err != nil {
+					t.Error(err)
+				}
+			}
+			salida = append(salida, skill.Frontmatter.Name())
+		}
+		return salida
+	}
 	llamar := func(sesion *mcp.ClientSession, nombre string, args map[string]any) (string, bool) {
 		t.Helper()
 		resultado, err := sesion.CallTool(ctx, &mcp.CallToolParams{Name: nombre, Arguments: args})
@@ -172,6 +204,14 @@ func TestAccesoPorMCP(t *testing.T) {
 		if deTitular[nombre] == nil {
 			t.Errorf("el titular no ve %s", nombre)
 		}
+	}
+	for _, nombre := range []string{"indice", "leer_dato", "calendario", "expedientes"} {
+		if deTitular[nombre] != nil {
+			t.Errorf("%s se retiró en favor de «calcular» (ADR 0025) y sigue ofreciéndose", nombre)
+		}
+	}
+	if manualesDelTitular := manualesDe(titular); len(manualesDelTitular) != 7 {
+		t.Errorf("el titular recibe los manuales %v", manualesDelTitular)
 	}
 	for nombre, tool := range deTitular {
 		if tool.Annotations == nil || tool.Description == "" {
@@ -191,8 +231,17 @@ func TestAccesoPorMCP(t *testing.T) {
 
 	lector := conectar(sujetoLector, correoLector)
 	deLector := nombres(lector)
-	if deLector["cola_de_revision"] == nil || deLector["leer_dato"] == nil {
+	if deLector["cola_de_revision"] == nil || deLector["calcular"] == nil {
 		t.Error("el lector no ve las consultas")
+	}
+	if manualesDelLector := manualesDe(lector); strings.Join(manualesDelLector, ",") != "calcular,iva-bizkaia,ponerse-al-dia" {
+		t.Errorf("el lector recibe los manuales %v; solo le tocan los de consulta", manualesDelLector)
+	}
+	if _, err := lector.ReadResource(ctx, &mcp.ReadResourceParams{URI: "skill://modelo-349/SKILL.md"}); err == nil {
+		t.Error("el lector lee un manual de escritura")
+	}
+	if _, err := skills.Get(ctx, lector, &skills.GetSkillParams{URI: "skill://modelo-349/SKILL.md"}); err == nil {
+		t.Error("el lector pide un manual de escritura")
 	}
 	if deLector["agentes"] == nil || deLector["agentes_retirar"] == nil {
 		t.Error("el lector no puede ver ni retirar sus propios agentes")
@@ -209,7 +258,7 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "sesion", nil); mal || !strings.Contains(texto, correoTitular) || !strings.Contains(texto, `"rol": "titular"`) || !strings.Contains(texto, `"contrasena_guardada": false`) {
 		t.Fatalf("sesion: %s", texto)
 	}
-	for _, nombre := range []string{"calendario", "expedientes", "cola_de_revision", "indice", "configuracion_fiscal", "facturas_recibidas", "lroe_envios"} {
+	for _, nombre := range []string{"cola_de_revision", "configuracion_fiscal", "facturas_recibidas", "lroe_envios", "lroe_pendientes"} {
 		if texto, mal := llamar(titular, nombre, nil); mal {
 			t.Errorf("%s en una instancia vacía: %s", nombre, texto)
 		}
@@ -220,10 +269,10 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"campo": "no_existe"}); !mal || !strings.Contains(texto, "elementos") {
 		t.Errorf("un campo inexistente debe decir cuáles hay: %s", texto)
 	}
-	if texto, mal := llamar(titular, "calendario", map[string]any{"obligado": "X0000000X"}); !mal || !strings.Contains(texto, "no perteneces") {
+	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"obligado": "X0000000X"}); !mal || !strings.Contains(texto, "no perteneces") {
 		t.Errorf("obligado ajeno: %s", texto)
 	}
-	if texto, mal := llamar(titular, "calendario", map[string]any{"inventado": 1}); !mal || !strings.Contains(texto, "desconocido") {
+	if texto, mal := llamar(titular, "cola_de_revision", map[string]any{"inventado": 1}); !mal || !strings.Contains(texto, "desconocido") {
 		t.Errorf("argumento desconocido: %s", texto)
 	}
 
@@ -342,12 +391,6 @@ func TestAccesoPorMCP(t *testing.T) {
 	if texto, mal := llamar(titular, "subir_texto", map[string]any{"destino": "analisis/nota.json", "contenido": `{"visto":["a","b","c"]}`}); mal {
 		t.Fatalf("subir_texto: %s", texto)
 	}
-	if texto, mal := llamar(titular, "leer_dato", map[string]any{"ruta": "analisis/nota.json", "campo": "visto", "desde": 1, "limite": 1}); mal || !strings.Contains(texto, `"total":3`) || !strings.Contains(texto, `["b"]`) {
-		t.Errorf("leer_dato con paginación: %s", texto)
-	}
-	if texto, mal := llamar(titular, "leer_dato", map[string]any{"ruta": entrada.Ruta}); !mal || !strings.Contains(texto, "pedir_descarga") {
-		t.Errorf("leer un PDF como texto: %s", texto)
-	}
 
 	if texto, mal := llamar(titular, "lroe_sincronizar", nil); !mal || !strings.Contains(texto, "No hay contraseña del certificado guardada") {
 		t.Errorf("sincronizar sin contraseña guardada: %s", texto)
@@ -392,10 +435,13 @@ func TestAccesoPorMCP(t *testing.T) {
 		t.Fatal(err)
 	}
 	dos := conectar(sujetoTitular, correoTitular)
-	if texto, mal := llamar(dos, "calendario", nil); !mal || !strings.Contains(texto, "varios obligados") {
+	if manualesDeDos := manualesDe(dos); len(manualesDeDos) != 7 {
+		t.Errorf("titular de un obligado y lector de otro, recibe los manuales %v", manualesDeDos)
+	}
+	if texto, mal := llamar(dos, "cola_de_revision", nil); !mal || !strings.Contains(texto, "varios obligados") {
 		t.Errorf("con dos obligados hay que elegir: %s", texto)
 	}
-	if texto, mal := llamar(dos, "calendario", map[string]any{"obligado": otro.Nif}); mal {
+	if texto, mal := llamar(dos, "cola_de_revision", map[string]any{"obligado": otro.Nif}); mal {
 		t.Errorf("consultar el obligado en el que es lector: %s", texto)
 	}
 	for nombre, args := range map[string]map[string]any{

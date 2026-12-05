@@ -194,6 +194,7 @@ type Expediente struct {
 	PlazoFin             string `json:"plazo_fin"`
 	Dias                 int    `json:"dias" doc:"días hasta el fin del plazo; negativos si ya pasó"`
 	Estado               string `json:"estado"`
+	EstadoDerivado       string `json:"estado_derivado" doc:"el estado que sale del archivo, antes de la decisión del titular"`
 	Siguiente            string `json:"siguiente" doc:"qué falta para avanzar"`
 	Presentado           bool   `json:"presentado"`
 	FechaPresentacion    string `json:"fecha_presentacion"`
@@ -208,10 +209,16 @@ type Expediente struct {
 	ComparacionesSinDato int    `json:"comparaciones_sin_dato"`
 	AvisosAltos          int    `json:"avisos_altos"`
 	AvisosMedios         int    `json:"avisos_medios"`
+	AvisosAceptados      int    `json:"avisos_aceptados"`
 	AvisosPendientes     int    `json:"avisos_pendientes"`
 	Decision             string `json:"decision" doc:"cerrado o abierto, decidido por el titular"`
 	NotaDecision         string `json:"nota_decision"`
+	DecididoEl           string `json:"decidido_el" doc:"cuándo decidió el titular"`
 	CierreDesfasado      bool   `json:"cierre_desfasado"`
+	VersionID            string `json:"version_id" doc:"versión preparada que cuenta para el estado (la vigente o la última); vacía si no hay; su ficha, con «expediente_detalle»"`
+	VersionVigenteID     string `json:"version_vigente_id" doc:"versión presentada vigente; vacía si no hay"`
+	ActualDifiere        bool   `json:"actual_difiere" doc:"el cálculo actual del libro ya no coincide con esa versión"`
+	CorreccionPendiente  bool   `json:"correccion_pendiente" doc:"hay una corrección de la versión vigente que aún no es efectiva"`
 	Pago                 *Pago  `json:"pago"`
 }
 
@@ -221,10 +228,12 @@ func DeExpediente(e expedientes.Expediente) (Expediente, error) {
 	campo := fmt.Sprintf("expediente %s %d %s", e.Modelo, e.Ejercicio, e.Periodo)
 	resultado := Expediente{Modelo: e.Modelo, Nombre: e.Nombre, Ejercicio: e.Ejercicio, Periodo: e.Periodo, PlazoInicio: e.PlazoInicio,
 		PlazoFin: e.PlazoFin, Dias: e.Dias, Estado: e.Estado, Siguiente: e.Siguiente, Presentado: e.Presentado, FechaPresentacion: e.FechaPresentacion,
-		FueraDePlazo: e.FueraDePlazo, Registro: e.Registro, Declaracion: e.Declaracion, Justificante: e.Justificante,
+		FueraDePlazo: e.FueraDePlazo, Registro: e.Registro, Declaracion: e.Declaracion, Justificante: e.Justificante, EstadoDerivado: e.EstadoDerivado,
 		ResultadoDeclarado: l.opcional(e.ResultadoDeclarado, campo+", resultado declarado"), ResultadoLibro: l.opcional(e.ResultadoLibro, campo+", resultado del libro"), Diferencias: e.Diferencias,
 		DiferenciasDesglose: e.DiferenciasDesglose, ComparacionesSinDato: e.SinDato, AvisosAltos: e.AvisosAltos, AvisosMedios: e.AvisosMedios,
-		AvisosPendientes: e.AvisosPendientes, Decision: e.Decision, NotaDecision: e.NotaDecision, CierreDesfasado: e.CierreDesfasado}
+		AvisosAceptados: e.AvisosAceptados, AvisosPendientes: e.AvisosPendientes, Decision: e.Decision, NotaDecision: e.NotaDecision, DecididoEl: e.DecididoEl,
+		CierreDesfasado: e.CierreDesfasado, VersionID: e.VersionID, VersionVigenteID: e.VersionVigenteID, ActualDifiere: e.ActualDifiere,
+		CorreccionPendiente: e.CorreccionPendiente}
 	if e.Pago != nil {
 		resultado.Pago = &Pago{Estado: e.Pago.Estado, Fecha: e.Pago.Fecha, Referencia: e.Pago.Referencia,
 			Importe: l.opcional(&e.Pago.Importe, campo+", importe pagado")}

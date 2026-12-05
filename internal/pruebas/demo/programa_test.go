@@ -7,8 +7,11 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
@@ -19,6 +22,8 @@ func TestMain(m *testing.M) {
 	programa.Hijo()
 	os.Exit(m.Run())
 }
+
+var bloqueDeCodigo = regexp.MustCompile("(?s)```([^\n]*)\n(.*?)```")
 
 type conToken struct{ token string }
 
@@ -264,6 +269,71 @@ return { Agente: d.interpretacion.autor.agente, Correo: d.interpretacion.autor.c
 return { Estado: (await kuestor.documentos()).find(d => d.ruta === ruta)?.texto ?? "", Texto: await kuestor.texto({ ruta }) };`, &leido)
 		if leido.Estado != "fallo" || leido.Texto != nil {
 			t.Fatalf("PDF ilegible: %+v", leido)
+		}
+	})
+
+	t.Run("lo que daban las consultas retiradas sale de calcular", func(t *testing.T) {
+		var vista struct {
+			Hoy                    string
+			Expedientes, Derivados int
+			ConVigente, Decididos  int
+			Cerrados, Vencimientos int
+			EjerciciosDelIndice    int
+		}
+		ejecutar(t, titular, `
+const expedientes = await kuestor.expedientes();
+const indice = await kuestor.leer({ ruta: "datos/indice.json" });
+return {
+  Hoy: await kuestor.hoy(),
+  Expedientes: expedientes.length,
+  Derivados: expedientes.filter(e => e.estado_derivado !== "").length,
+  ConVigente: expedientes.filter(e => e.version_vigente_id !== "" && e.version_id !== "").length,
+  Decididos: expedientes.filter(e => e.decision === "cerrado" && e.decidido_el !== "").length,
+  Cerrados: expedientes.filter(e => e.decision === "cerrado").length,
+  Vencimientos: (await kuestor.vencimientos()).length,
+  EjerciciosDelIndice: indice.ejercicios.length,
+};`, &vista)
+		hoy, err := Hoy()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if vista.Hoy != hoy.Format(time.DateOnly) {
+			t.Errorf("kuestor.hoy() da %s y la instancia vive el %s", vista.Hoy, hoy.Format(time.DateOnly))
+		}
+		if vista.Expedientes == 0 || vista.Derivados != vista.Expedientes || vista.ConVigente == 0 || vista.Cerrados == 0 || vista.Decididos != vista.Cerrados ||
+			vista.Vencimientos == 0 || vista.EjerciciosDelIndice == 0 {
+			t.Fatalf("vista: %+v", vista)
+		}
+	})
+
+	t.Run("los programas de los manuales funcionan", func(t *testing.T) {
+		ficheros, err := filepath.Glob(filepath.Join("..", "..", "plataforma", "web", "manuales", "*", "*.md"))
+		if err != nil || len(ficheros) == 0 {
+			t.Fatalf("manuales: %v %v", ficheros, err)
+		}
+		programas := 0
+		for _, fichero := range ficheros {
+			contenido, err := os.ReadFile(fichero)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, bloque := range bloqueDeCodigo.FindAllStringSubmatch(string(contenido), -1) {
+				if bloque[1] != "js" {
+					t.Errorf("%s: un bloque de código en %q; en un manual, todo bloque es un programa de calcular en js", fichero, bloque[1])
+					continue
+				}
+				programas++
+				resultado, err := titular.CallTool(ctx, &mcp.CallToolParams{Name: "calcular", Arguments: map[string]any{"codigo": bloque[2]}})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if resultado.IsError {
+					t.Errorf("%s: un programa falla:\n%s\n%s", fichero, bloque[2], resultado.Content[0].(*mcp.TextContent).Text)
+				}
+			}
+		}
+		if programas < 8 {
+			t.Errorf("solo hay %d programas en los manuales", programas)
 		}
 	})
 

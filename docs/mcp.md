@@ -18,10 +18,10 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 
 | Para | Herramientas |
 | --- | --- |
-| Situarse | `sesion`, `calendario`, `cola_de_revision`, `expedientes`, `indice`, `configuracion_fiscal` |
+| Situarse | `sesion`, `cola_de_revision`, `configuracion_fiscal`; lo que vence y en qué punto está cada declaración, con `calcular` |
 | Tus agentes | `agentes`, `agentes_retirar` |
 | Calcular con todos los datos | `calcular` |
-| Leer datos y originales | `leer_dato`, `pedir_descarga`, `interpretar_documento` (deja escrito lo que dice un documento) |
+| Leer datos y originales | `calcular` (`kuestor.leer` para cualquier JSON del archivo), `pedir_descarga`, `interpretar_documento` (deja escrito lo que dice un documento) |
 | Revisar | `tratar_elementos` |
 | Incorporar ficheros | `pedir_subida`, `subir_texto`, `importar` |
 | Facturas recibidas | `facturas_recibidas`, `factura_recibida_guardar`, `factura_recibida_preparar` |
@@ -50,7 +50,7 @@ return Object.entries(porProveedor)
 
 - **Texto de los PDF**: `kuestor.documentos()` dice de cada PDF si su texto está extraído, vacío (escaneado), fallido o pendiente. Se extrae al importar, así que un PDF subido después queda pendiente hasta la siguiente importación. `kuestor.texto` da el texto de uno extraído y `null` de los demás, para que un programa que recorre muchos no se pare en uno ilegible.
 - **Interpretaciones**: un agente deja escrito lo que entendió de un documento con `interpretar_documento` (qué es, de quién, fechas, importes, a qué anotación corresponde). Hay una por documento; la siguiente la sustituye. Los programas la ven en `kuestor.documentos()` y el titular, junto al documento en el panel, donde la puede borrar. No es una fuente ni acredita nada.
-- **Datos** (`kuestor.*`): ingresos, gastos y bienes de todos los ejercicios, el IVA recompuesto por trimestre con lo declarado, las declaraciones presentadas con sus casillas, los expedientes, los vencimientos, el perfil, los documentos, el texto literal de cada PDF y cualquier fichero de `datos/`, `asistencia/` o `analisis/` en crudo. Cada función admite el NIF del obligado; el rol que cuenta es el que el usuario tenga en él.
+- **Datos** (`kuestor.*`): ingresos, gastos y bienes de todos los ejercicios, el IVA recompuesto por trimestre con lo declarado, las declaraciones presentadas con sus casillas, los expedientes, los vencimientos, el perfil, los documentos, el texto literal de cada PDF, la fecha del servidor y cualquier fichero de `datos/`, `asistencia/` o `analisis/` en crudo. Cada función admite el NIF del obligado; el rol que cuenta es el que el usuario tenga en él.
 - **Importes en céntimos**, enteros. Lo que redondea pasa por `calc` (`cuota`, `redondear`, `centimos`, `euros`, `trimestre`, `plazo`), que usa las reglas de los modelos: al céntimo, con las mitades alejándose de cero.
 - **Simulación**: `kuestor.simular({ejercicio, anotaciones})` repite el cálculo del IVA del ejercicio con ingresos o gastos que no existen. No toca el libro ni guarda nada.
 - **Sin IRPF**: Kuestor no liquida el IRPF. Los importes de IRPF son los anotados; lo que el agente calcule ahí es criterio suyo y tiene que decirlo.
@@ -73,19 +73,13 @@ Un modelo no puede pasar un PDF como argumento. `pedir_subida` (y `pedir_subida_
 
 Las consultas admiten `campo` (un camino como `elementos` o `versiones.0.estado`), `contiene`, `desde` y `limite`. Una respuesta que no cabe se sustituye por un esbozo de su forma para elegir qué pedir.
 
-## Recorrido de una factura recibida
+## Manuales para agentes
 
-1. `pedir_subida` con destino `originales/facturas-recibidas/<nombre>.pdf` y `curl -T` del PDF: la respuesta trae `ruta` y `sha256`.
-2. `factura_recibida_guardar` con los datos leídos del documento (se puede copiar la calificación de otra factura del proveedor con `lroe_facturas_anotadas`): devuelve la `revision`.
-3. `factura_recibida_preparar` con esa `revision`: valida con las reglas de Batuz y el esquema oficial y devuelve la carpeta del expediente.
-4. `lroe_ensayar_envio` con esa carpeta: ensayo en pruebas y verificación.
-5. El titular abre el expediente en el panel y pulsa el envío real. Después, `lroe_sincronizar`.
+Kuestor ofrece por MCP, como skills (ADR 0025), un manual por tarea: `ponerse-al-dia`, `calcular` (con ejemplos de programas), `factura-recibida`, `gasto-sin-factura`, `correcciones-lroe`, `iva-bizkaia` y `modelo-349`. El cliente carga al principio solo el nombre y la descripción de cada uno y lee el resto cuando la tarea lo pide. Cada rol recibe los de lo que puede hacer: el de lectura, `ponerse-al-dia`, `calcular` e `iva-bizkaia`.
 
-## Recorrido de un gasto sin factura
+Claude Code los carga desde la versión 2.1.331 (en beta) y los ofrece como `kuestor:<manual>`; la primera vez, y cuando cambian sus ficheros, pide aprobarlos. Claude en la web y en Claude Desktop no cargan skills de un servidor MCP: para ellos la guía sigue en las descripciones de las herramientas.
 
-1. `pedir_subida` con destino `originales/gastos-sin-factura/<nombre>` (PDF, PNG o JPEG) y `curl -T` de cada justificante: el resguardo de la compra, el cargo del pago o un recibí.
-2. `lroe_preparar_gasto_sin_factura` con el ejercicio, la descripción, el gasto (fecha de operación, epígrafe, concepto e importe) y la ruta y el `sha256` de cada justificante. Sin `linea`, Kuestor usa la primera libre.
-3. `lroe_ensayar_envio` con la carpeta devuelta. El envío real lo hace el titular en el panel. Guía: [gastos sin factura puntuales](gastos-sin-factura-puntuales.md).
+Los manuales están en [`internal/plataforma/web/manuales/`](../internal/plataforma/web/manuales/): ahí están también, paso a paso, los recorridos de una factura recibida y de un gasto sin factura (para personas, [gastos sin factura puntuales](gastos-sin-factura-puntuales.md)). Al escribir uno, una herramienta va entre comillas latinas («nombre») y un campo o un valor, entre acentos graves: las pruebas comprueban que lo citado existe y ejecutan cada programa sobre la demostración.
 
 ## Lo que sigue en la terminal
 
