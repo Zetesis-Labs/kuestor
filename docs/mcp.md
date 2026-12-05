@@ -20,7 +20,7 @@ Para que un agente consulte el LROE o ensaye envíos, el titular guarda la contr
 | --- | --- |
 | Situarse | `sesion`, `calendario`, `cola_de_revision`, `expedientes`, `indice`, `configuracion_fiscal` |
 | Calcular con todos los datos | `calcular` |
-| Leer datos y originales | `leer_dato`, `pedir_descarga` |
+| Leer datos y originales | `leer_dato`, `pedir_descarga`, `interpretar_documento` (deja escrito lo que dice un documento) |
 | Revisar | `tratar_elementos` |
 | Incorporar ficheros | `pedir_subida`, `subir_texto`, `importar` |
 | Facturas recibidas | `facturas_recibidas`, `factura_recibida_guardar`, `factura_recibida_preparar` |
@@ -48,6 +48,7 @@ return Object.entries(porProveedor)
 ```
 
 - **Texto de los PDF**: `kuestor.documentos()` dice de cada PDF si su texto está extraído, vacío (escaneado), fallido o pendiente. Se extrae al importar, así que un PDF subido después queda pendiente hasta la siguiente importación.
+- **Interpretaciones**: un agente deja escrito lo que entendió de un documento con `interpretar_documento` (qué es, de quién, fechas, importes, a qué anotación corresponde). Hay una por documento; la siguiente la sustituye. Los programas la ven en `kuestor.documentos()` y el titular, junto al documento en el panel, donde la puede borrar. No es una fuente ni acredita nada.
 - **Datos** (`kuestor.*`): ingresos, gastos y bienes de todos los ejercicios, el IVA recompuesto por trimestre con lo declarado, las declaraciones presentadas con sus casillas, los expedientes, los vencimientos, el perfil, los documentos, el texto literal de cada PDF y cualquier fichero de `datos/`, `asistencia/` o `analisis/` en crudo. Cada función admite el NIF del obligado; el rol que cuenta es el que el usuario tenga en él.
 - **Importes en céntimos**, enteros. Lo que redondea pasa por `calc` (`cuota`, `redondear`, `centimos`, `euros`, `trimestre`, `plazo`), que usa las reglas de los modelos: al céntimo, con las mitades alejándose de cero.
 - **Simulación**: `kuestor.simular({ejercicio, anotaciones})` repite el cálculo del IVA del ejercicio con ingresos o gastos que no existen. No toca el libro ni guarda nada.
