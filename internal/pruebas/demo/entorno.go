@@ -53,6 +53,7 @@ var Obligada = lroe.Obligado{NIF: "00000000T", Nombre: "Ane", Apellido1: "Etxeba
 
 // Entorno es una instancia de demostración viva: su esquema de base, su cubo y su árbol de trabajo duran hasta Cerrar.
 type Entorno struct {
+	app        *web.Servidor
 	mu         sync.Mutex
 	panel      string
 	hoy        time.Time
@@ -164,7 +165,7 @@ func Nuevo(panel string) (_ *Entorno, fallo error) {
 		return nil, err
 	}
 	e.instancia = &instancia.Servicio{BD: e.base, Objetos: almacen, ClaveSecretos: bytes.Repeat([]byte{5}, 32)}
-	e.acceso = &acceso.Servicio{BD: e.base}
+	e.acceso = &acceso.Servicio{BD: e.base, OAuth: &acceso.OAuth{Emisor: direccionPorDefecto, Clave: acceso.ClaveDeClientes(bytes.Repeat([]byte{5}, 32))}}
 	e.simulador = hacienda.Nuevo(contrasenaCert, e.reloj.Ahora)
 	e.bizkaia = nuevoBizkaia(e.reloj.hoy, contrasenaCert)
 	if err = e.altaDeUsuarios(ctx); err != nil {
@@ -174,6 +175,8 @@ func Nuevo(panel string) (_ *Entorno, fallo error) {
 	app := &web.Servidor{Acceso: e.acceso, Instancia: e.instancia, Trabajo: trabajo, Panel: e.panel, ConectarLROE: e.simulador.Conectar, ConsultaLROE: lroeapi.Consulta,
 		Ahora: e.reloj.Ahora, Registro: log.New(io.Discard, "", 0),
 		ClienteIVA: e.bizkaia.cliente, ComprobarVIES: e.comprobarVIES}
+	app.URLPublica = direccionPorDefecto
+	e.app = app
 	e.handler = app.Handler()
 	if err = e.guion(); err != nil {
 		return nil, fmt.Errorf("guion de la demostración: %w", err)
@@ -244,6 +247,25 @@ func (e *Entorno) altaDeUsuarios(ctx context.Context) error {
 
 // Handler es el servidor del producto sin más añadidos.
 func (e *Entorno) Handler() http.Handler { return e.handler }
+
+const direccionPorDefecto = "http://127.0.0.1:5189"
+
+// Publicar fija la dirección en la que se sirve la demostración, para las direcciones de un solo uso del MCP y su
+// entrada OAuth. Se llama antes de servir.
+func (e *Entorno) Publicar(direccion string) {
+	e.app.URLPublica = direccion
+	e.acceso.OAuth.Emisor = direccion
+}
+
+// TokenDeAgente abre una sesión de agente para un usuario de la demostración, como si la hubiera autorizado en el panel,
+// y devuelve su token para el MCP.
+func (e *Entorno) TokenDeAgente(correo string) (string, error) {
+	estado, _, err := e.acceso.Entrar(context.Background(), correo, Contrasena)
+	if err != nil {
+		return "", err
+	}
+	return e.acceso.AbrirAgenteLocal(context.Background(), estado.Usuario.ID)
+}
 
 // Hoy es el día en que vive la instancia.
 func (e *Entorno) Hoy() time.Time { return e.hoy }
