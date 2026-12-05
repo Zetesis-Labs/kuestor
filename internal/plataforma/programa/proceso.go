@@ -124,8 +124,6 @@ func Ejecutar(ctx context.Context, codigo string, objetos map[string]map[string]
 	}
 }
 
-// atenderAlHijo envía el programa y atiende sus llamadas hasta que termina. Devuelve su fin, o nil si el hijo murió o
-// habló mal, con el motivo cuando es del enlace.
 func atenderAlHijo(ctx context.Context, entrada io.Writer, salida io.Reader, objetos map[string]map[string]Funcion, primero inicio) (*finDelHijo, error) {
 	codificador := json.NewEncoder(entrada)
 	if err := codificador.Encode(primero); err != nil {
@@ -192,7 +190,9 @@ func atenderComoHijo(entrada io.Reader, salida io.Writer) error {
 	}
 	if primero.Memoria > 0 && !conDetectorDeCarreras {
 		debug.SetMemoryLimit(int64(primero.Memoria + memoriaDelRuntime))
-		limitarMemoria(primero.Memoria + memoriaDelRuntime)
+		if err := limitarMemoria(primero.Memoria + memoriaDelRuntime); err != nil {
+			return err
+		}
 	}
 	var mu sync.Mutex
 	objetos := map[string]map[string]Funcion{}
