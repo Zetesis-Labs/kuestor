@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.14.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.13.1...v0.14.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mcp:** las herramientas MCP indice, leer_dato, calendario y expedientes ya no existen; un agente las sustituye por un programa de «calcular».
+
+### Features
+
+* **mcp:** kuestor.hoy() y los campos de expediente que faltaban en calcular ([8e006cf](https://github.com/Zetesis-Labs/kuestor/commit/8e006cf88b124293841f6330174873409eda2515))
+* **mcp:** manuales para agentes como skills del MCP ([6bef2c7](https://github.com/Zetesis-Labs/kuestor/commit/6bef2c70dc495b8b1664675b18b1a9cb175c8327))
+* **mcp:** retirar indice, leer_dato, calendario y expedientes en favor de calcular ([fb93a21](https://github.com/Zetesis-Labs/kuestor/commit/fb93a21debb894c66ccae4655ed814245edcefee))
+
 ## [0.13.1](https://github.com/Zetesis-Labs/kuestor/compare/v0.13.0...v0.13.1) (2026-12-05)
 
 
