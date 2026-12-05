@@ -20,7 +20,7 @@ import (
 
 func herramientas() []herramienta {
 	var todas []herramienta
-	for _, grupo := range [][]herramienta{herramientasGenerales(), herramientasDePrograma(), herramientasDeRevision(), herramientasDeExpedientes(), herramientasDelLROE(), herramientasDeModelos()} {
+	for _, grupo := range [][]herramienta{herramientasGenerales(), herramientasDeAgentes(), herramientasDePrograma(), herramientasDeRevision(), herramientasDeExpedientes(), herramientasDelLROE(), herramientasDeModelos()} {
 		todas = append(todas, grupo...)
 	}
 	return todas
