@@ -296,6 +296,9 @@ func regenerate(root string) (err error) {
 	if _, err := extraccion.Facturas(root); err != nil {
 		return err
 	}
+	if _, err := extraccion.Textos(root); err != nil {
+		return err
+	}
 	products, err := estructurar.Build(root)
 	if err != nil {
 		return err
@@ -331,6 +334,9 @@ func refresh(root string) (changed int, err error) {
 		return 0, err
 	}
 	if _, err := extraccion.Facturas(root); err != nil {
+		return 0, err
+	}
+	if _, err := extraccion.Textos(root); err != nil {
 		return 0, err
 	}
 	products, err := estructurar.Build(root)
