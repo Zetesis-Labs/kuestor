@@ -99,6 +99,7 @@ type plazos struct {
 	inhabiles        map[int][]string
 	fuentesInhabiles map[int]string
 	notas            map[string]string
+	liquidados       map[string]map[int]string
 }
 
 var territorios = map[string]plazos{
@@ -109,6 +110,7 @@ var territorios = map[string]plazos{
 			"349": {1: {4, 1, 4, 25, false}, 2: {7, 1, 7, 25, false}, 3: {10, 1, 10, 25, false}, 4: {1, 1, 1, 31, true}},
 			"130": {1: {4, 1, 4, 25, false}, 2: {7, 1, 7, 25, false}, 3: {10, 1, 10, 25, false}, 4: {1, 1, 1, 31, true}},
 		},
+		liquidados: map[string]map[int]string{"303": {4: "390"}},
 		anual: map[string]plazo{
 			"390":  {1, 1, 1, 31, true},
 			"190":  {1, 1, 1, 31, true},
@@ -405,6 +407,16 @@ func (rules plazos) habil(day time.Time) (time.Time, bool) {
 		}
 		day = day.AddDate(0, 0, 1)
 	}
+}
+
+// LiquidadoEn da el modelo anual en el que se liquida un trimestre («1T» a «4T») que en el territorio no tiene
+// declaración propia, como el cuarto del 303 en Bizkaia, que va en el 390; falso si la tiene o no se conoce.
+func LiquidadoEn(territorio, modelo, periodo string) (string, bool) {
+	if len(periodo) != 2 || periodo[1] != 'T' {
+		return "", false
+	}
+	anual, ok := territorios[strings.ToLower(territorio)].liquidados[modelo][int(periodo[0]-'0')]
+	return anual, ok
 }
 
 // FinDePlazo da el último día para presentar un modelo de un periodo («1T» a «4T» o «ANUAL») en un territorio, ya
