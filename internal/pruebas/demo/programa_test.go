@@ -1,0 +1,199 @@
+package demo
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+
+	"github.com/Zetesis-Labs/kuestor/internal/plataforma/programa"
+)
+
+func TestMain(m *testing.M) {
+	programa.Hijo()
+	os.Exit(m.Run())
+}
+
+type conToken struct{ token string }
+
+func (c conToken) RoundTrip(r *http.Request) (*http.Response, error) {
+	r = r.Clone(r.Context())
+	r.Header.Set("Authorization", "Bearer "+c.token)
+	return http.DefaultTransport.RoundTrip(r)
+}
+
+// TestUnAgenteCalculaConLosDatosDeLaDemostracion recorre la herramienta «calcular» (ADR 0024) sobre la instancia de
+// demostración: las colecciones cuadran con lo que calcula el producto, la simulación sin hipótesis da el IVA del
+// libro y con un gasto lo mueve lo que debe, y la lectora también puede usarla.
+func TestUnAgenteCalculaConLosDatosDeLaDemostracion(t *testing.T) {
+	e := nuevoEntorno(t)
+	ts := httptest.NewServer(e.Handler())
+	t.Cleanup(ts.Close)
+	e.Publicar(ts.URL)
+	ctx := context.Background()
+	conectar := func(correo string) *mcp.ClientSession {
+		t.Helper()
+		token, err := e.TokenDeAgente(correo)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sesion, err := mcp.NewClient(&mcp.Implementation{Name: "prueba", Version: "1"}, nil).Connect(ctx,
+			&mcp.StreamableClientTransport{Endpoint: ts.URL + "/mcp", DisableStandaloneSSE: true, HTTPClient: &http.Client{Transport: conToken{token}}}, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { sesion.Close() })
+		return sesion
+	}
+	titular := conectar(CorreoTitular)
+	ejecutar := func(t *testing.T, sesion *mcp.ClientSession, codigo string, destino any) string {
+		t.Helper()
+		resultado, err := sesion.CallTool(ctx, &mcp.CallToolParams{Name: "calcular", Arguments: map[string]any{"codigo": codigo}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		texto := resultado.Content[0].(*mcp.TextContent).Text
+		if resultado.IsError {
+			if destino != nil {
+				t.Fatalf("el programa falló: %s", texto)
+			}
+			return texto
+		}
+		if destino != nil {
+			cuerpo, _, _ := strings.Cut(texto, "\n\nconsole.log:")
+			if err := json.Unmarshal([]byte(cuerpo), destino); err != nil {
+				t.Fatalf("respuesta ilegible %q: %v", texto, err)
+			}
+		}
+		return texto
+	}
+
+	t.Run("el libro entero, de todos los ejercicios", func(t *testing.T) {
+		var cuentas map[string]int
+		ejecutar(t, titular, `
+const [ingresos, gastos, bienes] = [await kuestor.ingresos(), await kuestor.gastos(), await kuestor.bienes()];
+const cuenta = {};
+for (const a of [...ingresos.map(i => ["ingreso", i]), ...gastos.map(g => ["gasto", g]), ...bienes.map(b => ["bien", b])])
+  cuenta[a[1].ejercicio + " " + a[0]] = (cuenta[a[1].ejercicio + " " + a[0]] ?? 0) + 1;
+return cuenta;`, &cuentas)
+		for clave, n := range map[string]int{"2025 ingreso": 24, "2025 gasto": 54, "2025 bien": 2, "2026 ingreso": 19, "2026 gasto": 47, "2026 bien": 3} {
+			if cuentas[clave] != n {
+				t.Errorf("%s: %d y se esperaban %d (%v)", clave, cuentas[clave], n, cuentas)
+			}
+		}
+	})
+
+	t.Run("las colecciones cuadran con el IVA del producto", func(t *testing.T) {
+		var comparacion []struct {
+			Trimestre                          string
+			DeducibleColeccion, DeducibleLibro int64
+			DevengadaColeccion, DevengadaLibro int64
+		}
+		ejecutar(t, titular, `
+const iva = await kuestor.iva({ ejercicio: 2026 });
+const gastos = (await kuestor.gastos()).filter(g => g.computa && g.fecha_iva.startsWith("2026"));
+const ingresos = (await kuestor.ingresos()).filter(i => i.computa && i.fecha_iva.startsWith("2026"));
+return iva.trimestres.map(t => ({
+  Trimestre: t.trimestre,
+  DeducibleColeccion: gastos.filter(g => calc.trimestre(g.fecha_iva) === t.trimestre).flatMap(g => g.lineas).reduce((s, l) => s + l.cuota_deducible, 0),
+  DeducibleLibro: t.cifras.iva_deducible.libro,
+  DevengadaColeccion: ingresos.filter(i => calc.trimestre(i.fecha_iva) === t.trimestre).flatMap(i => i.iva).reduce((s, l) => s + l.cuota, 0),
+  DevengadaLibro: t.cifras.cuota_devengada.libro,
+}));`, &comparacion)
+		if len(comparacion) != 4 {
+			t.Fatalf("trimestres: %+v", comparacion)
+		}
+		for _, c := range comparacion {
+			if c.DeducibleColeccion != c.DeducibleLibro || c.DevengadaColeccion != c.DevengadaLibro || c.DevengadaLibro == 0 {
+				t.Errorf("%s no cuadra: %+v", c.Trimestre, c)
+			}
+		}
+	})
+
+	t.Run("simular sin hipótesis da el IVA del libro y un gasto lo mueve", func(t *testing.T) {
+		var simulacion struct {
+			Igual          bool
+			Antes, Despues int64
+			Cuota          int64
+			Casilla        int64
+		}
+		ejecutar(t, titular, `
+const iva = await kuestor.iva({ ejercicio: 2026 });
+const igual = await kuestor.simular({ ejercicio: 2026, anotaciones: [] });
+const con = await kuestor.simular({ ejercicio: 2026, anotaciones: [{ tipo: "gasto", fecha: "2026-11-20", base: 123457, tipo_iva: "21", concepto: "621", epigrafe: "276300", nombre: "Hipótesis SL", nif: "B00000099" }] });
+const cuarto = (x) => x.trimestres.find(t => t.trimestre === "4T");
+return {
+  Igual: JSON.stringify(igual) === JSON.stringify(iva),
+  Antes: cuarto(iva).cifras.iva_deducible.libro,
+  Despues: cuarto(con).cifras.iva_deducible.libro,
+  Cuota: calc.cuota(123457, "21"),
+  Casilla: cuarto(con).calculo_303.casillas.find(c => c.anotaciones.includes("hipotesis-1"))?.importe ?? null,
+};`, &simulacion)
+		if !simulacion.Igual {
+			t.Fatal("simular sin anotaciones no da lo mismo que el IVA guardado del ejercicio")
+		}
+		if simulacion.Cuota != 25926 || simulacion.Despues-simulacion.Antes != simulacion.Cuota || simulacion.Casilla == 0 {
+			t.Fatalf("simulación con un gasto: %+v", simulacion)
+		}
+	})
+
+	t.Run("documentos con su texto", func(t *testing.T) {
+		var documentos struct {
+			Total, ConTexto int
+			Muestra         string
+		}
+		ejecutar(t, titular, `
+const documentos = await kuestor.documentos();
+const conTexto = documentos.filter(d => d.texto === "extraido");
+const muestra = conTexto.length ? await kuestor.texto({ ruta: conTexto[0].ruta }) : "";
+return { Total: documentos.length, ConTexto: conTexto.length, Muestra: (muestra ?? "").slice(0, 200) };`, &documentos)
+		if documentos.Total == 0 || documentos.ConTexto == 0 || strings.TrimSpace(documentos.Muestra) == "" {
+			t.Fatalf("documentos: %+v", documentos)
+		}
+	})
+
+	t.Run("expedientes, vencimientos, perfil y declaraciones", func(t *testing.T) {
+		var resumen struct {
+			Expedientes, Vencimientos, Secciones, Obligaciones, Declaraciones int
+			Plazo                                                             string
+		}
+		ejecutar(t, titular, `
+return {
+  Expedientes: (await kuestor.expedientes()).length,
+  Vencimientos: (await kuestor.vencimientos()).length,
+  Secciones: (await kuestor.perfil()).secciones.length,
+  Obligaciones: (await kuestor.perfil()).obligaciones.length,
+  Declaraciones: (await kuestor.declaraciones()).length,
+  Plazo: calc.plazo("303", 2026, "3T"),
+};`, &resumen)
+		if resumen.Expedientes == 0 || resumen.Vencimientos == 0 || resumen.Secciones == 0 || resumen.Obligaciones == 0 || resumen.Declaraciones == 0 ||
+			resumen.Plazo != "2026-10-26" {
+			t.Fatalf("resumen: %+v", resumen)
+		}
+	})
+
+	t.Run("los fallos llegan con su motivo", func(t *testing.T) {
+		if texto := ejecutar(t, titular, `return (await kuestor.gastos({ ejercicio: 2026, proveedor: "x" })).length`, nil); !strings.Contains(texto, "no admite «proveedor»") {
+			t.Fatalf("opción desconocida: %s", texto)
+		}
+		if texto := ejecutar(t, titular, `return await kuestor.ingresos({ obligado: "99999999R" })`, nil); !strings.Contains(texto, "no perteneces") {
+			t.Fatalf("obligado ajeno: %s", texto)
+		}
+		if texto := ejecutar(t, titular, `return await kuestor.leer({ ruta: "../../etc/passwd" })`, nil); !strings.Contains(texto, "no es una ruta válida") {
+			t.Fatalf("ruta fuera del archivo: %s", texto)
+		}
+	})
+
+	t.Run("la lectora también calcula", func(t *testing.T) {
+		var n int
+		ejecutar(t, conectar(CorreoLectura), `return (await kuestor.gastos({ ejercicio: 2026 })).length`, &n)
+		if n != 47 {
+			t.Fatalf("la lectora ve %d gastos de 2026", n)
+		}
+	})
+}

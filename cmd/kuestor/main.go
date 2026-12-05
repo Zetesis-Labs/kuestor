@@ -14,6 +14,7 @@ import (
 	"github.com/Zetesis-Labs/kuestor/internal/extraccion"
 	"github.com/Zetesis-Labs/kuestor/internal/holdedapi"
 	"github.com/Zetesis-Labs/kuestor/internal/importar"
+	"github.com/Zetesis-Labs/kuestor/internal/plataforma/programa"
 	"github.com/Zetesis-Labs/kuestor/internal/servidor"
 	"github.com/Zetesis-Labs/kuestor/internal/verificar"
 )
@@ -43,6 +44,7 @@ Sobre un árbol de ficheros (-raiz):
   lroe        faltan, preparar y enviar anotaciones al LROE («archivo lroe» lista sus órdenes)`
 
 func main() {
+	programa.Hijo()
 	if len(os.Args) < 2 {
 		fmt.Fprintln(os.Stderr, usage)
 		os.Exit(2)

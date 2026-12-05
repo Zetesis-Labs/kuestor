@@ -14,10 +14,12 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Zetesis-Labs/kuestor/internal/plataforma/programa"
 	"github.com/Zetesis-Labs/kuestor/internal/pruebas/demo"
 )
 
 func main() {
+	programa.Hijo()
 	if err := run(); err != nil {
 		log.Fatal(err)
 	}
@@ -26,6 +28,7 @@ func main() {
 func run() (fallo error) {
 	panel := flag.String("panel", "panel/dist", "panel compilado")
 	direccion := flag.String("direccion", "127.0.0.1:5189", "dirección local de la demostración")
+	agentes := flag.Bool("agentes", false, "abre una sesión de agente para la titular y otra para la lectora y escribe sus tokens del MCP")
 	flag.Parse()
 	host, _, err := net.SplitHostPort(*direccion)
 	if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {
@@ -46,6 +49,16 @@ func run() (fallo error) {
 			fallo = errors.Join(fallo, fmt.Errorf("limpiar la instancia de demostración: %w", err))
 		}
 	}()
+	entorno.Publicar("http://" + *direccion)
+	if *agentes {
+		for _, correo := range []string{demo.CorreoTitular, demo.CorreoLectura} {
+			token, err := entorno.TokenDeAgente(correo)
+			if err != nil {
+				return err
+			}
+			log.Printf("Agente de %s: POST http://%s/mcp con Authorization: Bearer %s", correo, *direccion, token)
+		}
+	}
 	servidor := &http.Server{Addr: *direccion, Handler: entorno.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
