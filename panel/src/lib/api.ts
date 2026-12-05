@@ -261,3 +261,39 @@ export async function decidirSobreAgente(consulta: string, permitir: boolean) {
   })
   return respuesta.destino
 }
+
+export type Interpretacion = {
+  ruta: string
+  huella: string
+  texto: string
+  autor: { correo: string; agente: string }
+  escrita_el: string
+}
+
+function urlInterpretacion(ruta: string) {
+  return `${fileUrl("interpretaciones")}?ruta=${encodeURIComponent(ruta)}`
+}
+
+export async function leerInterpretacion(ruta: string) {
+  const response = await fetch(urlInterpretacion(ruta), {
+    credentials: "same-origin",
+  })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(response, "No se pudo leer la interpretación")
+  const cuerpo = (await response.json()) as {
+    interpretacion: Interpretacion | null
+  }
+  return cuerpo.interpretacion
+}
+
+export async function borrarInterpretacion(ruta: string) {
+  const response = await fetch(urlInterpretacion(ruta), {
+    method: "DELETE",
+    headers: PANEL_HEADER,
+    credentials: "same-origin",
+  })
+  if (response.status === 401) avisarSinSesion()
+  if (!response.ok)
+    throw await falloDe(response, "No se pudo borrar la interpretación")
+}

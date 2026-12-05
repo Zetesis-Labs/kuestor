@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react"
 import { useArchive } from "@/components/archive"
 import { FacturaFicha } from "@/components/factura-ficha"
 import { FileView } from "@/components/file-view"
+import { esOriginal, InterpretacionDocumento } from "@/components/interpretacion-documento"
 import { JsonView } from "@/components/json-view"
 import { ReviewBox } from "@/components/review-box"
 import { Button } from "@/components/ui/button"
@@ -62,6 +63,7 @@ function Contenido({ viewer }: { viewer: ViewerRequest }) {
               <a href={fileUrl(file.ruta)} target="_blank" rel="noreferrer"><ExternalLink /> Abrir</a>
             </Button>
           </div>
+          {esOriginal(file.ruta) && <InterpretacionDocumento ruta={file.ruta} />}
           <FileView ruta={file.ruta} />
         </TabsContent>
       ))}
