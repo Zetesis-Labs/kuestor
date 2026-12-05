@@ -207,3 +207,28 @@ func Opciones(campo string) map[string]string {
 	}
 	return maps.Clone(descripciones()[enumeracion])
 }
+
+// Lista son los códigos de una lista del LROE con su descripción oficial, por el campo de línea que la usa (Concepto,
+// BienAfectoIRPFYOIVA…) o por su nombre en el esquema de Batuz, con o sin el sufijo «Enum» (TipoBien,
+// ClaveTipoFacturaGastos…); nil si no existe.
+func Lista(nombre string) map[string]string {
+	if opciones := Opciones(nombre); opciones != nil {
+		return opciones
+	}
+	for _, candidato := range []string{nombre, nombre + "Enum"} {
+		if valores, ok := descripciones()[candidato]; ok {
+			return maps.Clone(valores)
+		}
+	}
+	return nil
+}
+
+// Listas son los nombres de las listas del esquema de Batuz, sin el sufijo «Enum» y en orden.
+func Listas() []string {
+	var nombres []string
+	for nombre := range descripciones() {
+		nombres = append(nombres, strings.TrimSuffix(nombre, "Enum"))
+	}
+	slices.Sort(nombres)
+	return nombres
+}

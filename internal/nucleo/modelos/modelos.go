@@ -279,6 +279,12 @@ func lines(record *registros.Lroe) []line {
 	return result
 }
 
+// Computa dice si una anotación cuenta en el IVA y en los modelos: está correcta en el LROE y no es una factura emitida
+// en sustitución de una simplificada.
+func Computa(record *registros.Lroe) bool {
+	return correct(record)
+}
+
 func correct(record *registros.Lroe) bool {
 	return record.EstadoLroe != nil && *record.EstadoLroe == "Correcto" && codigo(field(record, "Fact. emitida en sustitución de fact. simplificada")) != "S"
 }
