@@ -80,6 +80,12 @@ func (c *Cliente) PostJSON(ruta string, cuerpo any) (Respuesta, error) {
 	return r, err
 }
 
+// Borrar envía un DELETE a una ruta.
+func (c *Cliente) Borrar(ruta string) (Respuesta, error) {
+	r, _, err := c.peticion(http.MethodDelete, ruta, "", nil)
+	return r, err
+}
+
 // Subir envía un fichero como multipart con los campos dados.
 func (c *Cliente) Subir(ruta, campoFichero, nombre string, contenido []byte, campos map[string]string) (Respuesta, error) {
 	var cuerpo bytes.Buffer
