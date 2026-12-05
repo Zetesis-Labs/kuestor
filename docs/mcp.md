@@ -48,7 +48,7 @@ return Object.entries(porProveedor)
   .map(p => ({ ...p, deducible: calc.euros(p.deducible) }));
 ```
 
-- **Texto de los PDF**: `kuestor.documentos()` dice de cada PDF si su texto está extraído, vacío (escaneado), fallido o pendiente. Se extrae al importar, así que un PDF subido después queda pendiente hasta la siguiente importación.
+- **Texto de los PDF**: `kuestor.documentos()` dice de cada PDF si su texto está extraído, vacío (escaneado), fallido o pendiente. Se extrae al importar, así que un PDF subido después queda pendiente hasta la siguiente importación. `kuestor.texto` da el texto de uno extraído y `null` de los demás, para que un programa que recorre muchos no se pare en uno ilegible.
 - **Interpretaciones**: un agente deja escrito lo que entendió de un documento con `interpretar_documento` (qué es, de quién, fechas, importes, a qué anotación corresponde). Hay una por documento; la siguiente la sustituye. Los programas la ven en `kuestor.documentos()` y el titular, junto al documento en el panel, donde la puede borrar. No es una fuente ni acredita nada.
 - **Datos** (`kuestor.*`): ingresos, gastos y bienes de todos los ejercicios, el IVA recompuesto por trimestre con lo declarado, las declaraciones presentadas con sus casillas, los expedientes, los vencimientos, el perfil, los documentos, el texto literal de cada PDF y cualquier fichero de `datos/`, `asistencia/` o `analisis/` en crudo. Cada función admite el NIF del obligado; el rol que cuenta es el que el usuario tenga en él.
 - **Importes en céntimos**, enteros. Lo que redondea pasa por `calc` (`cuota`, `redondear`, `centimos`, `euros`, `trimestre`, `plazo`), que usa las reglas de los modelos: al céntimo, con las mitades alejándose de cero.
