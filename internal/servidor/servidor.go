@@ -166,6 +166,9 @@ func handlerWithVIES(root string, now func() time.Time, run Importador, lroe lro
 		case prefix + "expedientes/decidir-bloque":
 			serveDecideBlock(w, r, root, now)
 			return
+		case prefix + "interpretaciones":
+			serveInterpretaciones(w, r, root, now)
+			return
 		case prefix + "tratar":
 			serveTreat(w, r, root, now)
 			return

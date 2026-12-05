@@ -394,6 +394,10 @@ func (s *Servidor) atender(w http.ResponseWriter, r *http.Request, estado *acces
 		s.contrasenaCertificado(w, r, estado, origen)
 		return
 	}
+	if origen == "" && r.Method == http.MethodPost && r.URL.Path == "/archivo/interpretaciones" {
+		texto(w, http.StatusForbidden, "Las interpretaciones las escriben los agentes por MCP; en el panel solo se leen y se borran")
+		return
+	}
 	if origen != "" && escribe && vedadoPorMCP(r.URL.Path) {
 		texto(w, http.StatusForbidden, "Esta operación es del titular en el panel; por MCP no se puede")
 		return

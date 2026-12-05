@@ -16,6 +16,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+
+	"github.com/Zetesis-Labs/kuestor/internal/nucleo/interpretaciones"
 )
 
 func herramientas() []herramienta {
@@ -98,6 +100,10 @@ func herramientasGenerales() []herramienta {
 			descripcion: "Entrega una dirección de un solo uso, válida 10 minutos, a la que enviar el fichero con una petición HTTP PUT cuyo cuerpo es el contenido (por ejemplo: curl -T factura.pdf \"<direccion>\"). El fichero entra en la instancia como original, igual que al subirlo desde el panel; un original ya registrado no se puede sustituir. Para una factura recibida usa como destino originales/facturas-recibidas/<nombre>.pdf (solo PDF) y sigue con «factura_recibida_guardar». Para el justificante de un gasto sin factura (resguardo de una compra a un particular, cargo del pago), originales/gastos-sin-factura/<nombre> (PDF, PNG o JPEG) y sigue con «lroe_preparar_gasto_sin_factura». Para una exportación del LROE u otro original, su carpeta de originales/, y después «importar». No sirve para el perfil ni las obligaciones (usa «configuracion_fiscal_guardar») ni para documentos de una declaración (usa «pedir_subida_documento_expediente»). La respuesta del PUT trae ruta, clase, bytes y sha256.",
 			parametros:  map[string]any{"destino": txt("Ruta de destino dentro del archivo, con el nombre del fichero. Máximo 64 MB.")},
 			requeridos:  []string{"destino"}, ejecutar: pedirSubida},
+		{nombre: "interpretar_documento", titulo: "Guardar lo que dice un documento", escribe: true,
+			descripcion: "Guarda lo que has entendido de un documento del archivo (una factura, un justificante, una declaración) para que tú u otros agentes lo encontréis sin volver a leer el PDF: qué es, quién lo emite y para quién, fechas, importes, a qué anotación o expediente corresponde y cualquier rareza. Escribe lo que dice el documento y separa lo que deduces; no es una fuente ni acredita nada. Sustituye la interpretación anterior del mismo documento. Hasta 8000 caracteres. El titular la ve en el panel, junto al documento, y la puede borrar. Las interpretaciones salen en kuestor.documentos() de «calcular».",
+			parametros:  map[string]any{"ruta": txt("Ruta del documento, como en kuestor.documentos() (originales/…)."), "texto": txt("Lo que dice el documento, en texto llano.")},
+			requeridos:  []string{"ruta", "texto"}, ejecutar: interpretarDocumento},
 		{nombre: "subir_texto", titulo: "Subir un fichero de texto pequeño", escribe: true,
 			descripcion: "Guarda en el archivo un fichero de texto (JSON, CSV, Markdown, TXT) cuyo contenido va en el argumento, hasta 200 000 caracteres. Sirve para notas y análisis (analisis/…) y para los JSON de asistencia/ que todavía no tienen herramienta propia; lo que sí la tiene (tratamientos, expedientes, ajustes, facturas recibidas, configuración fiscal) hay que cambiarlo con ella, porque valida. Las mismas restricciones de destino que «pedir_subida».",
 			parametros:  map[string]any{"destino": txt("Ruta de destino dentro del archivo, con el nombre del fichero."), "contenido": txt("Contenido del fichero, en UTF-8.")},
@@ -275,6 +281,9 @@ func (c contextoMCP) destinoDeSubida(args argumentos) (uuid.UUID, string, *mcp.C
 func reservadoPorMCP(destino string) string {
 	if herramienta := conHerramienta[destino]; herramienta != "" {
 		return "Ese fichero se cambia con «" + herramienta + "», que valida lo que guarda"
+	}
+	if strings.HasPrefix(destino, interpretaciones.Carpeta+"/") {
+		return "Las interpretaciones se escriben con «interpretar_documento», que las liga a su documento y a quien las escribe"
 	}
 	if strings.HasPrefix(destino, "asistencia/lroe-gastos-") {
 		return "Los ajustes del 2.1 se cambian con «lroe_ajustar_factura», que valida lo que guarda"
@@ -470,4 +479,26 @@ func pedirDescargaDocumento(ctx context.Context, c contextoMCP, args argumentos)
 		return fallo(fmt.Sprintf("%s (%d)", strings.TrimSpace(string(r.cuerpo)), r.estado)), nil
 	}
 	return c.valeDeDescarga(obligado, l, "documento")
+}
+
+func interpretarDocumento(ctx context.Context, c contextoMCP, args argumentos) (*mcp.CallToolResult, error) {
+	obligado, err := c.obligadoDe(args)
+	if err != nil {
+		return fallo(err.Error()), nil
+	}
+	agente := "pasarela del proveedor de identidad"
+	if id := c.estado.SesionID(); id != "" {
+		agentes, err := c.servidor.Acceso.Agentes(ctx, c.estado.Usuario.ID)
+		if err != nil {
+			return nil, err
+		}
+		for _, a := range agentes {
+			if a.ID == id {
+				agente = a.Nombre
+			}
+		}
+	}
+	cuerpo, _ := json.Marshal(map[string]any{"ruta": args.texto("ruta"), "texto": args.texto("texto"),
+		"autor": interpretaciones.Autor{Correo: c.estado.Usuario.Correo, Agente: agente}})
+	return resultado(c.llamar(ctx, obligado, llamada{metodo: http.MethodPost, ruta: "/archivo/interpretaciones", cuerpo: cuerpo}), args), nil
 }
