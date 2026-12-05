@@ -1,6 +1,6 @@
 [package]
 name = "kuestor-escritorio"
-version = "0.13.0"
+version = "0.13.1"
 description = "Ventana de Kuestor para Windows y macOS"
 edition = "2021"
 license = "GPL-3.0-only"

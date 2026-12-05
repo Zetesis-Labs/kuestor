@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.1](https://github.com/Zetesis-Labs/kuestor/compare/v0.13.0...v0.13.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **mcp:** el 4T del IVA remite al 390 en calcular ([d242f9c](https://github.com/Zetesis-Labs/kuestor/commit/d242f9cd3dcbda42c483c9f101c7017a6a31f980))
+* **mcp:** kuestor.texto da null si el PDF no tiene texto legible ([b4ee86f](https://github.com/Zetesis-Labs/kuestor/commit/b4ee86fb8038fde2badce3ab19ac0eebd830527f))
+
 ## [0.13.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.12.0...v0.13.0) (2026-12-05)
 
 
