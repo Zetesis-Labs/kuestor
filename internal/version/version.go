@@ -2,4 +2,4 @@
 package version
 
 // Kuestor es la versión de esta compilación.
-const Kuestor = "0.13.0" // x-release-please-version
+const Kuestor = "0.13.1" // x-release-please-version
