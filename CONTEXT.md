@@ -98,6 +98,8 @@ Archivo fiscal de una persona autónoma en Bizkaia. Distingue preparar declaraci
 
 **Biblioteca de cálculo:** funciones que Kuestor ofrece a un programa para calcular con las mismas reglas que el producto: importes y sus redondeos, plazos y el 303 y el 390 según el libro. Lo que no cubre, como el IRPF, lo calcula el agente con su criterio y tiene que decirlo.
 
+**Interpretación de un documento:** texto que un agente escribe sobre lo que contiene un original, ligado a su huella, con quién lo escribió y cuándo. Hay una por documento y se puede reescribir. No es una fuente ni acredita nada: sirve para encontrar y entender sin volver a leer el documento. Kuestor la guarda pero nunca la escribe. _Evitar_: resumen oficial, extracción, que es la que hace Kuestor de las casillas de una declaración.
+
 **Anotación hipotética:** ingreso o gasto que un programa añade al libro solo para calcular qué pasaría. No existe en el LROE ni se guarda, y lo que sale de ella es un cálculo propuesto.
 
 **Posible intracomunitaria:** gasto con factura cuyo país o identificador del proveedor invita a revisar su tratamiento, pero que no consta como adquisición intracomunitaria en el libro. El indicio no acredita el origen del transporte, el establecimiento prestador ni una obligación de declarar. No se suma al 349 hasta resolver su calificación.
