@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+	"github.com/modelcontextprotocol/go-sdk/extensions/skills"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/Zetesis-Labs/kuestor/internal/plataforma/acceso"
@@ -20,6 +21,7 @@ const instruccionesMCP = `Kuestor es la fuente de verdad de las presentaciones f
 
 Cómo trabajar:
 - Empieza por «sesion» (quién eres, tus obligados y tu rol), «calendario» (qué vence) y «cola_de_revision» (qué pide decisión).
+- Si tu cliente carga skills del servidor, Kuestor ofrece manuales por tarea (ponerse al día, calcular, factura recibida, gasto sin factura, correcciones del LROE, IVA en Bizkaia, modelo 349): léelos antes de una tarea que no conozcas.
 - Los importes son cadenas decimales con punto y las fechas AAAA-MM-DD, salvo que la herramienta diga otra cosa.
 - Las respuestas grandes se recortan: usa «campo», «contiene», «desde» y «limite» para quedarte con la parte que necesitas.
 - Nada de lo que hagas aquí presenta nada ante Hacienda. Las herramientas guardan decisiones y preparan expedientes; ensayar un envío usa el entorno de pruebas de Batuz. El envío real al LROE, el certificado y su contraseña son del titular en el panel.
@@ -151,11 +153,12 @@ func (h herramienta) esquema() map[string]any {
 }
 
 func visible(h herramienta, estado *acceso.Estado) bool {
-	if h.propia {
-		return true
-	}
+	return h.propia || admite(h.escribe, h.titular, estado)
+}
+
+func admite(escribe, titular bool, estado *acceso.Estado) bool {
 	for _, obligado := range estado.Obligados {
-		if h.titular && obligado.Rol == "titular" || !h.titular && (!h.escribe || obligado.Rol != "lectura") {
+		if titular && obligado.Rol == "titular" || !titular && (!escribe || obligado.Rol != "lectura") {
 			return true
 		}
 	}
@@ -184,8 +187,14 @@ func (s *Servidor) mcp() http.Handler {
 			s.fallo(w, err)
 			return
 		}
+		capacidades := &mcp.ServerCapabilities{}
+		capacidades.AddExtension(skills.ExtensionID, nil)
 		servidor := mcp.NewServer(&mcp.Implementation{Name: "kuestor", Title: "Kuestor", Version: s.version()},
-			&mcp.ServerOptions{Instructions: instruccionesMCP, Capabilities: &mcp.ServerCapabilities{}})
+			&mcp.ServerOptions{Instructions: instruccionesMCP, Capabilities: capacidades})
+		if err := anadirManuales(servidor, estado); err != nil {
+			s.fallo(w, err)
+			return
+		}
 		for _, h := range herramientas() {
 			if !visible(h, estado) {
 				continue
