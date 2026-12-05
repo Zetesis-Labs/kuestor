@@ -81,12 +81,13 @@ kuestor.bienes({ejercicio?}): Bien[]   capítulo 3
 kuestor.iva({ejercicio}): IVA   el IVA recompuesto desde el libro, por trimestre y año, con lo declarado
 kuestor.simular({ejercicio, anotaciones: Hipotesis[]}): IVA   el mismo cálculo con anotaciones que no existen
 kuestor.declaraciones({ejercicio?, modelo?}): Declaracion[]   presentadas, de cualquier modelo, con sus casillas
-kuestor.expedientes(): Expediente[]   un expediente por vencimiento
-kuestor.vencimientos(): Vencimiento[]
+kuestor.expedientes(): Expediente[]   un expediente por vencimiento, con su estado y lo que falta para avanzar
+kuestor.vencimientos(): Vencimiento[]   el calendario: un vencimiento por obligación y periodo hasta el en curso
+kuestor.hoy(): string   la fecha del servidor (AAAA-MM-DD), la que usan los estados de vencimientos y expedientes
 kuestor.perfil(): Perfil
 kuestor.documentos(): Documento[]   originales salvo las consultas y los envíos del LROE, con su interpretación si un agente la escribió
 kuestor.texto({ruta}): string | null   texto literal de un PDF; null si no hay texto que leer (escaneado, ilegible o aún sin extraer: el motivo, en el «texto» de kuestor.documentos()); entonces bájalo con «pedir_descarga» y léelo
-kuestor.leer({ruta}): any   cualquier JSON o texto de datos/, asistencia/ o analisis/, en crudo
+kuestor.leer({ruta}): any   cualquier JSON o texto de datos/, asistencia/ o analisis/, o un fichero de texto registrado en las fuentes, en crudo; datos/indice.json es el índice de los ficheros derivados
 kuestor.catalogo(nombre): Record<string, string>   códigos y nombres oficiales de una lista del LROE (Concepto, BienAfectoIRPFYOIVA, TipoBien, ClaveTipoFacturaGastos…)
 calc.cuota(base, tipo): number   cuota de una base a un tipo en % («21», «7.5»), redondeada como Hacienda
 calc.redondear(numerador, denominador): number   división redondeada al entero, mitades alejándose de cero
@@ -285,6 +286,12 @@ func (l *lectorDePrograma) objetos() map[string]map[string]programa.Funcion {
 			"documentos": con(nil, l.documentos),
 			"texto":      con([]string{"ruta"}, l.texto),
 			"leer":       con([]string{"ruta"}, l.leer),
+			"hoy": func(_ context.Context, args []json.RawMessage) (any, error) {
+				if len(args) > 0 {
+					return nil, errors.New("no recibe argumentos")
+				}
+				return l.c.servidor.ahora().Format(time.DateOnly), nil
+			},
 			"catalogo": func(_ context.Context, args []json.RawMessage) (any, error) {
 				var nombre string
 				if len(args) != 1 || json.Unmarshal(args[0], &nombre) != nil {
