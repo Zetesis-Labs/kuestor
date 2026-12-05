@@ -21,8 +21,6 @@ type peticionInterpretacion struct {
 	Autor interpretaciones.Autor `json:"autor"`
 }
 
-// serveInterpretaciones atiende las interpretaciones de los documentos (ADR 0024): GET de una (con «ruta») o de todas,
-// POST para escribir o sustituir la de un documento y DELETE para quitarla.
 func serveInterpretaciones(w http.ResponseWriter, r *http.Request, root string, now func() time.Time) {
 	switch r.Method {
 	case http.MethodGet:
@@ -92,7 +90,6 @@ func limpia(ruta string) string {
 	return strings.TrimPrefix(path.Clean("/"+strings.TrimSpace(ruta)), "/")
 }
 
-// huellaDeDocumento comprueba que la ruta es un original del archivo y da su huella; si no, el estado y el motivo.
 func huellaDeDocumento(root, ruta string) (string, int, string) {
 	limpia := limpia(ruta)
 	if strings.TrimSpace(ruta) == "" || strings.Contains(ruta, "\\") || limpia != strings.TrimPrefix(strings.TrimSpace(ruta), "/") ||
