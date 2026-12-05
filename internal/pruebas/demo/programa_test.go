@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
@@ -264,6 +265,40 @@ return { Agente: d.interpretacion.autor.agente, Correo: d.interpretacion.autor.c
 return { Estado: (await kuestor.documentos()).find(d => d.ruta === ruta)?.texto ?? "", Texto: await kuestor.texto({ ruta }) };`, &leido)
 		if leido.Estado != "fallo" || leido.Texto != nil {
 			t.Fatalf("PDF ilegible: %+v", leido)
+		}
+	})
+
+	t.Run("lo que daban las consultas retiradas sale de calcular", func(t *testing.T) {
+		var vista struct {
+			Hoy                    string
+			Expedientes, Derivados int
+			ConVigente, Decididos  int
+			Cerrados, Vencimientos int
+			EjerciciosDelIndice    int
+		}
+		ejecutar(t, titular, `
+const expedientes = await kuestor.expedientes();
+const indice = await kuestor.leer({ ruta: "datos/indice.json" });
+return {
+  Hoy: await kuestor.hoy(),
+  Expedientes: expedientes.length,
+  Derivados: expedientes.filter(e => e.estado_derivado !== "").length,
+  ConVigente: expedientes.filter(e => e.version_vigente_id !== "" && e.version_id !== "").length,
+  Decididos: expedientes.filter(e => e.decision === "cerrado" && e.decidido_el !== "").length,
+  Cerrados: expedientes.filter(e => e.decision === "cerrado").length,
+  Vencimientos: (await kuestor.vencimientos()).length,
+  EjerciciosDelIndice: indice.ejercicios.length,
+};`, &vista)
+		hoy, err := Hoy()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if vista.Hoy != hoy.Format(time.DateOnly) {
+			t.Errorf("kuestor.hoy() da %s y la instancia vive el %s", vista.Hoy, hoy.Format(time.DateOnly))
+		}
+		if vista.Expedientes == 0 || vista.Derivados != vista.Expedientes || vista.ConVigente == 0 || vista.Cerrados == 0 || vista.Decididos != vista.Cerrados ||
+			vista.Vencimientos == 0 || vista.EjerciciosDelIndice == 0 {
+			t.Fatalf("vista: %+v", vista)
 		}
 	})
 
