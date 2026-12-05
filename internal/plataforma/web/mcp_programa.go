@@ -85,7 +85,7 @@ kuestor.expedientes(): Expediente[]   un expediente por vencimiento
 kuestor.vencimientos(): Vencimiento[]
 kuestor.perfil(): Perfil
 kuestor.documentos(): Documento[]   originales salvo las consultas y los envíos del LROE, con su interpretación si un agente la escribió
-kuestor.texto({ruta}): string | null   texto literal de un PDF; null si no tiene capa de texto (bájalo con «pedir_descarga» y léelo)
+kuestor.texto({ruta}): string | null   texto literal de un PDF; null si no hay texto que leer (escaneado, ilegible o aún sin extraer: el motivo, en el «texto» de kuestor.documentos()); entonces bájalo con «pedir_descarga» y léelo
 kuestor.leer({ruta}): any   cualquier JSON o texto de datos/, asistencia/ o analisis/, en crudo
 kuestor.catalogo(nombre): Record<string, string>   códigos y nombres oficiales de una lista del LROE (Concepto, BienAfectoIRPFYOIVA, TipoBien, ClaveTipoFacturaGastos…)
 calc.cuota(base, tipo): number   cuota de una base a un tipo en % («21», «7.5»), redondeada como Hacienda
@@ -728,13 +728,8 @@ func (l *lectorDePrograma) texto(ctx context.Context, obligado uuid.UUID, p pedi
 		if err != nil {
 			return err
 		}
-		switch extraido.Estado {
-		case extraccion.TextoExtraido:
+		if extraido.Estado == extraccion.TextoExtraido {
 			texto = extraido.Texto
-		case extraccion.TextoFallido:
-			return fmt.Errorf("Poppler no pudo leer %s (%s): bájalo con «pedir_descarga» y léelo", ruta, extraido.Motivo)
-		case extraccion.TextoPendiente:
-			return fmt.Errorf("el texto de %s aún no se ha extraído; se extrae al importar (herramienta «importar»)", ruta)
 		}
 		return nil
 	})

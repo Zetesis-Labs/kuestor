@@ -247,6 +247,26 @@ return { Agente: d.interpretacion.autor.agente, Correo: d.interpretacion.autor.c
 		}
 	})
 
+	t.Run("un PDF sin texto legible da null", func(t *testing.T) {
+		cliente, err := e.Titular()
+		if err != nil {
+			t.Fatal(err)
+		}
+		const ruta = "originales/facturas-recibidas/ilegible.pdf"
+		if r, err := cliente.Subir("/ficheros/subir", "fichero", "ilegible.pdf", []byte("%PDF-1.7\nroto"), map[string]string{"destino": ruta}); err != nil || r.Estado != http.StatusOK {
+			t.Fatalf("subir: %v %v", r, err)
+		}
+		var leido struct {
+			Estado string
+			Texto  *string
+		}
+		ejecutar(t, titular, `const ruta = "`+ruta+`";
+return { Estado: (await kuestor.documentos()).find(d => d.ruta === ruta)?.texto ?? "", Texto: await kuestor.texto({ ruta }) };`, &leido)
+		if leido.Estado != "fallo" || leido.Texto != nil {
+			t.Fatalf("PDF ilegible: %+v", leido)
+		}
+	})
+
 	t.Run("la lectora también calcula", func(t *testing.T) {
 		var n int
 		ejecutar(t, conectar(CorreoLectura), `return (await kuestor.gastos({ ejercicio: 2026 })).length`, &n)
