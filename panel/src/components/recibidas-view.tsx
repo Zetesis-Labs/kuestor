@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { InterpretacionDocumento } from "@/components/interpretacion-documento"
 import { clearCache, fetchJson, fileUrl, postJson, SIN_SESION } from "@/lib/api"
 import { obligadoActivo } from "@/lib/acceso"
 import { formatEuros } from "@/lib/importes"
@@ -454,6 +455,7 @@ export function RecibidasView({ year }: { year: YearSummary }) {
                 <CardTitle className="text-base">Documento original</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
+                <InterpretacionDocumento ruta={activa.ruta} />
                 <a
                   className="text-sm text-primary underline underline-offset-4"
                   href={fileUrl(activa.ruta)}
