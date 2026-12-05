@@ -92,6 +92,14 @@ Archivo fiscal de una persona autónoma en Bizkaia. Distingue preparar declaraci
 
 **Copia de seguridad:** fichero cifrado con una contraseña que lleva una instancia entera (originales, decisiones del titular, derivados, usuarios y secretos) y se restaura en cualquier instalación vacía del producto, con servidor o de escritorio. No lleva sesiones. _Evitar_: exportación, que es lo que se baja de la sede del LROE.
 
+**Programa:** código que un agente escribe y Kuestor ejecuta para pedir datos de los obligados del usuario y calcular con ellos. Solo lee: no cambia el archivo ni presenta nada. Kuestor no guarda el programa ni su resultado, que es un cálculo del agente y no un derivado ni una fuente. _Evitar_: consulta, que es la del LROE; informe.
+
+**Colección:** conjunto de datos de un obligado, de todos sus ejercicios y con forma estable, que un programa pide entero: ingresos, gastos, bienes, declaraciones presentadas, expedientes, vencimientos, perfil, IVA recompuesto y documentos. Es un derivado.
+
+**Biblioteca de cálculo:** funciones que Kuestor ofrece a un programa para calcular con las mismas reglas que el producto: importes y sus redondeos, plazos y el 303 y el 390 según el libro. Lo que no cubre, como el IRPF, lo calcula el agente con su criterio y tiene que decirlo.
+
+**Anotación hipotética:** ingreso o gasto que un programa añade al libro solo para calcular qué pasaría. No existe en el LROE ni se guarda, y lo que sale de ella es un cálculo propuesto.
+
 **Posible intracomunitaria:** gasto con factura cuyo país o identificador del proveedor invita a revisar su tratamiento, pero que no consta como adquisición intracomunitaria en el libro. El indicio no acredita el origen del transporte, el establecimiento prestador ni una obligación de declarar. No se suma al 349 hasta resolver su calificación.
 
 **Retención practicada:** hecho de pago en el que el obligado, como retenedor, descuenta una cantidad a cuenta del IRPF del perceptor y la ingresa en Hacienda. Se registra con perceptor, clave y subclave, fecha e importe satisfechos, retención o ingreso a cuenta y fuente. Nace al satisfacer la renta, no al recibir la factura. Es lo que declaran el 110 por trimestre y el 190 por ejercicio. _Evitar_: retención soportada, que es la que sufre el obligado en sus propias facturas emitidas.
