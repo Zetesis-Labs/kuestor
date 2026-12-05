@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.13.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.12.0...v0.13.0) (2026-12-05)
+
+
+### Features
+
+* **importar:** texto literal de todos los PDF de los originales ([2bdbb56](https://github.com/Zetesis-Labs/kuestor/commit/2bdbb566d31b0abf7b33e413c074e22117529851))
+* **mcp:** colecciones del libro y biblioteca de cálculo ([6396ed8](https://github.com/Zetesis-Labs/kuestor/commit/6396ed81ed245291f618cc22c5584b8bbd07835b))
+* **mcp:** herramienta calcular ([f76d017](https://github.com/Zetesis-Labs/kuestor/commit/f76d0177522bbc3e8a18b5c1078e5db9f005edb4))
+* **mcp:** interpretaciones de los documentos ([dee9abb](https://github.com/Zetesis-Labs/kuestor/commit/dee9abb281f2fe8913e0ec8041a8cfd1efb33bb4))
+* **mcp:** intérprete embebido para los programas de los agentes ([a295eec](https://github.com/Zetesis-Labs/kuestor/commit/a295eece2da4c7b336a70b6199ec3566987e7f25))
+* **mcp:** ver y retirar los agentes del propio usuario ([3b16ba8](https://github.com/Zetesis-Labs/kuestor/commit/3b16ba8477d6b1badd03df7fac762a6c509f9a8c))
+* **panel:** ver y borrar la interpretación junto al documento ([2f583be](https://github.com/Zetesis-Labs/kuestor/commit/2f583beb4a7a316f090f9edbdc689a33440394d3))
+
+
+### Bug Fixes
+
+* **mcp:** el tope de memoria del proceso del programa falla a la vista ([820ad7e](https://github.com/Zetesis-Labs/kuestor/commit/820ad7e2ee5d2d89454f63ba565ef1426982dc7f))
+
 ## [0.12.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.11.0...v0.12.0) (2026-11-30)
 
 
