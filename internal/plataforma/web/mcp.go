@@ -126,15 +126,20 @@ type herramienta struct {
 	// escribe marca las herramientas que cambian algo: el rol de lectura no las ve.
 	escribe bool
 	// titular marca las que el producto reserva al titular: los demás roles no las ven.
-	titular    bool
+	titular bool
+	// propia marca las que actúan sobre el propio usuario y no sobre un obligado: las ve cualquier rol.
+	propia     bool
 	parametros map[string]any
 	requeridos []string
 	ejecutar   func(ctx context.Context, c contextoMCP, args argumentos) (*mcp.CallToolResult, error)
 }
 
 func (h herramienta) esquema() map[string]any {
-	propiedades := map[string]any{"obligado": map[string]any{"type": "string",
-		"description": "NIF del obligado sobre el que actuar. Solo hace falta si tu usuario pertenece a varios."}}
+	propiedades := map[string]any{}
+	if !h.propia {
+		propiedades["obligado"] = map[string]any{"type": "string",
+			"description": "NIF del obligado sobre el que actuar. Solo hace falta si tu usuario pertenece a varios."}
+	}
 	for nombre, parametro := range h.parametros {
 		propiedades[nombre] = parametro
 	}
@@ -146,6 +151,9 @@ func (h herramienta) esquema() map[string]any {
 }
 
 func visible(h herramienta, estado *acceso.Estado) bool {
+	if h.propia {
+		return true
+	}
 	for _, obligado := range estado.Obligados {
 		if h.titular && obligado.Rol == "titular" || !h.titular && (!h.escribe || obligado.Rol != "lectura") {
 			return true
