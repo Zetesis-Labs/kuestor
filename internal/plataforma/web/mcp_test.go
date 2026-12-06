@@ -210,7 +210,7 @@ func TestAccesoPorMCP(t *testing.T) {
 			t.Errorf("%s se retiró en favor de «calcular» (ADR 0025) y sigue ofreciéndose", nombre)
 		}
 	}
-	if manualesDelTitular := manualesDe(titular); len(manualesDelTitular) != 7 {
+	if manualesDelTitular := manualesDe(titular); len(manualesDelTitular) != 8 {
 		t.Errorf("el titular recibe los manuales %v", manualesDelTitular)
 	}
 	for nombre, tool := range deTitular {
@@ -234,7 +234,7 @@ func TestAccesoPorMCP(t *testing.T) {
 	if deLector["cola_de_revision"] == nil || deLector["calcular"] == nil {
 		t.Error("el lector no ve las consultas")
 	}
-	if manualesDelLector := manualesDe(lector); strings.Join(manualesDelLector, ",") != "calcular,iva-bizkaia,ponerse-al-dia" {
+	if manualesDelLector := manualesDe(lector); strings.Join(manualesDelLector, ",") != "calcular,calificar-gastos,iva-bizkaia,ponerse-al-dia" {
 		t.Errorf("el lector recibe los manuales %v; solo le tocan los de consulta", manualesDelLector)
 	}
 	if _, err := lector.ReadResource(ctx, &mcp.ReadResourceParams{URI: "skill://modelo-349/SKILL.md"}); err == nil {
@@ -435,7 +435,7 @@ func TestAccesoPorMCP(t *testing.T) {
 		t.Fatal(err)
 	}
 	dos := conectar(sujetoTitular, correoTitular)
-	if manualesDeDos := manualesDe(dos); len(manualesDeDos) != 7 {
+	if manualesDeDos := manualesDe(dos); len(manualesDeDos) != 8 {
 		t.Errorf("titular de un obligado y lector de otro, recibe los manuales %v", manualesDeDos)
 	}
 	if texto, mal := llamar(dos, "cola_de_revision", nil); !mal || !strings.Contains(texto, "varios obligados") {

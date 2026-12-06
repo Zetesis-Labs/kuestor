@@ -75,7 +75,7 @@ Las consultas admiten `campo` (un camino como `elementos` o `versiones.0.estado`
 
 ## Manuales para agentes
 
-Kuestor ofrece por MCP, como skills (ADR 0025), un manual por tarea: `ponerse-al-dia`, `calcular` (con ejemplos de programas), `factura-recibida`, `gasto-sin-factura`, `correcciones-lroe`, `iva-bizkaia` y `modelo-349`. El cliente carga al principio solo el nombre y la descripción de cada uno y lee el resto cuando la tarea lo pide. Cada rol recibe los de lo que puede hacer: el de lectura, `ponerse-al-dia`, `calcular` e `iva-bizkaia`.
+Kuestor ofrece por MCP, como skills (ADR 0025), un manual por tarea: `ponerse-al-dia`, `calcular` (con ejemplos de programas), `calificar-gastos`, `factura-recibida`, `gasto-sin-factura`, `correcciones-lroe`, `iva-bizkaia` y `modelo-349`. `calificar-gastos` es el criterio fiscal de Bizkaia para anotar o revisar un gasto (IVA deducible, proveedores extranjeros, bienes, concepto, fechas, rectificativas), y los de factura recibida, gasto sin factura y correcciones remiten a él. El cliente carga al principio solo el nombre y la descripción de cada uno y lee el resto cuando la tarea lo pide. Cada rol recibe los de lo que puede hacer: el de lectura, `ponerse-al-dia`, `calcular`, `calificar-gastos` e `iva-bizkaia`.
 
 Claude Code los carga desde la versión 2.1.331 (en beta) y los ofrece como `kuestor:<manual>`; la primera vez, y cuando cambian sus ficheros, pide aprobarlos. Claude en la web y en Claude Desktop no cargan skills de un servidor MCP: para ellos la guía sigue en las descripciones de las herramientas.
 
