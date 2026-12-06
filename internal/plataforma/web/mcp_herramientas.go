@@ -97,7 +97,7 @@ func herramientasGenerales() []herramienta {
 			parametros:  map[string]any{"ruta": txt("Ruta del documento, como en kuestor.documentos() (originales/…)."), "texto": txt("Lo que dice el documento, en texto llano.")},
 			requeridos:  []string{"ruta", "texto"}, ejecutar: interpretarDocumento},
 		{nombre: "subir_texto", titulo: "Subir un fichero de texto pequeño", escribe: true,
-			descripcion: "Guarda en el archivo un fichero de texto (JSON, CSV, Markdown, TXT) cuyo contenido va en el argumento, hasta 200 000 caracteres. Sirve para notas y análisis (analisis/…) y para los JSON de asistencia/ que todavía no tienen herramienta propia; lo que sí la tiene (tratamientos, expedientes, ajustes, facturas recibidas, configuración fiscal) hay que cambiarlo con ella, porque valida. Las mismas restricciones de destino que «pedir_subida».",
+			descripcion: "Guarda en el archivo un fichero de texto (JSON, CSV, Markdown, TXT) cuyo contenido va en el argumento, hasta 200 000 caracteres. Sirve para notas y análisis (analisis/…), en JSON si alguien tiene que leerlos después: kuestor.leer de «calcular» solo lee los JSON. También para los JSON de asistencia/ que todavía no tienen herramienta propia; lo que sí la tiene (tratamientos, expedientes, ajustes, facturas recibidas, configuración fiscal) hay que cambiarlo con ella, porque valida. Las mismas restricciones de destino que «pedir_subida».",
 			parametros:  map[string]any{"destino": txt("Ruta de destino dentro del archivo, con el nombre del fichero."), "contenido": txt("Contenido del fichero, en UTF-8.")},
 			requeridos:  []string{"destino", "contenido"}, ejecutar: subirTexto},
 		{nombre: "importar", titulo: "Importar y regenerar los datos", escribe: true,

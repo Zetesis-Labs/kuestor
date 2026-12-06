@@ -47,7 +47,7 @@ type Diferencia struct {
 	Calculado  int64  `json:"calculado"`
 	Declarado  *int64 `json:"declarado"`
 	Diferencia *int64 `json:"diferencia"`
-	Clase      string `json:"clase" doc:"resultado, desglose, redondeo, arrastre, sin_dato…"`
+	Clase      string `json:"clase" doc:"difiere (cambia lo que se declara), redondeo, arrastre, desglose (casillas informativas) o sin_dato (no se conoce lo declarado)"`
 }
 
 // Aviso es una advertencia del cálculo.
@@ -193,7 +193,7 @@ type Expediente struct {
 	PlazoInicio          string `json:"plazo_inicio"`
 	PlazoFin             string `json:"plazo_fin"`
 	Dias                 int    `json:"dias" doc:"días hasta el fin del plazo; negativos si ya pasó"`
-	Estado               string `json:"estado"`
+	Estado               string `json:"estado" doc:"en_curso, en_preparacion, preparado, vencido, presentado, presentado_difiere o cerrado (cierre vigente del titular)"`
 	EstadoDerivado       string `json:"estado_derivado" doc:"el estado que sale del archivo, antes de la decisión del titular"`
 	Siguiente            string `json:"siguiente" doc:"qué falta para avanzar"`
 	Presentado           bool   `json:"presentado"`
