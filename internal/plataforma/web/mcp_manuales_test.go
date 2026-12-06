@@ -29,7 +29,7 @@ func TestLosManualesSonSkillsValidasQueCitanLoQueExiste(t *testing.T) {
 	for _, m := range todos {
 		nombres = append(nombres, m.skill.Frontmatter.Name())
 	}
-	esperados := []string{"calcular", "correcciones-lroe", "factura-recibida", "gasto-sin-factura", "iva-bizkaia", "modelo-349", "ponerse-al-dia"}
+	esperados := []string{"calcular", "calificar-gastos", "correcciones-lroe", "factura-recibida", "gasto-sin-factura", "iva-bizkaia", "modelo-349", "ponerse-al-dia"}
 	if !slices.Equal(nombres, esperados) {
 		t.Fatalf("manuales: %v, se esperaban %v", nombres, esperados)
 	}
@@ -97,7 +97,7 @@ func TestCadaRolVeLosManualesDeLoQuePuedeHacer(t *testing.T) {
 		}
 		return salida
 	}
-	soloLectura := []string{"calcular", "iva-bizkaia", "ponerse-al-dia"}
+	soloLectura := []string{"calcular", "calificar-gastos", "iva-bizkaia", "ponerse-al-dia"}
 	if got := visibles("lectura"); !slices.Equal(got, soloLectura) {
 		t.Errorf("lectura ve %v, se esperaban %v", got, soloLectura)
 	}
