@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.15.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.14.0...v0.15.0) (2026-12-06)
+
+
+### Features
+
+* **mcp:** manual calificar-gastos con el criterio fiscal de Bizkaia ([2501814](https://github.com/Zetesis-Labs/kuestor/commit/2501814ac4c3a888992ee3d74942422a428824e8))
+
+
+### Bug Fixes
+
+* **mcp:** manuales al día con el código y con la normativa de Bizkaia ([472aeac](https://github.com/Zetesis-Labs/kuestor/commit/472aeac8fa9103c3fd54f16f9cb37952b58b69cd))
+* **mcp:** textos para agentes que no cuadraban con el código ([f2a4991](https://github.com/Zetesis-Labs/kuestor/commit/f2a4991efefa4abf11638cd7be6781fc7abde8bb))
+
 ## [0.14.0](https://github.com/Zetesis-Labs/kuestor/compare/v0.13.1...v0.14.0) (2026-12-05)
 
 
