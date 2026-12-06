@@ -22,7 +22,7 @@ const instruccionesMCP = `Kuestor es la fuente de verdad de las presentaciones f
 Cómo trabajar:
 - Empieza por «sesion» (quién eres, tus obligados y tu rol) y «cola_de_revision» (qué pide decisión). Lo que vence y en qué punto está cada declaración, y cualquier otro dato del archivo, se leen con un programa de «calcular»: kuestor.expedientes(), kuestor.vencimientos(), kuestor.leer({ruta}).
 - Si tu cliente carga skills del servidor, Kuestor ofrece manuales por tarea (ponerse al día, calcular, factura recibida, gasto sin factura, correcciones del LROE, IVA en Bizkaia, modelo 349): léelos antes de una tarea que no conozcas.
-- Los importes son cadenas decimales con punto y las fechas AAAA-MM-DD, salvo que la herramienta diga otra cosa.
+- Los importes son cadenas decimales con punto y las fechas AAAA-MM-DD, salvo que la herramienta diga otra cosa; en los programas de «calcular», los importes son enteros en céntimos.
 - Las respuestas grandes se recortan: usa «campo», «contiene», «desde» y «limite» para quedarte con la parte que necesitas.
 - Nada de lo que hagas aquí presenta nada ante Hacienda. Las herramientas guardan decisiones y preparan expedientes; ensayar un envío usa el entorno de pruebas de Batuz. El envío real al LROE, el certificado y su contraseña son del titular en el panel.
 - Para subir un fichero (una factura en PDF, un justificante) pide una dirección con «pedir_subida» o «pedir_subida_documento_expediente» y envía el fichero con una petición HTTP PUT; no intentes pasar binarios como argumento.
